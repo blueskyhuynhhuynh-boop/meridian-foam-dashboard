@@ -1,0 +1,98 @@
+"""Local pricing parity, Streamlit AppTest, and mocked MySQL checks."""
+from contextlib import contextmanager
+import json
+from pathlib import Path
+import subprocess
+import unittest
+from unittest.mock import Mock, patch
+from bonus import mysql_store
+from bonus.pricing import project
+
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLE = json.loads((ROOT/"docs/data.json").read_text())
+
+
+class BonusTests(unittest.TestCase):
+    def test_pricing_agrees_with_browser_engine(self):
+        cases = [{},{"BLK":3.82},{"SHT":5.13},{"BLK":3.82,"SHT":5.13},{"PKG":6.3}]
+        js = (
+            'import {project} from "./docs/pricing.mjs"; import fs from "node:fs";'
+            'const d=JSON.parse(fs.readFileSync("docs/data.json"));'
+            'console.log(JSON.stringify(JSON.parse(process.argv[1]).map(x=>project(d.products,d.fixedCost,x))));'
+        )
+        run = subprocess.run(["node","--input-type=module","-e",js,json.dumps(cases)],
+                             cwd=ROOT, text=True,capture_output=True,check=True)
+        for changes, expected in zip(cases,json.loads(run.stdout)):
+            result = project(SAMPLE["products"],SAMPLE["fixedCost"],changes)
+            for key in ("volume","revenue","profit"):
+                self.assertAlmostEqual(float(result[key]),expected[key],places=6)
+            for observed, reference in zip(result["lines"], expected["lines"]):
+                self.assertAlmostEqual(float(observed["quantity"]),reference["quantity"],places=6)
+                if reference["lossLimit"] is None:
+                    self.assertIsNone(observed["lossLimit"])
+                else:
+                    self.assertAlmostEqual(float(observed["lossLimit"]),reference["lossLimit"],places=6)
+
+    def test_mysql_read_requires_exact_snapshot_and_matching_count(self):
+        _, payload=mysql_store.active_export()
+        db, cursor = Mock(), Mock()
+        @contextmanager
+        def connected(_):
+            yield db,cursor
+        with patch.object(mysql_store,"connected",connected):
+            cursor.fetchone.side_effect=[(payload,864),(864,)]
+            self.assertEqual(mysql_store.load_dashboard({}),(SAMPLE,864))
+            cursor.fetchone.side_effect=[(payload,864),(863,)]
+            with self.assertRaises(ValueError):
+                mysql_store.load_dashboard({})
+            cursor.fetchone.side_effect=[("corrupt",864)]
+            with self.assertRaises(ValueError):
+                mysql_store.load_dashboard({})
+
+    def test_mysql_loader_retry_leaves_snapshot_intact_and_detects_mismatch(self):
+        _, payload=mysql_store.active_export()
+        rows=[("x","2025-12","BLK","C001",1,2,3,4)]
+        db,cursor=Mock(),Mock()
+        @contextmanager
+        def connected(_):
+            yield db,cursor
+        with patch.object(mysql_store,"connected",connected), patch.object(mysql_store,"source_sales",return_value=rows), patch.object(mysql_store,"inspect_project",return_value=set(mysql_store.SCHEMA)):
+            cursor.fetchone.side_effect=[(1,),None,(1,)]
+            cursor.fetchall.return_value=rows
+            self.assertEqual(mysql_store.seed({"database":"generated_fixture"}),1)
+            self.assertEqual(cursor.executemany.call_count,1)
+            db.commit.assert_called_once()
+            cursor.reset_mock()
+            db.reset_mock()
+            cursor.fetchone.side_effect=[(1,),(payload,1),(1,)]
+            self.assertEqual(mysql_store.seed({"database":"generated_fixture"}),1)
+            cursor.executemany.assert_not_called()
+            db.commit.assert_called_once()
+            cursor.fetchone.side_effect=[(1,),(payload,2),(1,)]
+            with self.assertRaises(ValueError):
+                mysql_store.seed({"database":"generated_fixture"})
+            db.rollback.assert_called_once()
+
+    def test_streamlit_with_mock_mysql(self):
+        try:
+            from streamlit.testing.v1 import AppTest
+        except ImportError:
+            self.skipTest("Install requirements.txt to run the Streamlit AppTest")
+        with patch.object(mysql_store,"config",return_value={}), patch.object(mysql_store,"load_dashboard",return_value=(SAMPLE,864)):
+            app=AppTest.from_file(str(ROOT/"bonus/app.py"),default_timeout=45).run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.metric[2].value,"10,195.50 CAD")
+            app.checkbox(key="on-BLK").check().run()
+            app.number_input(key="price-BLK").set_value(3.82).run()
+            self.assertEqual(app.metric[2].value,"11,103.87 CAD")
+            app.checkbox(key="on-SHT").check().run()
+            app.number_input(key="price-SHT").set_value(5.13).run()
+            self.assertEqual(app.metric[2].value,"11,646.95 CAD")
+            app.checkbox(key="on-BLK").uncheck().run()
+            self.assertEqual(app.metric[2].value,"10,738.58 CAD")
+            app.button[0].click().run()
+            self.assertFalse(app.exception)
+            self.assertFalse(app.checkbox(key="on-BLK").value)
+            self.assertFalse(app.checkbox(key="on-SHT").value)
+            self.assertEqual(app.number_input(key="price-BLK").value,3.57)
+            self.assertEqual(app.metric[2].value,"10,195.50 CAD")

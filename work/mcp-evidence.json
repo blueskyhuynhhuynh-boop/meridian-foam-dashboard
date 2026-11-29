@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "server": {
+    "name": "chrome_devtools",
+    "title": "Chrome DevTools MCP server",
+    "version": "1.14.0"
+  },
+  "calls": [
+    "list_pages",
+    "navigate_page",
+    "wait_for",
+    "evaluate_script",
+    "take_screenshot",
+    "evaluate_script",
+    "list_console_messages"
+  ],
+  "scenario": "Script ran on page and returned:\n```json\n{\"before\":\"CAD\u00a010,195.50\",\"one\":\"CAD\u00a011,103.87\",\"two\":\"CAD\u00a011,646.95\"}\n```",
+  "reset": "Script ran on page and returned:\n```json\n{\"profit\":\"CAD\u00a010,195.50\",\"deltas\":[\"0 kg vs baseline\",\"CAD\u00a00.00 vs baseline\",\"CAD\u00a00.00 vs baseline\"]}\n```",
+  "console_errors": 0,
+  "screenshot": "work/mcp-dashboard.png"
+}

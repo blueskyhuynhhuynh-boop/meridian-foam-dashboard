@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.env
+.streamlit/secrets.toml
+*.sqlite
+*.sqlite-*
+*.tmp
+delivery/

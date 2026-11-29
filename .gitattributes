@@ -1,0 +1,2 @@
+# Preserve the exact generated raw CSV bytes across Git checkouts.
+data/raw/*.csv -text whitespace=cr-at-eol

@@ -1,0 +1,158 @@
+# Meridian Foam Co. Price Desk | class handoff
+
+Updated November 29, 2026. Deadline Wednesday, December 2, 2026 at 6 p.m. America/Chicago. Routine implementation uses GPT-6.2 Sol, Medium effort, Standard speed. Read [PROJECT_SPEC.md](PROJECT_SPEC.md) first for the complete class spec and [work/ACCEPTANCE.md](work/ACCEPTANCE.md) for the observed evidence and Loc's walkthrough.
+
+Work in C:\meridian-price-desk-class. This is the synthetic-only ITOM 4336 submission by Loc Huynh and Paisley Beck. The private workspace at C:\meridian-price-desk-private is a separate local repository. Its business workbook, masked data, formulas, reports and key are outside the class scope. The private handoff is work/runs/HANDOFF.md in that folder. Private Step 5 still needs fresh review of final changes, identity and approval. Dana's dashboard compares baseline and projected mass, revenue and profit after price changes across the three EPS families. Controls recalculate in the browser, show the break-even volume loss and reset all changes. Fixed cost is subtracted once per company-month.
+
+## Verified class state
+
+- PASS | Python 3.12.10, Node 24.16.0, Git and installed Chrome. The active class branch is main, unborn. There are no commits, stages, tracked paths or remotes. The author name is set locally and the verified author email is pending. All class project files are untracked. Keep .env, .streamlit/secrets.toml, SQLite files, virtual environments and Python caches ignored.
+- PASS | Two 36-month fixed-seed raw files, seeds 4336 and 4337. Each run accepted 864 rows and rejected three known dirty rows. SQLite count matched the cleaned row count, and each run has its own SQLite snapshot, log, rejected rows and JSON. The active JSON selects the associated run ID. Its contents stayed unchanged across the deliberately invalid input.
+- PASS | Four Python tests and five independently checked Node scenarios. Two hand calculations, full outcomes and walkthrough expectations are in work/ACCEPTANCE.md.
+- PASS | Forecast holdout July to December 2025. Seasonal baseline MAE 262.80 kg, seasonal regression MAE 166.71 kg. Regression selected for January 2026. Price-response percentages remain labeled synthetic assumptions.
+- PASS | Three Chrome DevTools Protocol runs checked single and combined changes, unaffected products, toggle-off and reset. Equivalent synthetic spreadsheet recalculated for both change cases and baseline with matching displayed totals.
+- FAIL (expected) | Broken raw input run rejected an invalid header. Active export hash stayed unchanged.
+- PASS | Claude Code 2.1.286 ran the slash workflow on data/raw/sales.csv and delegated to pricing-reviewer. The logged tool calls show both commands and the reviewer handback. Active run 20261129T230852-aca4484f accepted 864 rows and rejected three. The review checked the raw hash, active JSON, run JSON, SQLite snapshot and baseline.
+- PASS | Chrome DevTools MCP 1.14.0 exercised one change, combined changes and reset. It found a missing favicon. After the fix, rerun console had zero errors and saved work/mcp-dashboard.png. The local check used an isolated profile and disabled MCP telemetry.
+- NOT RUN | Loc's personal walkthrough. The timed classmate test was removed at Loc's request. Course guide values outside-team UX evidence, which is separate from his walkthrough.
+- NOT RUN | Class milestone commit, GitHub Actions execution, Pages deployment, live MySQL checks and writes, Streamlit deployment, grader access and final submission. No repo or app links are verified.
+
+## Commands used
+
+From the class root. Python and Node are the only core app dependencies. Generation creates new raw files only. Use a new filename when needed.
+
+```powershell
+python -B scripts/generate_data.py --seed 4337 --output data/raw/sales-alternate.csv
+python -B scripts/generate_data.py --seed 4336 --output data/raw/sales.csv
+python -B scripts/refresh_price_desk.py data/raw/sales-alternate.csv
+python -B scripts/refresh_price_desk.py data/raw/sales.csv
+python -B -m unittest discover -s tests -v
+node tests/scenarios.mjs
+python -B -m http.server 8000 --bind 127.0.0.1 --directory docs
+# In another terminal with the server running
+node tests/browser.mjs
+```
+
+Open http://127.0.0.1:8000/ for the local dashboard. Browser evidence captures are stored beside the run logs. Chrome automation may need CHROME_PATH if Chrome is installed elsewhere. Claude command `/refresh-price-desk data/raw/sales.csv` was verified live through the subscribed Claude Code CLI. A per-push test workflow is written but has not run on GitHub.
+
+## Submission materials
+
+PASS | delivery/Technical_Report.pdf is built from verified evidence and includes the two run screenshots and AI-use statement. The report identifies personal walkthrough and unverified links as pending. Rebuild using python -B scripts/build_report.py. The locally verified project ZIP is delivery/Meridian_Foam_Co_project_DRAFT.zip. Work/PRESENTATION.md contains the demo script, rehearsal checklist and team synthesis worksheet.
+
+Live evidence is in work/claude-run-evidence.json, work/mcp-evidence.json and work/mcp-dashboard.png. Reproducible commands checked in the class workspace:
+
+```powershell
+# Run with the preview server serving docs
+python -B scripts/check_dashboard_mcp.py
+python -B scripts/review_refresh.py
+python -B scripts/build_report.py
+python -B scripts/package_submission.py
+```
+
+The draft at delivery/Meridian_Foam_Co_project_DRAFT.zip uses an explicit class-file manifest. Packaging verifies raw hashes and ZIP integrity and includes the matching synthetic SQLite databases. Git ignores SQLite and delivery/. Retain the separate report PDF. The team writes its own synthesis and locates the official submission destination.
+
+## Needs Loc and next commands
+
+The owner authorized local implementation, milestone commits, ordinary pushes to the confirmed class repository, Pages/Streamlit publishing to verified targets, and additive MySQL writes after rotation. Preserve existing history and data. Ask before destructive operations and uncertain destinations.
+
+1. Complete GitHub device sign-in and return control. Use the authenticated GitHub account's verified primary email for this repository only. Class Git branch main remains unborn. The author name is configured. Get the Canvas assignment or instructor's repository/branch and starter policy before setting origin. Verify Streamlit account and app destination.
+2. Rotate the shared MySQL password with the teammate and enter only the replacement in ignored .env and later Streamlit Secrets. Local ignored .env and .streamlit/secrets.toml were prepared with the assigned settings and blank passwords. The instructor's message establishes the target and combined 10-connection limit. Values do not belong in evidence or logs.
+3. Loc runs the personal walkthrough in work/ACCEPTANCE.md and reports actual outcomes. Both students write the synthesis and rehearse using work/PRESENTATION.md. The rubric reserves synthesis authorship for the team. Verify submission through the instructor's stated destination and leave the receipt pending until observed.
+
+After authenticated author email is available, dry-run the intended stage set, review for private or unrelated paths, stage only class files and create a local milestone commit. Stage .gitattributes, .gitignore, .mcp.json, the two credential-free templates, .claude/, .github/, HANDOFF.md, PROJECT_SPEC.md, README.md, requirements.txt, bonus/, data/raw/, docs/, scripts/, tests/, work/ACCEPTANCE.md, work/PRESENTATION.md, work/design-comparison.xlsx, tool evidence and the intended run artifacts. Ignore delivery/, .env, .streamlit/secrets.toml, .venv/, caches and SQLite. After checking the exact destination, push normally, monitor the actual Actions run, configure Pages for the verified branch and /docs, and test the live URL. See bonus/README.md for exact conditional commands.
+
+Local bonus commands tested with installed requirements. The loader read-only command stopped before a connection because the password is empty. The write command and live fetch are NOT RUN.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+node tests/scenarios.mjs
+node tests/browser.mjs
+.\.venv\Scripts\python.exe -B -m bonus.load_mysql
+# After password rotation and passing read-only inspection
+.\.venv\Scripts\python.exe -B -m bonus.load_mysql --apply
+.\.venv\Scripts\python.exe -m streamlit run bonus/app.py
+python -B scripts/build_report.py
+python -B scripts/package_submission.py
+```
+
+Update the handoff after each milestone, before long work or a model/session change, and before ending. Record actual results.
+
+## Verified project completion
+
+**36 / 44 requirements · 81.82%.** Each row has equal weight. Only VERIFIED COMPLETE counts. This internal measure does not predict the course grade. The row IDs and denominator stay fixed unless the owner changes scope.
+
+| ID | Requirement | Status | Evidence | Exact remaining action |
+|---|---|---|---|---|
+| P01 | Per-product enable and disable controls | VERIFIED COMPLETE | tests/browser.mjs passed on three run exports, including toggle-off | None. |
+| P02 | Editable CAD/kg for each product | VERIFIED COMPLETE | work/mcp-dashboard.png and tests/browser.mjs | None. |
+| P03 | Single-product scenario updates company totals | VERIFIED COMPLETE | work/mcp-evidence.json and tests/scenarios.mjs | None. |
+| P04 | Combined product changes update company totals | VERIFIED COMPLETE | work/mcp-evidence.json and tests/scenarios.mjs | None. |
+| P05 | Unchanged products retain baseline price and volume | VERIFIED COMPLETE | tests/browser.mjs verified inactive prices and volumes against baseline | None. |
+| P06 | Reset restores all prices and company totals | VERIFIED COMPLETE | tests/browser.mjs and work/mcp-evidence.json | None. |
+| P07 | Immediate baseline, scenario and delta for kg | VERIFIED COMPLETE | docs/app.mjs and work/mcp-dashboard.png | None. |
+| P08 | Immediate baseline, scenario and delta for CAD revenue | VERIFIED COMPLETE | docs/app.mjs and work/mcp-dashboard.png | None. |
+| P09 | Immediate baseline, scenario and delta for monthly CAD operating profit | VERIFIED COMPLETE | docs/app.mjs and work/mcp-dashboard.png | None. |
+| P10 | Visible demand assumptions, data date and limitations | VERIFIED COMPLETE | work/mcp-dashboard.png | None. |
+| P11 | Product break-even volume loss calculation and display | VERIFIED COMPLETE | tests/scenarios.mjs hand fixture and work/mcp-dashboard.png | None. |
+| P12 | Deduct variable costs at scenario quantities | VERIFIED COMPLETE | tests/scenarios.mjs and work/ACCEPTANCE.md | None. |
+| P13 | Deduct monthly company fixed costs once | VERIFIED COMPLETE | Two hand checks, independent Node and SQLite reviewer | None. |
+| P14 | Observed one- and two-product spreadsheet comparison | VERIFIED COMPLETE | work/design-comparison.xlsx and work/ACCEPTANCE.md | None. |
+| P15 | Claude slash workflow and cooperating reviewer | VERIFIED COMPLETE | work/claude-run-evidence.json and .claude/ | None. |
+| P16 | Clean missing, duplicate and invalid values | VERIFIED COMPLETE | Each successful run's rejections.csv and tests/test_refresh.py | None. |
+| P17 | Validate schema, identifiers and complete monthly history | VERIFIED COMPLETE | scripts/refresh_price_desk.py and logged broken example | None. |
+| P18 | Calculate and export refreshed dashboard inputs | VERIFIED COMPLETE | scripts/refresh_price_desk.py, docs/data.json and run logs | None. |
+| P19 | Write and independently verify SQLite snapshot | VERIFIED COMPLETE | scripts/review_refresh.py and Claude evidence | None. |
+| P20 | Stop a failed refresh and preserve prior active output | VERIFIED COMPLETE | tests/test_refresh.py and broken-input run log | None. |
+| P21 | Interactive static dashboard loads exported JSON | VERIFIED COMPLETE | docs/ and Chrome DevTools MCP evidence | None. |
+| P22 | GitHub Actions check configured for push | VERIFIED COMPLETE | .github/workflows/check.yml and passing local commands | None. |
+| P23 | Live GitHub Actions check passes on approved repo | BLOCKED | Workflow configured. No verified class remote or authenticated CLI | Verify destination, push after sign-in and inspect job result. |
+| P24 | 36 consecutive synthetic months with product/customer IDs, units and costs | VERIFIED COMPLETE | scripts/generate_data.py, data/raw/ and verified 864 rows per run | None. |
+| P25 | Fixed-seed regeneration reproduces the saved raw files | VERIFIED COMPLETE | tests/test_refresh.py verified both fixed seeds regenerate byte for byte | None. |
+| P26 | Synthetic seasonality, customer effects and price changes | VERIFIED COMPLETE | scripts/generate_data.py and data/raw/sales.csv | None. |
+| P27 | Synthetic missing, duplicate and invalid-quantity anomalies | VERIFIED COMPLETE | Generator and exact three rejection records per run | None. |
+| P28 | Generated inputs remain intact across refresh and repeat generation | VERIFIED COMPLETE | Hash checks in tests/test_refresh.py and scripts/review_refresh.py | None. |
+| P29 | Five independent pricing cases within CAD 0.01 | VERIFIED COMPLETE | tests/scenarios.mjs and work/ACCEPTANCE.md | None. |
+| P30 | Two explicit hand calculations | VERIFIED COMPLETE | work/ACCEPTANCE.md and tests/scenarios.mjs | None. |
+| P31 | Regression and seasonal baseline tested on the same unseen months | VERIFIED COMPLETE | docs/data.json and work/ACCEPTANCE.md | None. |
+| P32 | Seasonal fallback works if regression has higher MAE | VERIFIED COMPLETE | tests/test_refresh.py exercised seasonal fallback with a worse regression MAE | None. |
+| P33 | Two full runs on different inputs with logs and screenshots | VERIFIED COMPLETE | Two original successful work/runs folders and local ZIP | None. |
+| P34 | Real course MCP job | VERIFIED COMPLETE | work/mcp-evidence.json and screenshot | None. |
+| P35 | User walkthrough instructions and expected results | VERIFIED COMPLETE | work/ACCEPTANCE.md | None. |
+| P36 | Loc personally completes the single, combined and reset walkthrough | PENDING | Instructions ready, no observed result from Loc | Loc follows the steps and reports the outcomes. |
+| P37 | Milestone commit created and checked | BLOCKED | Class name configured. No verified author email or commit | Complete GitHub device sign-in, set the locally verified email, stage checked paths and create the authorized commit. |
+| P38 | Instructor's submission destination and branch verified | BLOCKED | Course delivery guide allows ZIP or GitHub link. No team assignment direction is available. | Supply or open Canvas assignment instructions. Verify exact repository, branch and starter policy. |
+| P39 | Approved GitHub Pages deployment and live browser verification | BLOCKED | Local docs/ and browser checks only | Verify destination and account access, push, configure Pages and verify live scenarios. |
+| P40 | Project ZIP or permitted repository package prepared | VERIFIED COMPLETE | delivery/Meridian_Foam_Co_project_DRAFT.zip passed manifest and integrity checks | None for local packaging. Submission is tracked separately. |
+| P41 | Technical report with evidence and AI-use statement finalized | VERIFIED COMPLETE | delivery/Technical_Report.pdf, verified local results and pending links clearly marked | None. Append human and live evidence when observed. |
+| P42 | Team-authored synthesis PDF delivered | PENDING | Course guide requires student authorship | Loc and Paisley write and save the one-to-two-page synthesis. |
+| P43 | Presentation walkthrough and questions rehearsed by the team | PENDING | work/PRESENTATION.md contains timing, script and rehearsal checklist | Loc and Paisley rehearse, time and record observed outcomes. |
+| P44 | Course submission receipt verified | BLOCKED | Local report and bundle ready | Confirm official destination, perform required final submission and verify receipt. |
+
+### Course UX criterion outside the owner’s revised scope
+
+Loc replaced the original 90-second classmate test with his personal walkthrough. The supplied delivery rubric lists testing by someone outside the team as evidence for stronger UX grading; it does not specify the original 90-second threshold. Outside-team UX evidence is **PENDING** as a separate course criterion. No outside-team test has been observed. If the team pursues that criterion, run an outside-team test, record observations and resulting changes. Loc’s personal walkthrough counts only for P36.
+
+### Cloud bonus completion
+
+**3 / 8 bonus requirements · 37.50%.** Bonus rows do not affect verified project completion.
+
+| ID | Requirement | Status | Evidence | Exact remaining action |
+|---|---|---|---|---|
+| B01 | SQLite and published class dashboard verified before bonus | BLOCKED | Local SQLite verified, live Pages unverified | Complete P39. |
+| B02 | Streamlit bonus runs locally on the same generated data and pricing logic | VERIFIED COMPLETE | Streamlit AppTest with mocked MySQL and Python-to-browser parity across five cases | None for local implementation. Live results tracked in B06 to B08. |
+| B03 | Assigned MySQL database target verified | VERIFIED COMPLETE | Assigned target confirmed in the instructor message. Local ignored settings prepared | None for target identity. Network connection remains pending. |
+| B04 | Exact schema and seed SQL approved | VERIFIED COMPLETE | The owner authorized additive setup on the assigned target after rotation. Exact statements and parameters are in bonus/schema.sql and bonus/mysql_store.py | Wait for rotated configuration before applying the authorized writes. |
+| B05 | Rotated credentials configured and excluded from deliverables | BLOCKED | Ignored local configuration prepared with blank password | Loc rotates with teammate and enters the replacement in the ignored local config and Streamlit Secrets. |
+| B06 | Approved MySQL writes completed and generated row counts verified | BLOCKED | Mock loader verifies exact-row comparison and retry. No live connection tested | After B05, run read-only inspection then the additive loader and reconcile 864 generated rows. |
+| B07 | Approved Streamlit deployment verified | BLOCKED | Streamlit app verified under AppTest. No verified deployment target | After confirmed repository and app account, deploy bonus/app.py and verify the live link. |
+| B08 | Live Streamlit reads assigned MySQL rows and grader access works | BLOCKED | Mocked app read and five-case parity pass. No live read evidence | Verify live MySQL read count, pricing cases and grader access. |
+
+### Completion history
+
+| Milestone | Main scope | Cloud bonus |
+|---|---:|---:|
+| 2026-11-29 baseline audit | 31 / 44 (70.45%) | 0 / 8 (0.00%) |
+| 2026-11-29 additional browser and forecast verification | 35 / 44 (79.55%) | 0 / 8 (0.00%) |
+
+2026-11-29 continuation: owner authorized implementation, local commits, ordinary pushes and deployment to verified destinations, and additive MySQL setup after rotation. Initial checks found no class remote, Git author or local credential files. Proceeding with local verification and cloud implementation.
+| 2026-11-29 final local report and authorized bonus readiness | 36 / 44 (81.82%) | 3 / 8 (37.50%) |

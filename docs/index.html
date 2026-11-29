@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Meridian Foam Co. Price Desk</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><p>Meridian Foam Co.</p><h1>Price Desk</h1><p id="period">Loading the forecast...</p></header>
+<section aria-labelledby="outcome"><h2 id="outcome">Monthly company outlook</h2>
+<div id="metrics" class="metrics" aria-live="polite"></div></section>
+<section class="controls" aria-labelledby="pricing"><div class="section-title"><h2 id="pricing">Product prices</h2><button id="reset" disabled>Reset prices</button></div>
+<div class="scroll"><table><thead><tr><th>Product</th><th>Baseline</th><th>Change price</th><th>Scenario price</th><th>Projected sales</th><th>Volume loss limit</th></tr></thead><tbody id="products"></tbody></table></div>
+<p id="assumptions"></p><p class="muted">Fictional data and assumed price response. Competitor actions and customer behavior may differ. Fixed costs are charged once per month.</p>
+</section><p id="error" role="alert" hidden></p>
+</main><script type="module" src="app.mjs"></script></body></html>

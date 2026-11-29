@@ -1,0 +1,14 @@
+{
+  "input": "sales.csv",
+  "status": "PASS",
+  "sha256": "229ed8f58050a307daecac6bb67de866660650639bc7e9f9f2cc003c810e1841",
+  "accepted": 864,
+  "rejected": 3,
+  "forecast": {
+    "selected": "Seasonal regression",
+    "start": "2025-07",
+    "end": "2025-12",
+    "baselineMae": 262.7988888888888,
+    "regressionMae": 166.71154320987668
+  }
+}

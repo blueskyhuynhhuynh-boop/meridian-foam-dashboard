@@ -1,0 +1,39 @@
+{
+  "asOf": "2025-12",
+  "forecastMonth": "2026-01",
+  "fixedCost": 18000.0,
+  "forecast": {
+    "selected": "Seasonal regression",
+    "start": "2025-07",
+    "end": "2025-12",
+    "baselineMae": 262.7988888888888,
+    "regressionMae": 166.71154320987668
+  },
+  "products": [
+    {
+      "code": "BLK",
+      "name": "EPS blocks",
+      "volume": 7351.34,
+      "price": 3.57,
+      "cost": 2.25,
+      "response": -1.15
+    },
+    {
+      "code": "SHT",
+      "name": "EPS sheets",
+      "volume": 4820.05,
+      "price": 4.83,
+      "cost": 3.05,
+      "response": -1.45
+    },
+    {
+      "code": "PKG",
+      "name": "Molded packaging",
+      "volume": 3902.38,
+      "price": 6.5,
+      "cost": 3.96,
+      "response": -0.85
+    }
+  ],
+  "runId": "20261129T230852-aca4484f"
+}

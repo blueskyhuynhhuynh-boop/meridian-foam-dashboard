@@ -1,0 +1,6 @@
+{
+  "input": "broken-example.csv",
+  "status": "FAIL",
+  "sha256": "b73419b4cbabc451dc1a98644c81fc5bb90a2d5e45e79f427d4f5f68e1cfbf8b",
+  "error": "Unrecognized sales columns"
+}
