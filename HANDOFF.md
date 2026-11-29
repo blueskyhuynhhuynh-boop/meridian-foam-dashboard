@@ -6,7 +6,7 @@ Work in C:\meridian-price-desk-class. This is the synthetic-only ITOM 4336 submi
 
 ## Verified class state
 
-- PASS | Python 3.12.10, Node 24.16.0, Git and installed Chrome. The active class branch is main, unborn. There are no commits, stages, tracked paths or remotes. The author name is set locally and the verified author email is pending. All class project files are untracked. Keep .env, .streamlit/secrets.toml, SQLite files, virtual environments and Python caches ignored.
+- PASS | Python 3.12.10, Node 24.16.0, Git and installed Chrome. The active class branch is main. Local milestone 4945f40 contains 55 class files. GitHub CLI is authenticated and the author uses the account-linked GitHub noreply address configured only here. No class remote is configured. All class project files are untracked. Keep .env, .streamlit/secrets.toml, SQLite files, virtual environments and Python caches ignored.
 - PASS | Two 36-month fixed-seed raw files, seeds 4336 and 4337. Each run accepted 864 rows and rejected three known dirty rows. SQLite count matched the cleaned row count, and each run has its own SQLite snapshot, log, rejected rows and JSON. The active JSON selects the associated run ID. Its contents stayed unchanged across the deliberately invalid input.
 - PASS | Four Python tests and five independently checked Node scenarios. Two hand calculations, full outcomes and walkthrough expectations are in work/ACCEPTANCE.md.
 - PASS | Forecast holdout July to December 2025. Seasonal baseline MAE 262.80 kg, seasonal regression MAE 166.71 kg. Regression selected for January 2026. Price-response percentages remain labeled synthetic assumptions.
@@ -15,7 +15,7 @@ Work in C:\meridian-price-desk-class. This is the synthetic-only ITOM 4336 submi
 - PASS | Claude Code 2.1.286 ran the slash workflow on data/raw/sales.csv and delegated to pricing-reviewer. The logged tool calls show both commands and the reviewer handback. Active run 20261129T230852-aca4484f accepted 864 rows and rejected three. The review checked the raw hash, active JSON, run JSON, SQLite snapshot and baseline.
 - PASS | Chrome DevTools MCP 1.14.0 exercised one change, combined changes and reset. It found a missing favicon. After the fix, rerun console had zero errors and saved work/mcp-dashboard.png. The local check used an isolated profile and disabled MCP telemetry.
 - NOT RUN | Loc's personal walkthrough. The timed classmate test was removed at Loc's request. Course guide values outside-team UX evidence, which is separate from his walkthrough.
-- NOT RUN | Class milestone commit, GitHub Actions execution, Pages deployment, live MySQL checks and writes, Streamlit deployment, grader access and final submission. No repo or app links are verified.
+- NOT RUN | GitHub Actions execution, Pages deployment, live MySQL checks and writes, Streamlit deployment, grader access and final submission. No repo or app links are verified.
 
 ## Commands used
 
@@ -55,11 +55,11 @@ The draft at delivery/Meridian_Foam_Co_project_DRAFT.zip uses an explicit class-
 
 The owner authorized local implementation, milestone commits, ordinary pushes to the confirmed class repository, Pages/Streamlit publishing to verified targets, and additive MySQL writes after rotation. Preserve existing history and data. Ask before destructive operations and uncertain destinations.
 
-1. Complete GitHub device sign-in and return control. Use the authenticated GitHub account's verified primary email for this repository only. Class Git branch main remains unborn. The author name is configured. Get the Canvas assignment or instructor's repository/branch and starter policy before setting origin. Verify Streamlit account and app destination.
+1. GitHub device sign-in and class author setup are complete. The authenticated GitHub list has no identifiable class repository or organization. Canvas needs SMU sign-in and Streamlit Community Cloud is at its sign-in screen. After Canvas sign-in, check the official repository/branch and starter policy before setting origin. Verify the intended Streamlit account and app destination.
 2. Rotate the shared MySQL password with the teammate and enter only the replacement in ignored .env and later Streamlit Secrets. Local ignored .env and .streamlit/secrets.toml were prepared with the assigned settings and blank passwords. The instructor's message establishes the target and combined 10-connection limit. Values do not belong in evidence or logs.
 3. Loc runs the personal walkthrough in work/ACCEPTANCE.md and reports actual outcomes. Both students write the synthesis and rehearse using work/PRESENTATION.md. The rubric reserves synthesis authorship for the team. Verify submission through the instructor's stated destination and leave the receipt pending until observed.
 
-After authenticated author email is available, dry-run the intended stage set, review for private or unrelated paths, stage only class files and create a local milestone commit. Stage .gitattributes, .gitignore, .mcp.json, the two credential-free templates, .claude/, .github/, HANDOFF.md, PROJECT_SPEC.md, README.md, requirements.txt, bonus/, data/raw/, docs/, scripts/, tests/, work/ACCEPTANCE.md, work/PRESENTATION.md, work/design-comparison.xlsx, tool evidence and the intended run artifacts. Ignore delivery/, .env, .streamlit/secrets.toml, .venv/, caches and SQLite. After checking the exact destination, push normally, monitor the actual Actions run, configure Pages for the verified branch and /docs, and test the live URL. See bonus/README.md for exact conditional commands.
+Milestone 4945f40 passed staged path, placeholder-only credential, and whitespace checks. The raw CSV line endings are recognized without changing file bytes. After checking the exact class destination, push normally, monitor the actual Actions run, configure Pages for the verified branch and /docs, and test the live URL. See bonus/README.md for conditional commands.
 
 Local bonus commands tested with installed requirements. The loader read-only command stopped before a connection because the password is empty. The write command and live fetch are NOT RUN.
 
@@ -79,7 +79,7 @@ Update the handoff after each milestone, before long work or a model/session cha
 
 ## Verified project completion
 
-**36 / 44 requirements · 81.82%.** Each row has equal weight. Only VERIFIED COMPLETE counts. This internal measure does not predict the course grade. The row IDs and denominator stay fixed unless the owner changes scope.
+**37 / 44 requirements · 84.09%.** Each row has equal weight. Only VERIFIED COMPLETE counts. This internal measure does not predict the course grade. The row IDs and denominator stay fixed unless the owner changes scope.
 
 | ID | Requirement | Status | Evidence | Exact remaining action |
 |---|---|---|---|---|
@@ -105,7 +105,7 @@ Update the handoff after each milestone, before long work or a model/session cha
 | P20 | Stop a failed refresh and preserve prior active output | VERIFIED COMPLETE | tests/test_refresh.py and broken-input run log | None. |
 | P21 | Interactive static dashboard loads exported JSON | VERIFIED COMPLETE | docs/ and Chrome DevTools MCP evidence | None. |
 | P22 | GitHub Actions check configured for push | VERIFIED COMPLETE | .github/workflows/check.yml and passing local commands | None. |
-| P23 | Live GitHub Actions check passes on approved repo | BLOCKED | Workflow configured. No verified class remote or authenticated CLI | Verify destination, push after sign-in and inspect job result. |
+| P23 | Live GitHub Actions check passes on approved repo | BLOCKED | Workflow configured. CLI authenticated, no verified class remote | Verify destination, push and inspect job result. |
 | P24 | 36 consecutive synthetic months with product/customer IDs, units and costs | VERIFIED COMPLETE | scripts/generate_data.py, data/raw/ and verified 864 rows per run | None. |
 | P25 | Fixed-seed regeneration reproduces the saved raw files | VERIFIED COMPLETE | tests/test_refresh.py verified both fixed seeds regenerate byte for byte | None. |
 | P26 | Synthetic seasonality, customer effects and price changes | VERIFIED COMPLETE | scripts/generate_data.py and data/raw/sales.csv | None. |
@@ -119,7 +119,7 @@ Update the handoff after each milestone, before long work or a model/session cha
 | P34 | Real course MCP job | VERIFIED COMPLETE | work/mcp-evidence.json and screenshot | None. |
 | P35 | User walkthrough instructions and expected results | VERIFIED COMPLETE | work/ACCEPTANCE.md | None. |
 | P36 | Loc personally completes the single, combined and reset walkthrough | PENDING | Instructions ready, no observed result from Loc | Loc follows the steps and reports the outcomes. |
-| P37 | Milestone commit created and checked | BLOCKED | Class name configured. No verified author email or commit | Complete GitHub device sign-in, set the locally verified email, stage checked paths and create the authorized commit. |
+| P37 | Milestone commit created and checked | VERIFIED COMPLETE | Local Git commit 4945f40 on main with 55 staged class paths and privacy checks | None for local commit. |
 | P38 | Instructor's submission destination and branch verified | BLOCKED | Course delivery guide allows ZIP or GitHub link. No team assignment direction is available. | Supply or open Canvas assignment instructions. Verify exact repository, branch and starter policy. |
 | P39 | Approved GitHub Pages deployment and live browser verification | BLOCKED | Local docs/ and browser checks only | Verify destination and account access, push, configure Pages and verify live scenarios. |
 | P40 | Project ZIP or permitted repository package prepared | VERIFIED COMPLETE | delivery/Meridian_Foam_Co_project_DRAFT.zip passed manifest and integrity checks | None for local packaging. Submission is tracked separately. |
@@ -153,6 +153,5 @@ Loc replaced the original 90-second classmate test with his personal walkthrough
 |---|---:|---:|
 | 2026-11-29 baseline audit | 31 / 44 (70.45%) | 0 / 8 (0.00%) |
 | 2026-11-29 additional browser and forecast verification | 35 / 44 (79.55%) | 0 / 8 (0.00%) |
-
-2026-11-29 continuation: owner authorized implementation, local commits, ordinary pushes and deployment to verified destinations, and additive MySQL setup after rotation. Initial checks found no class remote, Git author or local credential files. Proceeding with local verification and cloud implementation.
 | 2026-11-29 final local report and authorized bonus readiness | 36 / 44 (81.82%) | 3 / 8 (37.50%) |
+| 2026-11-29 authenticated GitHub and verified local milestone commit | 37 / 44 (84.09%) | 3 / 8 (37.50%) |
