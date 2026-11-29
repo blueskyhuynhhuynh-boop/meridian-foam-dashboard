@@ -17,7 +17,7 @@ PROJECT_FILES = (
     "scripts/check_dashboard_mcp.py", "scripts/build_report.py", "scripts/package_submission.py",
     "tests/test_refresh.py", "tests/test_bonus.py", "tests/scenarios.mjs", "tests/browser.mjs",
     "work/ACCEPTANCE.md", "work/PRESENTATION.md", "work/design-comparison.xlsx", "work/mcp-evidence.json",
-    "work/mcp-dashboard.png",
+    "work/mcp-dashboard.png", "work/pages-verification.json",
 )
 
 

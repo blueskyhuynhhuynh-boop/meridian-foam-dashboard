@@ -1,0 +1,40 @@
+{
+  "url": "https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/",
+  "testedCommit": "880cabe81f15706b3aff96a4b4236e49f3b3a3e1",
+  "actions": "https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard/actions/runs/46324407281",
+  "pagesBuild": "https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard/actions/runs/46324405176",
+  "units": [
+    "kg",
+    "CAD",
+    "CAD"
+  ],
+  "totals": {
+    "baseline": [
+      "16073.77",
+      "74890.60",
+      "10195.50"
+    ],
+    "blocks": [
+      "15481.75",
+      "74466.92",
+      "11103.87"
+    ],
+    "combined": [
+      "15047.65",
+      "73685.98",
+      "11646.95"
+    ],
+    "toggleOff": [
+      "15639.67",
+      "74109.66",
+      "10738.58"
+    ],
+    "reset": [
+      "16073.77",
+      "74890.60",
+      "10195.50"
+    ]
+  },
+  "unchangedPackaging": true,
+  "ownerWalkthrough": false
+}

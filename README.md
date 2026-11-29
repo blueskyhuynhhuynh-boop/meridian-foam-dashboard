@@ -1,5 +1,7 @@
 # Meridian Foam Co. Price Desk
 
+[Open the live synthetic dashboard](https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/)
+
 Synthetic ITOM 4336 class project. See [PROJECT_SPEC.md](PROJECT_SPEC.md) and [HANDOFF.md](HANDOFF.md). Run from the class repository with Python 3.12 and Node 24.
 
 ```powershell
