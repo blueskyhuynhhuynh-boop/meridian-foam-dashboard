@@ -55,9 +55,10 @@ The draft at delivery/Meridian_Foam_Co_project_DRAFT.zip uses an explicit class-
 
 The owner authorized local implementation, milestone commits, ordinary pushes to the confirmed class repository, Pages/Streamlit publishing to verified targets, and additive MySQL writes after rotation. Preserve existing history and data. Ask before destructive operations and uncertain destinations.
 
-1. GitHub device sign-in and class author setup are complete. The authenticated GitHub list has no identifiable class repository or organization. Canvas needs SMU sign-in and Streamlit Community Cloud is at its sign-in screen. After Canvas sign-in, check the official repository/branch and starter policy before setting origin. Verify the intended Streamlit account and app destination.
+1. GitHub device sign-in and class author setup are complete. The authenticated GitHub list has no identifiable class repository or organization. Canvas sign-in and the official group file-upload destination are verified. The assignment and instructor announcement list no assigned repository or branch. Confirm the separate public repository for Pages and the bonus before creating it. Streamlit still needs sign-in.
 2. Rotate the shared MySQL password with the teammate and enter only the replacement in ignored .env and later Streamlit Secrets. Local ignored .env and .streamlit/secrets.toml were prepared with the assigned settings and blank passwords. The instructor's message establishes the target and combined 10-connection limit. Values do not belong in evidence or logs.
-3. Loc runs the personal walkthrough in work/ACCEPTANCE.md and reports actual outcomes. Both students write the synthesis and rehearse using work/PRESENTATION.md. The rubric reserves synthesis authorship for the team. Verify submission through the instructor's stated destination and leave the receipt pending until observed.
+3. Upload the project ZIP, technical report and team-authored synthesis to [Canvas Project Delivery](https://smu.instructure.com/courses/154375/assignments/1378831). Canvas lists December 2, 2026 at 11:59 p.m. in the signed-in view. Keep the owner's earlier 6 p.m. America/Chicago target. The upload affects the full project group. Neither the assignment nor the project announcement identifies an assigned GitHub repo. Proposed public destination is blueskyhuynhhuynh-boop/meridian-foam-dashboard on main, with Pages serving /docs. Wait for confirmation before creating or publishing it.
+4. Loc runs the personal walkthrough in work/ACCEPTANCE.md and reports actual outcomes. Both students write the synthesis and rehearse using work/PRESENTATION.md. The rubric reserves synthesis authorship for the team. Verify submission through the instructor's stated destination and leave the receipt pending until observed.
 
 Milestone 4945f40 passed staged path, placeholder-only credential, and whitespace checks. The raw CSV line endings are recognized without changing file bytes. After checking the exact class destination, push normally, monitor the actual Actions run, configure Pages for the verified branch and /docs, and test the live URL. See bonus/README.md for conditional commands.
 
@@ -79,7 +80,7 @@ Update the handoff after each milestone, before long work or a model/session cha
 
 ## Verified project completion
 
-**37 / 44 requirements · 84.09%.** Each row has equal weight. Only VERIFIED COMPLETE counts. This internal measure does not predict the course grade. The row IDs and denominator stay fixed unless the owner changes scope.
+**38 / 44 requirements · 86.36%.** Each row has equal weight. Only VERIFIED COMPLETE counts. This internal measure does not predict the course grade. The row IDs and denominator stay fixed unless the owner changes scope.
 
 | ID | Requirement | Status | Evidence | Exact remaining action |
 |---|---|---|---|---|
@@ -120,13 +121,13 @@ Update the handoff after each milestone, before long work or a model/session cha
 | P35 | User walkthrough instructions and expected results | VERIFIED COMPLETE | work/ACCEPTANCE.md | None. |
 | P36 | Loc personally completes the single, combined and reset walkthrough | PENDING | Instructions ready, no observed result from Loc | Loc follows the steps and reports the outcomes. |
 | P37 | Milestone commit created and checked | VERIFIED COMPLETE | Local Git commit 4945f40 on main with 55 staged class paths and privacy checks | None for local commit. |
-| P38 | Instructor's submission destination and branch verified | BLOCKED | Course delivery guide allows ZIP or GitHub link. No team assignment direction is available. | Supply or open Canvas assignment instructions. Verify exact repository, branch and starter policy. |
+| P38 | Instructor submission destination and applicable branch verified | VERIFIED COMPLETE | [Canvas Project Delivery](https://smu.instructure.com/courses/154375/assignments/1378831) accepts a group file upload. The rubric allows the ZIP route, for which no Git branch is required. | None for Canvas. The public deployment branch remains pending in P23 and P39. |
 | P39 | Approved GitHub Pages deployment and live browser verification | BLOCKED | Local docs/ and browser checks only | Verify destination and account access, push, configure Pages and verify live scenarios. |
 | P40 | Project ZIP or permitted repository package prepared | VERIFIED COMPLETE | delivery/Meridian_Foam_Co_project_DRAFT.zip passed manifest and integrity checks | None for local packaging. Submission is tracked separately. |
 | P41 | Technical report with evidence and AI-use statement finalized | VERIFIED COMPLETE | delivery/Technical_Report.pdf, verified local results and pending links clearly marked | None. Append human and live evidence when observed. |
 | P42 | Team-authored synthesis PDF delivered | PENDING | Course guide requires student authorship | Loc and Paisley write and save the one-to-two-page synthesis. |
 | P43 | Presentation walkthrough and questions rehearsed by the team | PENDING | work/PRESENTATION.md contains timing, script and rehearsal checklist | Loc and Paisley rehearse, time and record observed outcomes. |
-| P44 | Course submission receipt verified | BLOCKED | Local report and bundle ready | Confirm official destination, perform required final submission and verify receipt. |
+| P44 | Course submission receipt verified | BLOCKED | [Canvas Project Delivery](https://smu.instructure.com/courses/154375/assignments/1378831) shows group file upload and submission pending | Loc and Paisley finish the team synthesis, then submit the ZIP, report and synthesis and verify the receipt. |
 
 ### Course UX criterion outside the owner’s revised scope
 
@@ -155,3 +156,4 @@ Loc replaced the original 90-second classmate test with his personal walkthrough
 | 2026-11-29 additional browser and forecast verification | 35 / 44 (79.55%) | 0 / 8 (0.00%) |
 | 2026-11-29 final local report and authorized bonus readiness | 36 / 44 (81.82%) | 3 / 8 (37.50%) |
 | 2026-11-29 authenticated GitHub and verified local milestone commit | 37 / 44 (84.09%) | 3 / 8 (37.50%) |
+| 2026-11-29 verified official Canvas group upload route | 38 / 44 (86.36%) | 3 / 8 (37.50%) |

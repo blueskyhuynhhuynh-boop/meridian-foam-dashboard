@@ -69,7 +69,7 @@ alt = RUNS / "20261129T225908-a40ec87f" / "dashboard.png"
 flow.append(Image(alt, width=490, height=378))
 para("Alternate run 20261129T225908-a40ec87f, after the two price changes.")
 para("7. Cloud bonus", "Heading2")
-para("GitHub Pages URL is pending verification of the course repository. The Streamlit interface and database code are available locally. The live MySQL connection, loaded rows and Streamlit URL are pending password rotation and deployment access.")
+para("Course delivery is a group upload in Canvas. The GitHub Pages URL is pending confirmation of a separate public repository. The Streamlit interface and database code are available locally. The live MySQL connection, loaded rows and Streamlit URL are pending password rotation and deployment access.")
 para("8. AI-use statement", "Heading2")
 para("Codex assisted with implementation, tests, dashboard design, the spreadsheet comparison and this technical report. Claude Code coordinated the live refresh and review. Chrome DevTools MCP tested the browser. The team should update this statement after final editing.")
 (ROOT/"delivery").mkdir(exist_ok=True)
