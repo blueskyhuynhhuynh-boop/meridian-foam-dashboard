@@ -2,7 +2,7 @@
 
 Proposed by the AI assistant on 2026-11-30. The team confirms or overrules each one.
 
-Nothing here is a team decision yet. Each entry gives the options, the proposal that was built, why, and the evidence. Write your decision on the blank line. Figures come from the active synthetic run 20261129T230852-aca4484f.
+On 2026-11-30 the project owner approved all ten as proposed, in one chat message and without adding reasons. That is recorded on each decision line. The second team member's decision is not recorded, and either member can still overrule a proposal by rewriting its line. Each entry gives the options, the proposal that was built, why, and the evidence. Figures come from the active synthetic run 20261129T230852-aca4484f.
 
 ## 1. Who does the arithmetic
 
@@ -11,7 +11,7 @@ Nothing here is a team decision yet. Each entry gives the options, the proposal 
 - Why: a language model can state a wrong number with confidence. Code gives the same answer every time and can be checked by hand. The model adds plain words, not numbers.
 - Evidence: `bonus/advisor.py` takes every profit figure from the project's own `bonus.pricing.project`. `tests/test_advisor.py` checks it against the hand-calculated two-product fixture. An instruction planted in a question leaves the evidence unchanged (`test_ask_writes_the_run_folder_from_the_tracked_files`).
 
-Team decision:
+Team decision: confirmed as proposed. The project owner approved all ten proposals in one chat message on 2026-11-30 ("I approved") and gave no reasons beyond the proposal's own. The second team member's decision is not recorded.
 
 ## 2. Which price moves are compared
 
@@ -20,7 +20,7 @@ Team decision:
 - Why: a fixed list is small enough to check by hand. A "best price" would look more exact than an assumed customer response allows. Each move changes one product's price. Combined moves are not ranked. Moves for the same product are alternatives, so the evidence's limits say to pick at most one per product.
 - Evidence: the active run gives 13 ranked entries: 12 moves and Keep prices. `--move BLK=3.82` adds EPS blocks at CAD 3.82/kg, which gains CAD 908.36 a month as assumed, the same figure as the dashboard check in `work/ACCEPTANCE.md`.
 
-Team decision:
+Team decision: confirmed as proposed. The project owner approved all ten proposals in one chat message on 2026-11-30 ("I approved") and gave no reasons beyond the proposal's own. The second team member's decision is not recorded.
 
 ## 3. How uncertainty is shown
 
@@ -29,7 +29,7 @@ Team decision:
 - Why: nobody has measured how customers react, so the response rate is an assumption. Three cases show whether a move survives a wrong assumption. A probability would be an invented number.
 - Evidence: on the active run 5 moves are robust, 1 depends on demand and 6 are to avoid. The verdict rule is tested in `test_hand_calculated_profit_changes_and_verdicts`, and `scripts/check_advice.py` applies it again on its own. Each move states two response rates: where it stops paying as assumed, and where its verdict stops being robust. The second is the first divided by 1.5 for a rise and by 0.5 for a cut. For the top move on the active run they are -2.04 and -1.36, against an assumption of -0.85. `test_break_even_figures_pros_and_cons` pins both and shows the verdict changing at the second.
 
-Team decision:
+Team decision: confirmed as proposed. The project owner approved all ten proposals in one chat message on 2026-11-30 ("I approved") and gave no reasons beyond the proposal's own. The second team member's decision is not recorded.
 
 ## 4. How the moves are ranked
 
@@ -38,7 +38,7 @@ Team decision:
 - Why: a move that can lose money should not rank above changing nothing. Leadership reads from the top, so the safe moves come first.
 - Evidence: raising EPS sheets 10% has the fourth-largest gain as assumed (CAD 743.90) but ranks seventh, below Keep prices, because it loses CAD 40.96 a month if customers react 50% more. Order and ties are tested in `test_ranking_order_custom_moves_and_stable_ties`.
 
-Team decision:
+Team decision: confirmed as proposed. The project owner approved all ten proposals in one chat message on 2026-11-30 ("I approved") and gave no reasons beyond the proposal's own. The second team member's decision is not recorded.
 
 ## 5. What counts as a number in an answer
 
@@ -50,7 +50,7 @@ Team decision:
 - Known gaps, honest text that fails: a count of 100 or more that is not in the evidence, such as "120 days". Sub-numbering such as "1.1". A figure of speech such as "100% sure". A product name that contains a checked number, because a number in a data cell is never evidence.
 - The check catches slips. It does not stop an answer written to dodge it, and it proves the figures, not the reasoning.
 
-Team decision:
+Team decision: confirmed as proposed. The project owner approved all ten proposals in one chat message on 2026-11-30 ("I approved") and gave no reasons beyond the proposal's own. The second team member's decision is not recorded.
 
 ## 6. Who checks an answer
 
@@ -59,9 +59,9 @@ Team decision:
 - Why: a writer that checks itself is not a check. One retry fixes a slip. More retries would be fishing for a pass.
 - Evidence: `test_check_passes_a_good_answer_and_fails_a_bad_answer_or_tampered_evidence` and `test_checker_formula_agrees_with_the_engine_across_a_price_sweep`. The two scripts were also run by hand in a scratch copy: FAIL on a planted figure, PASS after the fix, FAIL on edited evidence.
 - Known gap: the script recomputes each move's exact profit change, its profit after the move, its two response rates, the profit at today's prices and the verdict. Everything else rests on the seal: the display strings an answer quotes, the list of allowed numbers, kg and revenue changes, history and forecast, the ranking order and the decision sentence. Someone who edits `evidence.json` and also recomputes the seal in `request.json` can change any of those unnoticed. The writer agent has no shell, so it cannot compute a seal.
-- Accepted risk: only instructions keep the two agents away from `.env` and `.streamlit/secrets.toml`. The project has no `.claude/settings.json` that denies reading them. The slash command and both agents have not been run in Claude Code yet.
+- Accepted risk: only instructions keep the two agents away from `.env` and `.streamlit/secrets.toml`. The project has no `.claude/settings.json` that denies reading them. The slash command and both agents first ran in Claude Code on 2026-11-30, once, with a plain question (`work/advisor-run-evidence.json`).
 
-Team decision:
+Team decision: confirmed as proposed. The project owner approved all ten proposals in one chat message on 2026-11-30 ("I approved") and gave no reasons beyond the proposal's own. The second team member's decision is not recorded.
 
 ## 7. Persona and voice
 
@@ -70,7 +70,7 @@ Team decision:
 - Why: the owner asked for the style of a classic sales coach. The style is described and no person is named, because the project is synthetic and the advisor must not pass as a person. One persona file serves both surfaces, so they cannot drift apart.
 - Evidence: `bonus/advisor_persona.md` and `PersonaTests` in `tests/test_advisor.py`.
 
-Team decision:
+Team decision: confirmed as proposed. The project owner approved all ten proposals in one chat message on 2026-11-30 ("I approved") and gave no reasons beyond the proposal's own. The second team member's decision is not recorded.
 
 ## 8. Where the advisor runs
 
@@ -80,7 +80,7 @@ Team decision:
 - Evidence: `tests/test_advisor_app.py` runs the page with mocked data and a stand-in for the model, and tests the second call: accepted first time, rejected then answered, and rejected twice. The chat has not been checked against the live Claude API, so nobody has seen yet whether the account accepts the fallback beta.
 - Known gaps, left for the team: wrong access codes are not counted or slowed, and the page accepts a short code set by hand, so the code's length is the only guard. In database mode the sales rows read from MySQL are counted but not compared with the local file. A custom price far from today's can become the page's decision line, and a custom move outside the top three gets no pros and cons. A question that fails is shown only until the next action, although it counted. The SDK may repeat a call that got no reply in time, so one question can wait about six minutes. A reviewer expects each new session to pay for writing the long prompt to the cache again. That was not measured.
 
-Team decision:
+Team decision: confirmed as proposed. The project owner approved all ten proposals in one chat message on 2026-11-30 ("I approved") and gave no reasons beyond the proposal's own. The second team member's decision is not recorded.
 
 ## 9. How secrets are entered
 
@@ -90,13 +90,13 @@ Team decision:
 - Evidence: `tests/test_set_secrets.py` uses scripted answers and stand-ins for the database. `tests/test_no_secrets.py` scans every file git tracks or would add. The helper has not been run in a real terminal and no password has been changed with it.
 - Known gaps, left for the team: with its input and output both sent to the Windows null device the helper does not refuse. It waits at the first hidden question, and nothing can be typed in or written that way. Each stored value is typed once, so a slip of the keyboard is stored as typed. Only a new database password is typed twice and tested. The secret scan knows one key prefix and three setting names. It does not find other vendors' keys or a password written in a sentence or a web address.
 
-Team decision:
+Team decision: confirmed as proposed. The project owner approved all ten proposals in one chat message on 2026-11-30 ("I approved") and gave no reasons beyond the proposal's own. The second team member's decision is not recorded.
 
 ## 10. Scope and release
 
 - Options: (a) merge the `advisor` branch into `main` before the deadline. (b) Show it from the branch at the presentation and leave `main` as published. (c) Leave it out of the submission.
 - Proposal: merge only after one live `/ask-advisor` run passes its review and both students can explain every advisor file. Otherwise choose (b). A reviewed run folder under `work/runs/advisor-.../` may be kept as evidence: `tests/browser.mjs` now reads refresh run folders only.
 - Why: the published dashboard is finished and verified. The advisor is an add-on and should not put that at risk two days before the deadline. It is tracked apart from the 40 / 44 main scope.
-- Evidence: the branch changes nothing under `docs/` or `data/raw/` and leaves `scripts/refresh_price_desk.py` alone. Every earlier test still passes. The add-on is on branch `advisor` only: nothing is merged into `main` or published. In a scratch copy, `node tests/browser.mjs` passed both without and with an advisor run folder present.
+- Evidence: the branch changes nothing under `docs/` or `data/raw/` and leaves `scripts/refresh_price_desk.py` alone. Every earlier test still passes. The live run the proposal asks for passed its review on 2026-11-30: `work/runs/advisor-20261130T232336-b7060c60/review.json` says PASS, with 36 profit changes recomputed and 42 answer figures matched. In a scratch copy, `node tests/browser.mjs` passed both without and with an advisor run folder present.
 
-Team decision:
+Team decision: (a), merge into `main`. On 2026-11-30 the project owner approved this proposal with the other nine and separately approved putting the advisor into the submission. The live run passed its review afterwards, on the same day. Whether both students can explain every advisor file is for the team to settle before the presentation. The second team member's decision is not recorded.

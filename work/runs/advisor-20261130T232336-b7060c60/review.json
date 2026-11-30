@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "run": "advisor-20261130T232336-b7060c60",
+  "checked": {
+    "profitChanges": 36,
+    "answerFigures": 42
+  },
+  "reasons": []
+}
