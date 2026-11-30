@@ -168,3 +168,5 @@ Executive enhancement checklist (tracked separately). PASS locally for all four 
 Rerun from the class root with a local docs server on port 8000: node tests/browser.mjs, then python -B scripts/check_dashboard_mcp.py. After publishing, node tests/browser.mjs --live checks the public release directly. Secrets and live MySQL are outside this revision.
 
 The evidence-only follow-up CI run failed during Linux Chrome startup before any page assertions. Browser automation now runs on the Windows runner used by the class workflow, with a longer startup allowance. Python and pricing CI remain on Linux. Rerun node tests/browser.mjs and inspect the two acceptance jobs on the latest main commit.
+
+A second CI check opened Chrome but observed zero KPI cards on the external preview server. The browser suite now starts its own loopback server on a free port, serving explicit JavaScript module MIME types. node tests/browser.mjs requires only Node and Chrome. The MCP script still uses the Python preview server on port 8000.

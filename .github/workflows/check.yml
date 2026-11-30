@@ -24,7 +24,4 @@ jobs:
         with:
           node-version: '24'
       - name: Verify executive dashboard in Chrome
-        shell: pwsh
-        run: |
-          Start-Process python -ArgumentList '-m','http.server','8000','--bind','127.0.0.1','--directory','docs' -WindowStyle Hidden
-          node tests/browser.mjs
+        run: node tests/browser.mjs

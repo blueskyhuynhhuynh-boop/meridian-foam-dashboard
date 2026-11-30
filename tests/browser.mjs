@@ -1,3 +1,4 @@
+import {createServer} from "node:http";
 import {checkExecutive} from "./executive.mjs";
 // Local Chrome smoke test and evidence captures for both generated runs.
 import {spawn} from "node:child_process";
@@ -11,7 +12,21 @@ const profile=await mkdtemp(join(tmpdir(),"meridian-chrome-"));
 const chrome=spawn(process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe",
   ["--headless=new","--remote-debugging-port=0","--user-data-dir="+profile,"--window-size=1360,1130","--no-first-run","--disable-dev-shm-usage","about:blank"],
   {windowsHide:true,stdio:"ignore"});
-let socket;
+let socket, server;
+async function localPreview() {
+  const types={"index.html":"text/html","app.mjs":"text/javascript","pricing.mjs":"text/javascript",
+    "charts.mjs":"text/javascript","style.css":"text/css","data.json":"application/json"};
+  server=createServer(async (req,res)=>{
+    const file=new URL(req.url,"http://localhost").pathname.slice(1)||"index.html";
+    if(!Object.hasOwn(types,file)){res.writeHead(404).end();return;}
+    try {
+      const bytes=await readFile(join("docs",file));
+      res.writeHead(200,{"Content-Type":types[file]+"; charset=utf-8"}).end(bytes);
+    } catch {res.writeHead(500).end();}
+  });
+  await new Promise((resolve,reject)=>server.once("error",reject).listen(0,"127.0.0.1",resolve));
+  return "http://127.0.0.1:"+server.address().port+"/";
+}
 try {
   let port;
   for(let i=0;i<500 && !port;i++) {
@@ -53,7 +68,7 @@ try {
     assert.ok(!result.exceptionDetails,result.exceptionDetails?.text);
     return result.result.value;
   }
-  const site=live?"https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/":"http://127.0.0.1:8000/";
+  const site=live?"https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/":await localPreview();
   const active=JSON.parse(await readFile("docs/data.json","utf8")).runId;
   for(const folder of (live?[active]:(await readdir("work/runs")).sort())){
     const path=join("work/runs",folder);
@@ -62,7 +77,7 @@ try {
     payload=await readFile(join(path,"dashboard.json"));
     const data=JSON.parse(payload);
     await call("Page.navigate",{url:site+"?run="+folder});
-    for(let i=0;i<75;i++){
+    for(let i=0;i<250;i++){
       if(await evaluate("document.querySelectorAll('.metric').length===4 && location.search.includes("+JSON.stringify(folder)+")")) break;
       await new Promise(r=>setTimeout(r,80));
     }
@@ -122,6 +137,7 @@ try {
   }
   assert.deepEqual(errors,[]);
 } finally {
+  server?.close();
   socket?.close();
   chrome.kill();
 }
