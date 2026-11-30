@@ -69,7 +69,7 @@ alt = RUNS / "20261129T225908-a40ec87f" / "dashboard.png"
 flow.append(Image(alt, width=490, height=378))
 para("Alternate run 20261129T225908-a40ec87f, after the two price changes.")
 para("7. Cloud bonus", "Heading2")
-para('Course delivery is a group upload in Canvas. The <a href="https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/" color="#123f34">live GitHub Pages dashboard</a> passed the browser flow checks. The <a href="https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard/actions/runs/46324407281" color="#123f34">GitHub Actions run</a> passed. The Streamlit interface and database code are available locally. The live MySQL connection, loaded rows and Streamlit URL are pending password rotation and deployment access.')
+para('Course delivery is a group upload in Canvas. The <a href="https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/" color="#123f34">live GitHub Pages dashboard</a> passed the browser flow checks. The <a href="https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard/actions/runs/46350291181" color="#123f34">GitHub Actions run</a> passed. The Streamlit interface and database code are available locally. The live MySQL connection, loaded rows and Streamlit URL are pending password rotation and deployment access.')
 para("8. AI-use statement", "Heading2")
 para("Codex assisted with implementation, tests, dashboard design, the spreadsheet comparison and this technical report. Claude Code coordinated the live refresh and review. Chrome DevTools MCP tested the browser. The team should update this statement after final editing.")
 flow.append(PageBreak())
@@ -83,7 +83,7 @@ matrix([
 para("The bridge attributes the profit movement to each product. The volume chart includes unchanged products. The sensitivity curve varies one price at a time and keeps the other scenario prices fixed. Use its value table to compare a candidate price with baseline and current markers.")
 para("Break-even volume equals baseline product contribution divided by scenario contribution per kg. A price cut can require additional volume. A product with no baseline volume, no positive baseline contribution or no positive scenario unit contribution has no positive-volume target in this view. Profit can be negative. Zero revenue leaves operating margin undefined.")
 para("Calculations retain full precision until display. A difference computed before rounding can differ by a cent from subtracting displayed totals. Margin movements use percentage points. Relative changes have a percentage only for a positive baseline.")
-para("Browser acceptance compared displayed totals, product contributions, chart tables and sensitivity values with independently calculated expectations. Single, combined, toggle-off and reset flows passed, including zero revenue, negative profit and layouts at 1360, 375 and 320 pixels. The personal walkthrough is still pending.")
+para("Browser acceptance compared displayed totals, product contributions, chart tables and sensitivity values with independently calculated expectations. Single, combined, toggle-off and reset flows passed, including zero revenue, negative profit and layouts at 1360, 375 and 320 pixels. The same executive scenarios passed on the live Pages release 18f6822. The personal walkthrough is still pending.")
 (ROOT/"delivery").mkdir(exist_ok=True)
 SimpleDocTemplate(str(ROOT/"delivery/Technical_Report.pdf"),leftMargin=54,rightMargin=54,
                   topMargin=42,bottomMargin=42,title="Meridian Foam Co. Price Desk").build(flow)
