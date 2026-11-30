@@ -83,7 +83,8 @@ def inspect_project(cursor):
 
 
 def active_export():
-    raw = (ROOT/"docs/data.json").read_bytes()
+    # Unix line endings first, so a Windows checkout and the Linux deployment name the same snapshot.
+    raw = (ROOT/"docs/data.json").read_bytes().replace(b"\r\n", b"\n")
     return hashlib.sha256(raw).hexdigest(), raw.decode("utf-8")
 
 

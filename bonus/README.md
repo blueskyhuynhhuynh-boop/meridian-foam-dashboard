@@ -1,6 +1,6 @@
 # Optional Streamlit and MySQL bonus
 
-The Streamlit app reads the SHA-256-addressed snapshot matching `docs/data.json` from MySQL and verifies the generated sales count. The static dashboard and Streamlit use the same pricing contract, checked by comparing Python against the browser scenarios.
+The Streamlit app reads the SHA-256-addressed snapshot matching `docs/data.json` from MySQL and verifies the generated sales count. The snapshot ID is taken from the file with Unix line endings, so a Windows checkout that loads the database and the Linux deployment that reads it agree. The static dashboard and Streamlit use the same pricing contract, checked by comparing Python against the browser scenarios.
 
 ## Verified local commands
 

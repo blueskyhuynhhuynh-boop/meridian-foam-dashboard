@@ -1,5 +1,6 @@
 """Local pricing parity, Streamlit AppTest, and mocked MySQL checks."""
 from contextlib import contextmanager
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -96,3 +97,13 @@ class BonusTests(unittest.TestCase):
             self.assertFalse(app.checkbox(key="on-SHT").value)
             self.assertEqual(app.number_input(key="price-BLK").value,3.57)
             self.assertEqual(app.metric[2].value,"10,195.50 CAD")
+
+    def test_snapshot_id_is_the_same_for_windows_and_unix_line_endings(self):
+        # Git gives a Windows checkout CRLF and the Linux deployment LF. Both must name one MySQL snapshot.
+        unix = (ROOT/"docs/data.json").read_bytes().replace(b"\r\n", b"\n")
+        for raw in (unix, unix.replace(b"\n", b"\r\n")):
+            with patch.object(Path, "read_bytes", return_value=raw):
+                digest, payload = mysql_store.active_export()
+            self.assertEqual(digest, hashlib.sha256(unix).hexdigest())
+            self.assertNotIn("\r", payload)
+            self.assertEqual(json.loads(payload), SAMPLE)
