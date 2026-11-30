@@ -195,7 +195,7 @@ Checklist. PASS means the assistant ran it and saw the result on November 30, af
 - NOT RUN | Live chat. No Claude API key was used and no call reached the Claude API. Whether the account accepts the fallback beta is not known.
 - NOT RUN | scripts/set_secrets.py in a real terminal, and its optional database password change.
 - NOT RUN | The Advisor page against the class MySQL database. Database mode ran only with stand-ins.
-- NOT RUN | GitHub Actions on the advisor branch. The new tests have run on Windows only.
+- PASS | GitHub Actions on the advisor branch, pull request 1. The Linux job (Python tests and pricing scenarios, with the anthropic package installed from requirements.txt) and the Windows Chrome job both passed, for the push and for the pull request. It was the first run of the new tests on Linux.
 
 Needs the team, in this order:
 
