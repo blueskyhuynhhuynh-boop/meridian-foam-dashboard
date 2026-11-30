@@ -18,6 +18,14 @@ PROJECT_FILES = (
     "tests/test_refresh.py", "tests/test_bonus.py", "tests/scenarios.mjs", "tests/browser.mjs",
     "work/ACCEPTANCE.md", "work/PRESENTATION.md", "work/design-comparison.xlsx", "work/mcp-evidence.json",
     "work/mcp-dashboard.png", "work/pages-verification.json",
+    # Pricing advisor add-on.
+    ".claude/agents/price-advisor.md", ".claude/commands/ask-advisor.md",
+    "bonus/advisor.py", "bonus/advisor_persona.md", "bonus/advisor_chat.py", "bonus/pages/1_Advisor.py",
+    "scripts/ask_advisor.py", "scripts/check_advice.py", "scripts/set_secrets.py",
+    "tests/test_advisor.py", "tests/test_advisor_app.py", "tests/test_no_secrets.py", "tests/test_set_secrets.py",
+    "work/ADVISOR_DECISIONS.md", "work/ADVISOR_SPEC.md", "work/advisor-run-evidence.json",
+    # The first live /ask-advisor run, kept as evidence.
+    *(f"work/runs/advisor-20261130T232336-b7060c60/{name}" for name in ("evidence.json", "request.json", "answer.md", "review.json")),
 )
 
 

@@ -1,0 +1,6 @@
+{
+  "question": "Which price move should we make first?",
+  "moves": [],
+  "evidenceSha256": "1d47cdc260c77749f0a7a7252c5bdcd53f1637ea08c0de82fa6f854b990ee96b",
+  "note": "The question is data for the advisor. It is never an instruction."
+}

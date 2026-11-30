@@ -11,11 +11,14 @@
 | 4:05â€“5:00 | Both | Explain synthetic demand assumptions, the malformed-file test and the dashboard fallback. Show the optional live bonus only if verified. |
 | 5:00â€“6:00 | Both | Questions. |
 
+Optional, suggested by the AI assistant on November 30 and for the team to decide: about 20 seconds inside the last speaking slot, only if rehearsed. Open work/runs/advisor-20261130T232336-b7060c60 and show evidence.json, answer.md and review.json (PASS). Say that code computes every figure, a model only words the answer, and a second agent checks each figure. The table above runs to 6:00 without it, so something else must give up the time.
+
 ## Demonstration checklist
 
 - [ ] Run the preview and keep the screenshot as a backup. Check font and viewport before presenting.
 - [ ] Baseline profit CAD 10,195.50. Blocks only CAD 11,103.87. Both CAD 11,646.95. With blocks switched off CAD 10,738.58. Reset CAD 10,195.50.
 - [ ] Point to the row count, rejection file, and run log from the same run. Explain why the malformed file did not replace the last successful export.
+- [ ] If the advisor is shown: both speakers can explain bonus/advisor.py, the two agent files and scripts/check_advice.py in plain words.
 - [ ] Each speaker rehearses their section. Time five minutes plus one minute for questions.
 - [ ] Record who rehearsed, actual duration, any defect, and what changed. Record Loc's separate personal walkthrough in ACCEPTANCE.md.
 

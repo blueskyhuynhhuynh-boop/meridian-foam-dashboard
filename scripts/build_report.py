@@ -1,10 +1,16 @@
 """Build the technical evidence draft from the verified synthetic class run."""
+import json
+import sys
 from pathlib import Path
+from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image, PageBreak, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from bonus.advisor import build_evidence
+
 WORK = ROOT / "work"
 RUNS = WORK / "runs"
 styles = getSampleStyleSheet()
@@ -71,7 +77,7 @@ para("Alternate run 20261129T225908-a40ec87f, after the two price changes.")
 para("7. Cloud bonus", "Heading2")
 para('Course delivery is a group upload in Canvas. The <a href="https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/" color="#123f34">live GitHub Pages dashboard</a> passed the browser flow checks. The <a href="https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard/actions/runs/46350291181" color="#123f34">GitHub Actions run</a> passed. The Streamlit interface and database code are available locally. The live MySQL connection, loaded rows and Streamlit URL are pending password rotation and deployment access.')
 para("8. AI-use statement", "Heading2")
-para("Codex assisted with implementation, tests, dashboard design, the spreadsheet comparison and this technical report. Claude Code coordinated the live refresh and review. Chrome DevTools MCP tested the browser. The team should update this statement after final editing.")
+para("Codex assisted with implementation, tests, dashboard design, the spreadsheet comparison and this technical report. Claude Code coordinated the live refresh and review and, on November 30, built the pricing advisor add-on from a written spec (work/ADVISOR_SPEC.md): engine, checker, agent files, Streamlit page, tests and documents, then reviewed it with further agents and ran one live question. Inside the advisor, code computes every figure and a Claude model only words the explanation. Chrome DevTools MCP tested the browser. The team should update this statement after final editing.")
 flow.append(PageBreak())
 para("9. Executive pricing decision", "Heading2")
 para("Increasing blocks to CAD 3.82/kg and sheets to CAD 5.13/kg lifts modeled monthly operating profit from CAD 10,195.50 to CAD 11,646.95. Margin moves from 13.61% to 15.81%. Revenue and volume decline. The improvement depends on customers responding as assumed.")
@@ -84,6 +90,11 @@ para("The bridge attributes the profit movement to each product. The volume char
 para("Break-even volume equals baseline product contribution divided by scenario contribution per kg. A price cut can require additional volume. A product with no baseline volume, no positive baseline contribution or no positive scenario unit contribution has no positive-volume target in this view. Profit can be negative. Zero revenue leaves operating margin undefined.")
 para("Calculations retain full precision until display. A difference computed before rounding can differ by a cent from subtracting displayed totals. Margin movements use percentage points. Relative changes have a percentage only for a positive baseline.")
 para("Browser acceptance compared displayed totals, product contributions, chart tables and sensitivity values with independently calculated expectations. Single, combined, toggle-off and reset flows passed, including zero revenue, negative profit and layouts at 1360, 375 and 320 pixels. The same executive scenarios passed on the live Pages release 18f6822. The personal walkthrough is still pending.")
+para("10. Pricing advisor add-on", "Heading2")
+# The advisor's own sentence for the active run, computed here by its engine so the report cannot drift from it.
+decision = escape(build_evidence(json.loads((ROOT/"docs/data.json").read_text(encoding="utf-8")))["decision"])
+para(f"Built on November 30 on a separate branch and tracked apart from the main scope. For each product the advisor prices four fixed steps (-10%, -5%, +5%, +10%), plus keeping prices and any custom price, in three demand cases: as assumed, customers react half as much, and customers react 50% more. Each move is labeled robust, depends on demand or avoid, and the moves are ranked. Code computes every profit figure with the project's pricing function. An AI model only words the explanation, and a checker flags any amount, price, kg figure, percentage or whole number of three or more digits in an answer that is not in the evidence. Smaller whole numbers, years, signs and units are not checked. On the active run: {decision} Each of the two price changes in section 9 is also robust by this test when taken on its own. Among the fixed steps, the 10% packaging rise ranks first.")
+para("Checked locally: hand-calculated unit tests, a second formula that recomputes every profit change, the Streamlit page with mocked data and a stand-in for the model, and a scan for the start of an Anthropic key and for a value given to the three secret settings, which finds none in any file git could publish. Checked live on November 30: /ask-advisor ran once in Claude Code. The price-advisor agent wrote the answer and the pricing-reviewer agent's check passed it on the first try, recomputing 36 profit changes and matching 42 figures in the answer (run advisor-20261130T232336-b7060c60). Not checked live: the chat has made no Claude API call, the secrets helper has not been run in a terminal and the Advisor page has not read the class database. The same review found that the MySQL snapshot ID depended on line endings. That is fixed and tested. Customer response remains a synthetic assumption.")
 (ROOT/"delivery").mkdir(exist_ok=True)
 SimpleDocTemplate(str(ROOT/"delivery/Technical_Report.pdf"),leftMargin=54,rightMargin=54,
                   topMargin=42,bottomMargin=42,title="Meridian Foam Co. Price Desk").build(flow)

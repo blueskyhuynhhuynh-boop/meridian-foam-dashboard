@@ -1,0 +1,2343 @@
+{
+  "meta": {
+    "engine": "advisor-1",
+    "runId": "20261129T230852-aca4484f",
+    "dataDate": {
+      "exact": "2025-12",
+      "display": "December 2025"
+    },
+    "forecastMonth": {
+      "exact": "2026-01",
+      "display": "January 2026"
+    },
+    "responseRate": "A response rate is the % change in kg for a 1% change in price."
+  },
+  "decision": "Raise Molded packaging 10% to CAD 7.15/kg is the top-ranked move and it is robust: operating profit rises by CAD 1,478.42 a month as assumed and still rises in the other two demand cases.",
+  "cases": [
+    {
+      "key": "assumed",
+      "label": "as assumed",
+      "responseFactor": {
+        "exact": "1",
+        "display": "1"
+      }
+    },
+    {
+      "key": "half",
+      "label": "customers react half as much",
+      "responseFactor": {
+        "exact": "0.5",
+        "display": "0.5"
+      }
+    },
+    {
+      "key": "more",
+      "label": "customers react 50% more",
+      "responseFactor": {
+        "exact": "1.5",
+        "display": "1.5"
+      }
+    }
+  ],
+  "baseline": {
+    "label": "Keep prices",
+    "kg": {
+      "exact": "16073.77",
+      "display": "16,073.77 kg"
+    },
+    "revenue": {
+      "exact": "74890.60",
+      "display": "CAD 74,890.60"
+    },
+    "profit": {
+      "exact": "10195.50",
+      "display": "CAD 10,195.50"
+    },
+    "fixedCost": {
+      "exact": "18000.00",
+      "display": "CAD 18,000.00"
+    }
+  },
+  "products": [
+    {
+      "code": "BLK",
+      "name": "EPS blocks",
+      "volume": {
+        "exact": "7351.34",
+        "display": "7,351.34 kg"
+      },
+      "price": {
+        "exact": "3.57",
+        "display": "CAD 3.57/kg"
+      },
+      "cost": {
+        "exact": "2.25",
+        "display": "CAD 2.25/kg"
+      },
+      "margin": {
+        "exact": "1.32",
+        "display": "CAD 1.32/kg"
+      },
+      "response": {
+        "exact": "-1.15",
+        "display": "-1.15"
+      }
+    },
+    {
+      "code": "SHT",
+      "name": "EPS sheets",
+      "volume": {
+        "exact": "4820.05",
+        "display": "4,820.05 kg"
+      },
+      "price": {
+        "exact": "4.83",
+        "display": "CAD 4.83/kg"
+      },
+      "cost": {
+        "exact": "3.05",
+        "display": "CAD 3.05/kg"
+      },
+      "margin": {
+        "exact": "1.78",
+        "display": "CAD 1.78/kg"
+      },
+      "response": {
+        "exact": "-1.45",
+        "display": "-1.45"
+      }
+    },
+    {
+      "code": "PKG",
+      "name": "Molded packaging",
+      "volume": {
+        "exact": "3902.38",
+        "display": "3,902.38 kg"
+      },
+      "price": {
+        "exact": "6.50",
+        "display": "CAD 6.50/kg"
+      },
+      "cost": {
+        "exact": "3.96",
+        "display": "CAD 3.96/kg"
+      },
+      "margin": {
+        "exact": "2.54",
+        "display": "CAD 2.54/kg"
+      },
+      "response": {
+        "exact": "-0.85",
+        "display": "-0.85"
+      }
+    }
+  ],
+  "moves": [
+    {
+      "rank": 1,
+      "kind": "rise",
+      "code": "PKG",
+      "name": "Molded packaging",
+      "label": "Raise Molded packaging 10% to CAD 7.15/kg",
+      "custom": false,
+      "step": {
+        "exact": "10",
+        "display": "+10%"
+      },
+      "price": {
+        "exact": "6.50",
+        "display": "CAD 6.50/kg"
+      },
+      "newPrice": {
+        "exact": "7.15",
+        "display": "CAD 7.15/kg"
+      },
+      "priceChange": {
+        "exact": "0.65",
+        "display": "+CAD 0.65/kg"
+      },
+      "newMargin": {
+        "exact": "3.19",
+        "display": "CAD 3.19/kg"
+      },
+      "verdict": "robust",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "-331.70",
+            "display": "-331.70 kg"
+          },
+          "revenueChange": {
+            "exact": "164.88",
+            "display": "+CAD 164.88"
+          },
+          "profitChange": {
+            "exact": "1478.42",
+            "display": "+CAD 1,478.42"
+          },
+          "profit": {
+            "exact": "11673.92",
+            "display": "CAD 11,673.92"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "-165.85",
+            "display": "-165.85 kg"
+          },
+          "revenueChange": {
+            "exact": "1350.71",
+            "display": "+CAD 1,350.71"
+          },
+          "profitChange": {
+            "exact": "2007.48",
+            "display": "+CAD 2,007.48"
+          },
+          "profit": {
+            "exact": "12202.98",
+            "display": "CAD 12,202.98"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "-497.55",
+            "display": "-497.55 kg"
+          },
+          "revenueChange": {
+            "exact": "-1020.96",
+            "display": "-CAD 1,020.96"
+          },
+          "profitChange": {
+            "exact": "949.35",
+            "display": "+CAD 949.35"
+          },
+          "profit": {
+            "exact": "11144.85",
+            "display": "CAD 11,144.85"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "795.16",
+          "display": "795.16 kg"
+        },
+        "limitShare": {
+          "exact": "20.4",
+          "display": "20.4%"
+        },
+        "predicted": {
+          "exact": "331.70",
+          "display": "331.70 kg"
+        },
+        "predictedShare": {
+          "exact": "8.5",
+          "display": "8.5%"
+        },
+        "cushion": {
+          "exact": "463.46",
+          "display": "+463.46 kg"
+        },
+        "responseRate": {
+          "exact": "-2.04",
+          "display": "-2.04"
+        },
+        "robustRate": {
+          "exact": "-1.36",
+          "display": "-1.36"
+        },
+        "text": "Can lose 795.16 kg (20.4% of its volume) before the rise stops paying. The assumption predicts 331.70 kg (8.5%). Break-even response rate -2.04."
+      },
+      "pros": [
+        "Adds CAD 1,478.42 a month to operating profit as assumed.",
+        "Pays if customers react half as much: +CAD 2,007.48 a month.",
+        "Pays if customers react 50% more: +CAD 949.35 a month.",
+        "Margin of safety of 463.46 kg: it can lose 795.16 kg and the assumption predicts 331.70 kg.",
+        "Revenue also rises, by CAD 164.88 a month as assumed."
+      ],
+      "cons": [
+        "Sells 331.70 kg less a month as assumed.",
+        "Rests on an unmeasured assumption: a response rate of -0.85."
+      ],
+      "whatWouldChange": "The verdict is robust only while the response rate is closer to zero than -1.36. It stops paying if the response rate is further from zero than -2.04. The assumption is -0.85."
+    },
+    {
+      "rank": 2,
+      "kind": "rise",
+      "code": "BLK",
+      "name": "EPS blocks",
+      "label": "Raise EPS blocks 10% to CAD 3.93/kg",
+      "custom": false,
+      "step": {
+        "exact": "10",
+        "display": "+10%"
+      },
+      "price": {
+        "exact": "3.57",
+        "display": "CAD 3.57/kg"
+      },
+      "newPrice": {
+        "exact": "3.93",
+        "display": "CAD 3.93/kg"
+      },
+      "priceChange": {
+        "exact": "0.36",
+        "display": "+CAD 0.36/kg"
+      },
+      "newMargin": {
+        "exact": "1.68",
+        "display": "CAD 1.68/kg"
+      },
+      "verdict": "robust",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "-852.51",
+            "display": "-852.51 kg"
+          },
+          "revenueChange": {
+            "exact": "-703.88",
+            "display": "-CAD 703.88"
+          },
+          "profitChange": {
+            "exact": "1214.27",
+            "display": "+CAD 1,214.27"
+          },
+          "profit": {
+            "exact": "11409.77",
+            "display": "CAD 11,409.77"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "-426.25",
+            "display": "-426.25 kg"
+          },
+          "revenueChange": {
+            "exact": "971.30",
+            "display": "+CAD 971.30"
+          },
+          "profitChange": {
+            "exact": "1930.38",
+            "display": "+CAD 1,930.38"
+          },
+          "profit": {
+            "exact": "12125.88",
+            "display": "CAD 12,125.88"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "-1278.76",
+            "display": "-1,278.76 kg"
+          },
+          "revenueChange": {
+            "exact": "-2379.05",
+            "display": "-CAD 2,379.05"
+          },
+          "profitChange": {
+            "exact": "498.16",
+            "display": "+CAD 498.16"
+          },
+          "profit": {
+            "exact": "10693.66",
+            "display": "CAD 10,693.66"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "1575.29",
+          "display": "1,575.29 kg"
+        },
+        "limitShare": {
+          "exact": "21.4",
+          "display": "21.4%"
+        },
+        "predicted": {
+          "exact": "852.51",
+          "display": "852.51 kg"
+        },
+        "predictedShare": {
+          "exact": "11.6",
+          "display": "11.6%"
+        },
+        "cushion": {
+          "exact": "722.78",
+          "display": "+722.78 kg"
+        },
+        "responseRate": {
+          "exact": "-2.13",
+          "display": "-2.13"
+        },
+        "robustRate": {
+          "exact": "-1.42",
+          "display": "-1.42"
+        },
+        "text": "Can lose 1,575.29 kg (21.4% of its volume) before the rise stops paying. The assumption predicts 852.51 kg (11.6%). Break-even response rate -2.13."
+      },
+      "pros": [
+        "Adds CAD 1,214.27 a month to operating profit as assumed.",
+        "Pays if customers react half as much: +CAD 1,930.38 a month.",
+        "Pays if customers react 50% more: +CAD 498.16 a month.",
+        "Margin of safety of 722.78 kg: it can lose 1,575.29 kg and the assumption predicts 852.51 kg."
+      ],
+      "cons": [
+        "Revenue falls by CAD 703.88 a month while profit rises.",
+        "Sells 852.51 kg less a month as assumed.",
+        "Rests on an unmeasured assumption: a response rate of -1.15."
+      ],
+      "whatWouldChange": "The verdict is robust only while the response rate is closer to zero than -1.42. It stops paying if the response rate is further from zero than -2.13. The assumption is -1.15."
+    },
+    {
+      "rank": 3,
+      "kind": "rise",
+      "code": "PKG",
+      "name": "Molded packaging",
+      "label": "Raise Molded packaging 5% to CAD 6.83/kg",
+      "custom": false,
+      "step": {
+        "exact": "5",
+        "display": "+5%"
+      },
+      "price": {
+        "exact": "6.50",
+        "display": "CAD 6.50/kg"
+      },
+      "newPrice": {
+        "exact": "6.83",
+        "display": "CAD 6.83/kg"
+      },
+      "priceChange": {
+        "exact": "0.33",
+        "display": "+CAD 0.33/kg"
+      },
+      "newMargin": {
+        "exact": "2.87",
+        "display": "CAD 2.87/kg"
+      },
+      "verdict": "robust",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "-168.40",
+            "display": "-168.40 kg"
+          },
+          "revenueChange": {
+            "exact": "137.59",
+            "display": "+CAD 137.59"
+          },
+          "profitChange": {
+            "exact": "804.47",
+            "display": "+CAD 804.47"
+          },
+          "profit": {
+            "exact": "10999.97",
+            "display": "CAD 10,999.97"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "-84.20",
+            "display": "-84.20 kg"
+          },
+          "revenueChange": {
+            "exact": "712.69",
+            "display": "+CAD 712.69"
+          },
+          "profitChange": {
+            "exact": "1046.13",
+            "display": "+CAD 1,046.13"
+          },
+          "profit": {
+            "exact": "11241.63",
+            "display": "CAD 11,241.63"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "-252.60",
+            "display": "-252.60 kg"
+          },
+          "revenueChange": {
+            "exact": "-437.50",
+            "display": "-CAD 437.50"
+          },
+          "profitChange": {
+            "exact": "562.81",
+            "display": "+CAD 562.81"
+          },
+          "profit": {
+            "exact": "10758.31",
+            "display": "CAD 10,758.31"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "448.71",
+          "display": "448.71 kg"
+        },
+        "limitShare": {
+          "exact": "11.5",
+          "display": "11.5%"
+        },
+        "predicted": {
+          "exact": "168.40",
+          "display": "168.40 kg"
+        },
+        "predictedShare": {
+          "exact": "4.3",
+          "display": "4.3%"
+        },
+        "cushion": {
+          "exact": "280.31",
+          "display": "+280.31 kg"
+        },
+        "responseRate": {
+          "exact": "-2.26",
+          "display": "-2.26"
+        },
+        "robustRate": {
+          "exact": "-1.51",
+          "display": "-1.51"
+        },
+        "text": "Can lose 448.71 kg (11.5% of its volume) before the rise stops paying. The assumption predicts 168.40 kg (4.3%). Break-even response rate -2.26."
+      },
+      "pros": [
+        "Adds CAD 804.47 a month to operating profit as assumed.",
+        "Pays if customers react half as much: +CAD 1,046.13 a month.",
+        "Pays if customers react 50% more: +CAD 562.81 a month.",
+        "Margin of safety of 280.31 kg: it can lose 448.71 kg and the assumption predicts 168.40 kg.",
+        "Revenue also rises, by CAD 137.59 a month as assumed."
+      ],
+      "cons": [
+        "Sells 168.40 kg less a month as assumed.",
+        "Rests on an unmeasured assumption: a response rate of -0.85."
+      ],
+      "whatWouldChange": "The verdict is robust only while the response rate is closer to zero than -1.51. It stops paying if the response rate is further from zero than -2.26. The assumption is -0.85."
+    },
+    {
+      "rank": 4,
+      "kind": "rise",
+      "code": "BLK",
+      "name": "EPS blocks",
+      "label": "Raise EPS blocks 5% to CAD 3.75/kg",
+      "custom": false,
+      "step": {
+        "exact": "5",
+        "display": "+5%"
+      },
+      "price": {
+        "exact": "3.57",
+        "display": "CAD 3.57/kg"
+      },
+      "newPrice": {
+        "exact": "3.75",
+        "display": "CAD 3.75/kg"
+      },
+      "priceChange": {
+        "exact": "0.18",
+        "display": "+CAD 0.18/kg"
+      },
+      "newMargin": {
+        "exact": "1.50",
+        "display": "CAD 1.50/kg"
+      },
+      "verdict": "robust",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "-426.25",
+            "display": "-426.25 kg"
+          },
+          "revenueChange": {
+            "exact": "-275.21",
+            "display": "-CAD 275.21"
+          },
+          "profitChange": {
+            "exact": "683.86",
+            "display": "+CAD 683.86"
+          },
+          "profit": {
+            "exact": "10879.36",
+            "display": "CAD 10,879.36"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "-213.13",
+            "display": "-213.13 kg"
+          },
+          "revenueChange": {
+            "exact": "524.01",
+            "display": "+CAD 524.01"
+          },
+          "profitChange": {
+            "exact": "1003.55",
+            "display": "+CAD 1,003.55"
+          },
+          "profit": {
+            "exact": "11199.05",
+            "display": "CAD 11,199.05"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "-639.38",
+            "display": "-639.38 kg"
+          },
+          "revenueChange": {
+            "exact": "-1074.44",
+            "display": "-CAD 1,074.44"
+          },
+          "profitChange": {
+            "exact": "364.17",
+            "display": "+CAD 364.17"
+          },
+          "profit": {
+            "exact": "10559.67",
+            "display": "CAD 10,559.67"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "882.16",
+          "display": "882.16 kg"
+        },
+        "limitShare": {
+          "exact": "12.0",
+          "display": "12.0%"
+        },
+        "predicted": {
+          "exact": "426.25",
+          "display": "426.25 kg"
+        },
+        "predictedShare": {
+          "exact": "5.8",
+          "display": "5.8%"
+        },
+        "cushion": {
+          "exact": "455.91",
+          "display": "+455.91 kg"
+        },
+        "responseRate": {
+          "exact": "-2.38",
+          "display": "-2.38"
+        },
+        "robustRate": {
+          "exact": "-1.59",
+          "display": "-1.59"
+        },
+        "text": "Can lose 882.16 kg (12.0% of its volume) before the rise stops paying. The assumption predicts 426.25 kg (5.8%). Break-even response rate -2.38."
+      },
+      "pros": [
+        "Adds CAD 683.86 a month to operating profit as assumed.",
+        "Pays if customers react half as much: +CAD 1,003.55 a month.",
+        "Pays if customers react 50% more: +CAD 364.17 a month.",
+        "Margin of safety of 455.91 kg: it can lose 882.16 kg and the assumption predicts 426.25 kg."
+      ],
+      "cons": [
+        "Revenue falls by CAD 275.21 a month while profit rises.",
+        "Sells 426.25 kg less a month as assumed.",
+        "Rests on an unmeasured assumption: a response rate of -1.15."
+      ],
+      "whatWouldChange": "The verdict is robust only while the response rate is closer to zero than -1.59. It stops paying if the response rate is further from zero than -2.38. The assumption is -1.15."
+    },
+    {
+      "rank": 5,
+      "kind": "rise",
+      "code": "SHT",
+      "name": "EPS sheets",
+      "label": "Raise EPS sheets 5% to CAD 5.07/kg",
+      "custom": false,
+      "step": {
+        "exact": "5",
+        "display": "+5%"
+      },
+      "price": {
+        "exact": "4.83",
+        "display": "CAD 4.83/kg"
+      },
+      "newPrice": {
+        "exact": "5.07",
+        "display": "CAD 5.07/kg"
+      },
+      "priceChange": {
+        "exact": "0.24",
+        "display": "+CAD 0.24/kg"
+      },
+      "newMargin": {
+        "exact": "2.02",
+        "display": "CAD 2.02/kg"
+      },
+      "verdict": "robust",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "-347.28",
+            "display": "-347.28 kg"
+          },
+          "revenueChange": {
+            "exact": "-603.91",
+            "display": "-CAD 603.91"
+          },
+          "profitChange": {
+            "exact": "455.30",
+            "display": "+CAD 455.30"
+          },
+          "profit": {
+            "exact": "10650.80",
+            "display": "CAD 10,650.80"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "-173.64",
+            "display": "-173.64 kg"
+          },
+          "revenueChange": {
+            "exact": "276.45",
+            "display": "+CAD 276.45"
+          },
+          "profitChange": {
+            "exact": "806.06",
+            "display": "+CAD 806.06"
+          },
+          "profit": {
+            "exact": "11001.56",
+            "display": "CAD 11,001.56"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "-520.92",
+            "display": "-520.92 kg"
+          },
+          "revenueChange": {
+            "exact": "-1484.28",
+            "display": "-CAD 1,484.28"
+          },
+          "profitChange": {
+            "exact": "104.54",
+            "display": "+CAD 104.54"
+          },
+          "profit": {
+            "exact": "10300.05",
+            "display": "CAD 10,300.05"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "572.68",
+          "display": "572.68 kg"
+        },
+        "limitShare": {
+          "exact": "11.9",
+          "display": "11.9%"
+        },
+        "predicted": {
+          "exact": "347.28",
+          "display": "347.28 kg"
+        },
+        "predictedShare": {
+          "exact": "7.2",
+          "display": "7.2%"
+        },
+        "cushion": {
+          "exact": "225.40",
+          "display": "+225.40 kg"
+        },
+        "responseRate": {
+          "exact": "-2.39",
+          "display": "-2.39"
+        },
+        "robustRate": {
+          "exact": "-1.59",
+          "display": "-1.59"
+        },
+        "text": "Can lose 572.68 kg (11.9% of its volume) before the rise stops paying. The assumption predicts 347.28 kg (7.2%). Break-even response rate -2.39."
+      },
+      "pros": [
+        "Adds CAD 455.30 a month to operating profit as assumed.",
+        "Pays if customers react half as much: +CAD 806.06 a month.",
+        "Pays if customers react 50% more: +CAD 104.54 a month.",
+        "Margin of safety of 225.40 kg: it can lose 572.68 kg and the assumption predicts 347.28 kg."
+      ],
+      "cons": [
+        "Revenue falls by CAD 603.91 a month while profit rises.",
+        "Sells 347.28 kg less a month as assumed.",
+        "Rests on an unmeasured assumption: a response rate of -1.45."
+      ],
+      "whatWouldChange": "The verdict is robust only while the response rate is closer to zero than -1.59. It stops paying if the response rate is further from zero than -2.39. The assumption is -1.45."
+    },
+    {
+      "rank": 6,
+      "kind": "keep",
+      "code": null,
+      "name": null,
+      "label": "Keep prices",
+      "custom": false,
+      "step": null,
+      "price": null,
+      "newPrice": null,
+      "priceChange": null,
+      "newMargin": null,
+      "verdict": "reference",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "0.00",
+            "display": "0.00 kg"
+          },
+          "revenueChange": {
+            "exact": "0.00",
+            "display": "CAD 0.00"
+          },
+          "profitChange": {
+            "exact": "0.00",
+            "display": "CAD 0.00"
+          },
+          "profit": {
+            "exact": "10195.50",
+            "display": "CAD 10,195.50"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "0.00",
+            "display": "0.00 kg"
+          },
+          "revenueChange": {
+            "exact": "0.00",
+            "display": "CAD 0.00"
+          },
+          "profitChange": {
+            "exact": "0.00",
+            "display": "CAD 0.00"
+          },
+          "profit": {
+            "exact": "10195.50",
+            "display": "CAD 10,195.50"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "0.00",
+            "display": "0.00 kg"
+          },
+          "revenueChange": {
+            "exact": "0.00",
+            "display": "CAD 0.00"
+          },
+          "profitChange": {
+            "exact": "0.00",
+            "display": "CAD 0.00"
+          },
+          "profit": {
+            "exact": "10195.50",
+            "display": "CAD 10,195.50"
+          }
+        }
+      },
+      "breakEven": null,
+      "pros": [
+        "No demand risk: prices, volume and profit stay at the forecast."
+      ],
+      "cons": [
+        "Gives up CAD 1,478.42 a month as assumed against the top-ranked move: Raise Molded packaging 10% to CAD 7.15/kg."
+      ],
+      "whatWouldChange": "A measured response rate would replace the assumption and could re-rank every move."
+    },
+    {
+      "rank": 7,
+      "kind": "rise",
+      "code": "SHT",
+      "name": "EPS sheets",
+      "label": "Raise EPS sheets 10% to CAD 5.31/kg",
+      "custom": false,
+      "step": {
+        "exact": "10",
+        "display": "+10%"
+      },
+      "price": {
+        "exact": "4.83",
+        "display": "CAD 4.83/kg"
+      },
+      "newPrice": {
+        "exact": "5.31",
+        "display": "CAD 5.31/kg"
+      },
+      "priceChange": {
+        "exact": "0.48",
+        "display": "+CAD 0.48/kg"
+      },
+      "newMargin": {
+        "exact": "2.26",
+        "display": "CAD 2.26/kg"
+      },
+      "verdict": "depends on demand",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "-694.57",
+            "display": "-694.57 kg"
+          },
+          "revenueChange": {
+            "exact": "-1374.52",
+            "display": "-CAD 1,374.52"
+          },
+          "profitChange": {
+            "exact": "743.90",
+            "display": "+CAD 743.90"
+          },
+          "profit": {
+            "exact": "10939.41",
+            "display": "CAD 10,939.41"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "-347.28",
+            "display": "-347.28 kg"
+          },
+          "revenueChange": {
+            "exact": "469.55",
+            "display": "+CAD 469.55"
+          },
+          "profitChange": {
+            "exact": "1528.76",
+            "display": "+CAD 1,528.76"
+          },
+          "profit": {
+            "exact": "11724.27",
+            "display": "CAD 11,724.27"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "-1041.85",
+            "display": "-1,041.85 kg"
+          },
+          "revenueChange": {
+            "exact": "-3218.60",
+            "display": "-CAD 3,218.60"
+          },
+          "profitChange": {
+            "exact": "-40.96",
+            "display": "-CAD 40.96"
+          },
+          "profit": {
+            "exact": "10154.55",
+            "display": "CAD 10,154.55"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "1023.73",
+          "display": "1,023.73 kg"
+        },
+        "limitShare": {
+          "exact": "21.2",
+          "display": "21.2%"
+        },
+        "predicted": {
+          "exact": "694.57",
+          "display": "694.57 kg"
+        },
+        "predictedShare": {
+          "exact": "14.4",
+          "display": "14.4%"
+        },
+        "cushion": {
+          "exact": "329.16",
+          "display": "+329.16 kg"
+        },
+        "responseRate": {
+          "exact": "-2.14",
+          "display": "-2.14"
+        },
+        "robustRate": {
+          "exact": "-1.42",
+          "display": "-1.42"
+        },
+        "text": "Can lose 1,023.73 kg (21.2% of its volume) before the rise stops paying. The assumption predicts 694.57 kg (14.4%). Break-even response rate -2.14."
+      },
+      "pros": [
+        "Adds CAD 743.90 a month to operating profit as assumed.",
+        "Pays if customers react half as much: +CAD 1,528.76 a month.",
+        "Margin of safety of 329.16 kg: it can lose 1,023.73 kg and the assumption predicts 694.57 kg."
+      ],
+      "cons": [
+        "Does not pay if customers react 50% more: -CAD 40.96 a month.",
+        "Revenue falls by CAD 1,374.52 a month while profit rises.",
+        "Sells 694.57 kg less a month as assumed.",
+        "Rests on an unmeasured assumption: a response rate of -1.45."
+      ],
+      "whatWouldChange": "The verdict is robust only while the response rate is closer to zero than -1.42. It stops paying if the response rate is further from zero than -2.14. The assumption is -1.45."
+    },
+    {
+      "rank": 8,
+      "kind": "cut",
+      "code": "SHT",
+      "name": "EPS sheets",
+      "label": "Cut EPS sheets 5% to CAD 4.59/kg",
+      "custom": false,
+      "step": {
+        "exact": "-5",
+        "display": "-5%"
+      },
+      "price": {
+        "exact": "4.83",
+        "display": "CAD 4.83/kg"
+      },
+      "newPrice": {
+        "exact": "4.59",
+        "display": "CAD 4.59/kg"
+      },
+      "priceChange": {
+        "exact": "-0.24",
+        "display": "-CAD 0.24/kg"
+      },
+      "newMargin": {
+        "exact": "1.54",
+        "display": "CAD 1.54/kg"
+      },
+      "verdict": "avoid",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "347.28",
+            "display": "+347.28 kg"
+          },
+          "revenueChange": {
+            "exact": "437.22",
+            "display": "+CAD 437.22"
+          },
+          "profitChange": {
+            "exact": "-622.00",
+            "display": "-CAD 622.00"
+          },
+          "profit": {
+            "exact": "9573.51",
+            "display": "CAD 9,573.51"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "173.64",
+            "display": "+173.64 kg"
+          },
+          "revenueChange": {
+            "exact": "-359.80",
+            "display": "-CAD 359.80"
+          },
+          "profitChange": {
+            "exact": "-889.40",
+            "display": "-CAD 889.40"
+          },
+          "profit": {
+            "exact": "9306.10",
+            "display": "CAD 9,306.10"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "520.92",
+            "display": "+520.92 kg"
+          },
+          "revenueChange": {
+            "exact": "1234.23",
+            "display": "+CAD 1,234.23"
+          },
+          "profitChange": {
+            "exact": "-354.59",
+            "display": "-CAD 354.59"
+          },
+          "profit": {
+            "exact": "9840.91",
+            "display": "CAD 9,840.91"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "751.18",
+          "display": "751.18 kg"
+        },
+        "limitShare": {
+          "exact": "15.6",
+          "display": "15.6%"
+        },
+        "predicted": {
+          "exact": "347.28",
+          "display": "347.28 kg"
+        },
+        "predictedShare": {
+          "exact": "7.2",
+          "display": "7.2%"
+        },
+        "cushion": {
+          "exact": "-403.90",
+          "display": "-403.90 kg"
+        },
+        "responseRate": {
+          "exact": "-3.14",
+          "display": "-3.14"
+        },
+        "robustRate": {
+          "exact": "-6.27",
+          "display": "-6.27"
+        },
+        "text": "Must gain 751.18 kg (15.6% of its volume) for the cut to pay. The assumption predicts 347.28 kg (7.2%). Break-even response rate -3.14."
+      },
+      "pros": [
+        "Sells 347.28 kg more a month as assumed."
+      ],
+      "cons": [
+        "Takes CAD 622.00 a month off operating profit as assumed.",
+        "Does not pay if customers react half as much: -CAD 889.40 a month.",
+        "Does not pay if customers react 50% more: -CAD 354.59 a month.",
+        "No margin of safety: it must gain 751.18 kg and the assumption predicts 347.28 kg.",
+        "Rests on an unmeasured assumption: a response rate of -1.45."
+      ],
+      "whatWouldChange": "The verdict is robust only if the response rate is further from zero than -6.27. It pays only if the response rate is further from zero than -3.14. The assumption is -1.45."
+    },
+    {
+      "rank": 9,
+      "kind": "cut",
+      "code": "BLK",
+      "name": "EPS blocks",
+      "label": "Cut EPS blocks 5% to CAD 3.39/kg",
+      "custom": false,
+      "step": {
+        "exact": "-5",
+        "display": "-5%"
+      },
+      "price": {
+        "exact": "3.57",
+        "display": "CAD 3.57/kg"
+      },
+      "newPrice": {
+        "exact": "3.39",
+        "display": "CAD 3.39/kg"
+      },
+      "priceChange": {
+        "exact": "-0.18",
+        "display": "-CAD 0.18/kg"
+      },
+      "newMargin": {
+        "exact": "1.14",
+        "display": "CAD 1.14/kg"
+      },
+      "verdict": "avoid",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "426.25",
+            "display": "+426.25 kg"
+          },
+          "revenueChange": {
+            "exact": "121.76",
+            "display": "+CAD 121.76"
+          },
+          "profitChange": {
+            "exact": "-837.31",
+            "display": "-CAD 837.31"
+          },
+          "profit": {
+            "exact": "9358.19",
+            "display": "CAD 9,358.19"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "213.13",
+            "display": "+213.13 kg"
+          },
+          "revenueChange": {
+            "exact": "-600.74",
+            "display": "-CAD 600.74"
+          },
+          "profitChange": {
+            "exact": "-1080.28",
+            "display": "-CAD 1,080.28"
+          },
+          "profit": {
+            "exact": "9115.23",
+            "display": "CAD 9,115.23"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "639.38",
+            "display": "+639.38 kg"
+          },
+          "revenueChange": {
+            "exact": "844.26",
+            "display": "+CAD 844.26"
+          },
+          "profitChange": {
+            "exact": "-594.35",
+            "display": "-CAD 594.35"
+          },
+          "profit": {
+            "exact": "9601.16",
+            "display": "CAD 9,601.16"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "1160.74",
+          "display": "1,160.74 kg"
+        },
+        "limitShare": {
+          "exact": "15.8",
+          "display": "15.8%"
+        },
+        "predicted": {
+          "exact": "426.25",
+          "display": "426.25 kg"
+        },
+        "predictedShare": {
+          "exact": "5.8",
+          "display": "5.8%"
+        },
+        "cushion": {
+          "exact": "-734.49",
+          "display": "-734.49 kg"
+        },
+        "responseRate": {
+          "exact": "-3.13",
+          "display": "-3.13"
+        },
+        "robustRate": {
+          "exact": "-6.26",
+          "display": "-6.26"
+        },
+        "text": "Must gain 1,160.74 kg (15.8% of its volume) for the cut to pay. The assumption predicts 426.25 kg (5.8%). Break-even response rate -3.13."
+      },
+      "pros": [
+        "Sells 426.25 kg more a month as assumed."
+      ],
+      "cons": [
+        "Takes CAD 837.31 a month off operating profit as assumed.",
+        "Does not pay if customers react half as much: -CAD 1,080.28 a month.",
+        "Does not pay if customers react 50% more: -CAD 594.35 a month.",
+        "No margin of safety: it must gain 1,160.74 kg and the assumption predicts 426.25 kg.",
+        "Rests on an unmeasured assumption: a response rate of -1.15."
+      ],
+      "whatWouldChange": "The verdict is robust only if the response rate is further from zero than -6.26. It pays only if the response rate is further from zero than -3.13. The assumption is -1.15."
+    },
+    {
+      "rank": 10,
+      "kind": "cut",
+      "code": "PKG",
+      "name": "Molded packaging",
+      "label": "Cut Molded packaging 5% to CAD 6.18/kg",
+      "custom": false,
+      "step": {
+        "exact": "-5",
+        "display": "-5%"
+      },
+      "price": {
+        "exact": "6.50",
+        "display": "CAD 6.50/kg"
+      },
+      "newPrice": {
+        "exact": "6.18",
+        "display": "CAD 6.18/kg"
+      },
+      "priceChange": {
+        "exact": "-0.32",
+        "display": "-CAD 0.32/kg"
+      },
+      "newMargin": {
+        "exact": "2.22",
+        "display": "CAD 2.22/kg"
+      },
+      "verdict": "avoid",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "163.30",
+            "display": "+163.30 kg"
+          },
+          "revenueChange": {
+            "exact": "-239.57",
+            "display": "-CAD 239.57"
+          },
+          "profitChange": {
+            "exact": "-886.24",
+            "display": "-CAD 886.24"
+          },
+          "profit": {
+            "exact": "9309.27",
+            "display": "CAD 9,309.27"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "81.65",
+            "display": "+81.65 kg"
+          },
+          "revenueChange": {
+            "exact": "-744.17",
+            "display": "-CAD 744.17"
+          },
+          "profitChange": {
+            "exact": "-1067.50",
+            "display": "-CAD 1,067.50"
+          },
+          "profit": {
+            "exact": "9128.00",
+            "display": "CAD 9,128.00"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "244.95",
+            "display": "+244.95 kg"
+          },
+          "revenueChange": {
+            "exact": "265.03",
+            "display": "+CAD 265.03"
+          },
+          "profitChange": {
+            "exact": "-704.97",
+            "display": "-CAD 704.97"
+          },
+          "profit": {
+            "exact": "9490.53",
+            "display": "CAD 9,490.53"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "562.51",
+          "display": "562.51 kg"
+        },
+        "limitShare": {
+          "exact": "14.4",
+          "display": "14.4%"
+        },
+        "predicted": {
+          "exact": "163.30",
+          "display": "163.30 kg"
+        },
+        "predictedShare": {
+          "exact": "4.2",
+          "display": "4.2%"
+        },
+        "cushion": {
+          "exact": "-399.21",
+          "display": "-399.21 kg"
+        },
+        "responseRate": {
+          "exact": "-2.93",
+          "display": "-2.93"
+        },
+        "robustRate": {
+          "exact": "-5.86",
+          "display": "-5.86"
+        },
+        "text": "Must gain 562.51 kg (14.4% of its volume) for the cut to pay. The assumption predicts 163.30 kg (4.2%). Break-even response rate -2.93."
+      },
+      "pros": [
+        "Sells 163.30 kg more a month as assumed."
+      ],
+      "cons": [
+        "Takes CAD 886.24 a month off operating profit as assumed.",
+        "Does not pay if customers react half as much: -CAD 1,067.50 a month.",
+        "Does not pay if customers react 50% more: -CAD 704.97 a month.",
+        "No margin of safety: it must gain 562.51 kg and the assumption predicts 163.30 kg.",
+        "Rests on an unmeasured assumption: a response rate of -0.85."
+      ],
+      "whatWouldChange": "The verdict is robust only if the response rate is further from zero than -5.86. It pays only if the response rate is further from zero than -2.93. The assumption is -0.85."
+    },
+    {
+      "rank": 11,
+      "kind": "cut",
+      "code": "SHT",
+      "name": "EPS sheets",
+      "label": "Cut EPS sheets 10% to CAD 4.35/kg",
+      "custom": false,
+      "step": {
+        "exact": "-10",
+        "display": "-10%"
+      },
+      "price": {
+        "exact": "4.83",
+        "display": "CAD 4.83/kg"
+      },
+      "newPrice": {
+        "exact": "4.35",
+        "display": "CAD 4.35/kg"
+      },
+      "priceChange": {
+        "exact": "-0.48",
+        "display": "-CAD 0.48/kg"
+      },
+      "newMargin": {
+        "exact": "1.30",
+        "display": "CAD 1.30/kg"
+      },
+      "verdict": "avoid",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "694.57",
+            "display": "+694.57 kg"
+          },
+          "revenueChange": {
+            "exact": "707.74",
+            "display": "+CAD 707.74"
+          },
+          "profitChange": {
+            "exact": "-1410.69",
+            "display": "-CAD 1,410.69"
+          },
+          "profit": {
+            "exact": "8784.82",
+            "display": "CAD 8,784.82"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "347.28",
+            "display": "+347.28 kg"
+          },
+          "revenueChange": {
+            "exact": "-802.94",
+            "display": "-CAD 802.94"
+          },
+          "profitChange": {
+            "exact": "-1862.16",
+            "display": "-CAD 1,862.16"
+          },
+          "profit": {
+            "exact": "8333.35",
+            "display": "CAD 8,333.35"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "1041.85",
+            "display": "+1,041.85 kg"
+          },
+          "revenueChange": {
+            "exact": "2218.42",
+            "display": "+CAD 2,218.42"
+          },
+          "profitChange": {
+            "exact": "-959.22",
+            "display": "-CAD 959.22"
+          },
+          "profit": {
+            "exact": "9236.28",
+            "display": "CAD 9,236.28"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "1779.71",
+          "display": "1,779.71 kg"
+        },
+        "limitShare": {
+          "exact": "36.9",
+          "display": "36.9%"
+        },
+        "predicted": {
+          "exact": "694.57",
+          "display": "694.57 kg"
+        },
+        "predictedShare": {
+          "exact": "14.4",
+          "display": "14.4%"
+        },
+        "cushion": {
+          "exact": "-1085.14",
+          "display": "-1,085.14 kg"
+        },
+        "responseRate": {
+          "exact": "-3.72",
+          "display": "-3.72"
+        },
+        "robustRate": {
+          "exact": "-7.43",
+          "display": "-7.43"
+        },
+        "text": "Must gain 1,779.71 kg (36.9% of its volume) for the cut to pay. The assumption predicts 694.57 kg (14.4%). Break-even response rate -3.72."
+      },
+      "pros": [
+        "Sells 694.57 kg more a month as assumed."
+      ],
+      "cons": [
+        "Takes CAD 1,410.69 a month off operating profit as assumed.",
+        "Does not pay if customers react half as much: -CAD 1,862.16 a month.",
+        "Does not pay if customers react 50% more: -CAD 959.22 a month.",
+        "No margin of safety: it must gain 1,779.71 kg and the assumption predicts 694.57 kg.",
+        "Rests on an unmeasured assumption: a response rate of -1.45."
+      ],
+      "whatWouldChange": "The verdict is robust only if the response rate is further from zero than -7.43. It pays only if the response rate is further from zero than -3.72. The assumption is -1.45."
+    },
+    {
+      "rank": 12,
+      "kind": "cut",
+      "code": "BLK",
+      "name": "EPS blocks",
+      "label": "Cut EPS blocks 10% to CAD 3.21/kg",
+      "custom": false,
+      "step": {
+        "exact": "-10",
+        "display": "-10%"
+      },
+      "price": {
+        "exact": "3.57",
+        "display": "CAD 3.57/kg"
+      },
+      "newPrice": {
+        "exact": "3.21",
+        "display": "CAD 3.21/kg"
+      },
+      "priceChange": {
+        "exact": "-0.36",
+        "display": "-CAD 0.36/kg"
+      },
+      "newMargin": {
+        "exact": "0.96",
+        "display": "CAD 0.96/kg"
+      },
+      "verdict": "avoid",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "852.51",
+            "display": "+852.51 kg"
+          },
+          "revenueChange": {
+            "exact": "90.07",
+            "display": "+CAD 90.07"
+          },
+          "profitChange": {
+            "exact": "-1828.07",
+            "display": "-CAD 1,828.07"
+          },
+          "profit": {
+            "exact": "8367.43",
+            "display": "CAD 8,367.43"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "426.25",
+            "display": "+426.25 kg"
+          },
+          "revenueChange": {
+            "exact": "-1278.21",
+            "display": "-CAD 1,278.21"
+          },
+          "profitChange": {
+            "exact": "-2237.28",
+            "display": "-CAD 2,237.28"
+          },
+          "profit": {
+            "exact": "7958.22",
+            "display": "CAD 7,958.22"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "1278.76",
+            "display": "+1,278.76 kg"
+          },
+          "revenueChange": {
+            "exact": "1458.35",
+            "display": "+CAD 1,458.35"
+          },
+          "profitChange": {
+            "exact": "-1418.87",
+            "display": "-CAD 1,418.87"
+          },
+          "profit": {
+            "exact": "8776.63",
+            "display": "CAD 8,776.63"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "2756.75",
+          "display": "2,756.75 kg"
+        },
+        "limitShare": {
+          "exact": "37.5",
+          "display": "37.5%"
+        },
+        "predicted": {
+          "exact": "852.51",
+          "display": "852.51 kg"
+        },
+        "predictedShare": {
+          "exact": "11.6",
+          "display": "11.6%"
+        },
+        "cushion": {
+          "exact": "-1904.24",
+          "display": "-1,904.24 kg"
+        },
+        "responseRate": {
+          "exact": "-3.72",
+          "display": "-3.72"
+        },
+        "robustRate": {
+          "exact": "-7.44",
+          "display": "-7.44"
+        },
+        "text": "Must gain 2,756.75 kg (37.5% of its volume) for the cut to pay. The assumption predicts 852.51 kg (11.6%). Break-even response rate -3.72."
+      },
+      "pros": [
+        "Sells 852.51 kg more a month as assumed."
+      ],
+      "cons": [
+        "Takes CAD 1,828.07 a month off operating profit as assumed.",
+        "Does not pay if customers react half as much: -CAD 2,237.28 a month.",
+        "Does not pay if customers react 50% more: -CAD 1,418.87 a month.",
+        "No margin of safety: it must gain 2,756.75 kg and the assumption predicts 852.51 kg.",
+        "Rests on an unmeasured assumption: a response rate of -1.15."
+      ],
+      "whatWouldChange": "The verdict is robust only if the response rate is further from zero than -7.44. It pays only if the response rate is further from zero than -3.72. The assumption is -1.15."
+    },
+    {
+      "rank": 13,
+      "kind": "cut",
+      "code": "PKG",
+      "name": "Molded packaging",
+      "label": "Cut Molded packaging 10% to CAD 5.85/kg",
+      "custom": false,
+      "step": {
+        "exact": "-10",
+        "display": "-10%"
+      },
+      "price": {
+        "exact": "6.50",
+        "display": "CAD 6.50/kg"
+      },
+      "newPrice": {
+        "exact": "5.85",
+        "display": "CAD 5.85/kg"
+      },
+      "priceChange": {
+        "exact": "-0.65",
+        "display": "-CAD 0.65/kg"
+      },
+      "newMargin": {
+        "exact": "1.89",
+        "display": "CAD 1.89/kg"
+      },
+      "verdict": "avoid",
+      "cases": {
+        "assumed": {
+          "kgChange": {
+            "exact": "331.70",
+            "display": "+331.70 kg"
+          },
+          "revenueChange": {
+            "exact": "-596.09",
+            "display": "-CAD 596.09"
+          },
+          "profitChange": {
+            "exact": "-1909.63",
+            "display": "-CAD 1,909.63"
+          },
+          "profit": {
+            "exact": "8285.87",
+            "display": "CAD 8,285.87"
+          }
+        },
+        "half": {
+          "kgChange": {
+            "exact": "165.85",
+            "display": "+165.85 kg"
+          },
+          "revenueChange": {
+            "exact": "-1566.32",
+            "display": "-CAD 1,566.32"
+          },
+          "profitChange": {
+            "exact": "-2223.09",
+            "display": "-CAD 2,223.09"
+          },
+          "profit": {
+            "exact": "7972.41",
+            "display": "CAD 7,972.41"
+          }
+        },
+        "more": {
+          "kgChange": {
+            "exact": "497.55",
+            "display": "+497.55 kg"
+          },
+          "revenueChange": {
+            "exact": "374.14",
+            "display": "+CAD 374.14"
+          },
+          "profitChange": {
+            "exact": "-1596.17",
+            "display": "-CAD 1,596.17"
+          },
+          "profit": {
+            "exact": "8599.33",
+            "display": "CAD 8,599.33"
+          }
+        }
+      },
+      "breakEven": {
+        "limit": {
+          "exact": "1342.09",
+          "display": "1,342.09 kg"
+        },
+        "limitShare": {
+          "exact": "34.4",
+          "display": "34.4%"
+        },
+        "predicted": {
+          "exact": "331.70",
+          "display": "331.70 kg"
+        },
+        "predictedShare": {
+          "exact": "8.5",
+          "display": "8.5%"
+        },
+        "cushion": {
+          "exact": "-1010.39",
+          "display": "-1,010.39 kg"
+        },
+        "responseRate": {
+          "exact": "-3.44",
+          "display": "-3.44"
+        },
+        "robustRate": {
+          "exact": "-6.88",
+          "display": "-6.88"
+        },
+        "text": "Must gain 1,342.09 kg (34.4% of its volume) for the cut to pay. The assumption predicts 331.70 kg (8.5%). Break-even response rate -3.44."
+      },
+      "pros": [
+        "Sells 331.70 kg more a month as assumed."
+      ],
+      "cons": [
+        "Takes CAD 1,909.63 a month off operating profit as assumed.",
+        "Does not pay if customers react half as much: -CAD 2,223.09 a month.",
+        "Does not pay if customers react 50% more: -CAD 1,596.17 a month.",
+        "No margin of safety: it must gain 1,342.09 kg and the assumption predicts 331.70 kg.",
+        "Rests on an unmeasured assumption: a response rate of -0.85."
+      ],
+      "whatWouldChange": "The verdict is robust only if the response rate is further from zero than -6.88. It pays only if the response rate is further from zero than -3.44. The assumption is -0.85."
+    }
+  ],
+  "history": {
+    "available": true,
+    "note": null,
+    "last12Months": {
+      "from": {
+        "exact": "2025-01",
+        "display": "January 2025"
+      },
+      "to": {
+        "exact": "2025-12",
+        "display": "December 2025"
+      }
+    },
+    "previous12Months": {
+      "from": {
+        "exact": "2024-01",
+        "display": "January 2024"
+      },
+      "to": {
+        "exact": "2024-12",
+        "display": "December 2024"
+      }
+    },
+    "products": [
+      {
+        "code": "BLK",
+        "name": "EPS blocks",
+        "kg": {
+          "last12Months": {
+            "exact": "85806.90",
+            "display": "85,806.90 kg"
+          },
+          "previous12Months": {
+            "exact": "80965.13",
+            "display": "80,965.13 kg"
+          },
+          "change": {
+            "exact": "6.0",
+            "display": "+6.0%"
+          }
+        },
+        "price": {
+          "last12Months": {
+            "exact": "3.57",
+            "display": "CAD 3.57/kg"
+          },
+          "previous12Months": {
+            "exact": "3.43",
+            "display": "CAD 3.43/kg"
+          },
+          "change": {
+            "exact": "3.9",
+            "display": "+3.9%"
+          }
+        },
+        "cost": {
+          "last12Months": {
+            "exact": "2.22",
+            "display": "CAD 2.22/kg"
+          },
+          "previous12Months": {
+            "exact": "2.17",
+            "display": "CAD 2.17/kg"
+          },
+          "change": {
+            "exact": "2.3",
+            "display": "+2.3%"
+          }
+        },
+        "averageMonth": {
+          "exact": "7150.58",
+          "display": "7,150.58 kg"
+        },
+        "forecast": {
+          "exact": "7351.34",
+          "display": "7,351.34 kg"
+        },
+        "forecastAgainstAverage": {
+          "exact": "2.8",
+          "display": "+2.8%"
+        },
+        "text": "EPS blocks: 85,806.90 kg in the 12 months to December 2025, against 80,965.13 kg in the 12 months before (+6.0%). Average price CAD 3.57/kg against CAD 3.43/kg (+3.9%). Average unit cost CAD 2.22/kg against CAD 2.17/kg (+2.3%). The January 2026 forecast of 7,351.34 kg is +2.8% against an average month of 7,150.58 kg."
+      },
+      {
+        "code": "SHT",
+        "name": "EPS sheets",
+        "kg": {
+          "last12Months": {
+            "exact": "57083.69",
+            "display": "57,083.69 kg"
+          },
+          "previous12Months": {
+            "exact": "54637.63",
+            "display": "54,637.63 kg"
+          },
+          "change": {
+            "exact": "4.5",
+            "display": "+4.5%"
+          }
+        },
+        "price": {
+          "last12Months": {
+            "exact": "4.83",
+            "display": "CAD 4.83/kg"
+          },
+          "previous12Months": {
+            "exact": "4.65",
+            "display": "CAD 4.65/kg"
+          },
+          "change": {
+            "exact": "3.9",
+            "display": "+3.9%"
+          }
+        },
+        "cost": {
+          "last12Months": {
+            "exact": "3.02",
+            "display": "CAD 3.02/kg"
+          },
+          "previous12Months": {
+            "exact": "2.95",
+            "display": "CAD 2.95/kg"
+          },
+          "change": {
+            "exact": "2.3",
+            "display": "+2.3%"
+          }
+        },
+        "averageMonth": {
+          "exact": "4756.97",
+          "display": "4,756.97 kg"
+        },
+        "forecast": {
+          "exact": "4820.05",
+          "display": "4,820.05 kg"
+        },
+        "forecastAgainstAverage": {
+          "exact": "1.3",
+          "display": "+1.3%"
+        },
+        "text": "EPS sheets: 57,083.69 kg in the 12 months to December 2025, against 54,637.63 kg in the 12 months before (+4.5%). Average price CAD 4.83/kg against CAD 4.65/kg (+3.9%). Average unit cost CAD 3.02/kg against CAD 2.95/kg (+2.3%). The January 2026 forecast of 4,820.05 kg is +1.3% against an average month of 4,756.97 kg."
+      },
+      {
+        "code": "PKG",
+        "name": "Molded packaging",
+        "kg": {
+          "last12Months": {
+            "exact": "44649.25",
+            "display": "44,649.25 kg"
+          },
+          "previous12Months": {
+            "exact": "40872.18",
+            "display": "40,872.18 kg"
+          },
+          "change": {
+            "exact": "9.2",
+            "display": "+9.2%"
+          }
+        },
+        "price": {
+          "last12Months": {
+            "exact": "6.50",
+            "display": "CAD 6.50/kg"
+          },
+          "previous12Months": {
+            "exact": "6.26",
+            "display": "CAD 6.26/kg"
+          },
+          "change": {
+            "exact": "3.9",
+            "display": "+3.9%"
+          }
+        },
+        "cost": {
+          "last12Months": {
+            "exact": "3.92",
+            "display": "CAD 3.92/kg"
+          },
+          "previous12Months": {
+            "exact": "3.83",
+            "display": "CAD 3.83/kg"
+          },
+          "change": {
+            "exact": "2.3",
+            "display": "+2.3%"
+          }
+        },
+        "averageMonth": {
+          "exact": "3720.77",
+          "display": "3,720.77 kg"
+        },
+        "forecast": {
+          "exact": "3902.38",
+          "display": "3,902.38 kg"
+        },
+        "forecastAgainstAverage": {
+          "exact": "4.9",
+          "display": "+4.9%"
+        },
+        "text": "Molded packaging: 44,649.25 kg in the 12 months to December 2025, against 40,872.18 kg in the 12 months before (+9.2%). Average price CAD 6.50/kg against CAD 6.26/kg (+3.9%). Average unit cost CAD 3.92/kg against CAD 3.83/kg (+2.3%). The January 2026 forecast of 3,902.38 kg is +4.9% against an average month of 3,720.77 kg."
+      }
+    ]
+  },
+  "forecast": {
+    "month": {
+      "exact": "2026-01",
+      "display": "January 2026"
+    },
+    "products": [
+      {
+        "code": "BLK",
+        "name": "EPS blocks",
+        "kg": {
+          "exact": "7351.34",
+          "display": "7,351.34 kg"
+        }
+      },
+      {
+        "code": "SHT",
+        "name": "EPS sheets",
+        "kg": {
+          "exact": "4820.05",
+          "display": "4,820.05 kg"
+        }
+      },
+      {
+        "code": "PKG",
+        "name": "Molded packaging",
+        "kg": {
+          "exact": "3902.38",
+          "display": "3,902.38 kg"
+        }
+      }
+    ],
+    "model": "Seasonal regression",
+    "tested": {
+      "from": {
+        "exact": "2025-07",
+        "display": "July 2025"
+      },
+      "to": {
+        "exact": "2025-12",
+        "display": "December 2025"
+      }
+    },
+    "errors": [
+      {
+        "model": "Seasonal baseline",
+        "averageError": {
+          "exact": "262.80",
+          "display": "262.80 kg"
+        }
+      },
+      {
+        "model": "Seasonal regression",
+        "averageError": {
+          "exact": "166.71",
+          "display": "166.71 kg"
+        }
+      }
+    ],
+    "selectedError": {
+      "exact": "166.71",
+      "display": "166.71 kg"
+    },
+    "averageProductMonth": {
+      "exact": "5357.92",
+      "display": "5,357.92 kg"
+    },
+    "errorShare": {
+      "exact": "3.1",
+      "display": "3.1%"
+    },
+    "text": "The January 2026 forecast uses Seasonal regression. On the test months July 2025 to December 2025 its average error was 166.71 kg, against 262.80 kg for Seasonal baseline. That error is 3.1% of an average product's forecast month (5,357.92 kg)."
+  },
+  "notEnoughData": [],
+  "limits": [
+    "The data is synthetic and describes a fictional company.",
+    "Response rates are illustrative assumptions, not measured customer behaviour.",
+    "Unit costs and the other products' prices are held constant.",
+    "Capacity, competitors, contracts and freight are not modelled.",
+    "Monthly fixed cost is deducted once for the company and never changes the ranking.",
+    "Each move changes one product's price for the forecast month. Combined moves are not ranked.",
+    "Moves for the same product are alternatives, so pick at most one per product."
+  ],
+  "allowedNumbers": [
+    "+1,041.85 kg",
+    "+1,278.76 kg",
+    "+1.3%",
+    "+10%",
+    "+163.30 kg",
+    "+165.85 kg",
+    "+173.64 kg",
+    "+2.3%",
+    "+2.8%",
+    "+213.13 kg",
+    "+225.40 kg",
+    "+244.95 kg",
+    "+280.31 kg",
+    "+3.9%",
+    "+329.16 kg",
+    "+331.70 kg",
+    "+347.28 kg",
+    "+4.5%",
+    "+4.9%",
+    "+426.25 kg",
+    "+455.91 kg",
+    "+463.46 kg",
+    "+497.55 kg",
+    "+5%",
+    "+520.92 kg",
+    "+6.0%",
+    "+639.38 kg",
+    "+694.57 kg",
+    "+722.78 kg",
+    "+81.65 kg",
+    "+852.51 kg",
+    "+9.2%",
+    "+CAD 0.18/kg",
+    "+CAD 0.24/kg",
+    "+CAD 0.33/kg",
+    "+CAD 0.36/kg",
+    "+CAD 0.48/kg",
+    "+CAD 0.65/kg",
+    "+CAD 1,003.55",
+    "+CAD 1,046.13",
+    "+CAD 1,214.27",
+    "+CAD 1,234.23",
+    "+CAD 1,350.71",
+    "+CAD 1,458.35",
+    "+CAD 1,478.42",
+    "+CAD 1,528.76",
+    "+CAD 1,930.38",
+    "+CAD 104.54",
+    "+CAD 121.76",
+    "+CAD 137.59",
+    "+CAD 164.88",
+    "+CAD 2,007.48",
+    "+CAD 2,218.42",
+    "+CAD 265.03",
+    "+CAD 276.45",
+    "+CAD 364.17",
+    "+CAD 374.14",
+    "+CAD 437.22",
+    "+CAD 455.30",
+    "+CAD 469.55",
+    "+CAD 498.16",
+    "+CAD 524.01",
+    "+CAD 562.81",
+    "+CAD 683.86",
+    "+CAD 707.74",
+    "+CAD 712.69",
+    "+CAD 743.90",
+    "+CAD 804.47",
+    "+CAD 806.06",
+    "+CAD 844.26",
+    "+CAD 90.07",
+    "+CAD 949.35",
+    "+CAD 971.30",
+    "-0.85",
+    "-1,010.39 kg",
+    "-1,041.85 kg",
+    "-1,085.14 kg",
+    "-1,278.76 kg",
+    "-1,904.24 kg",
+    "-1.15",
+    "-1.36",
+    "-1.42",
+    "-1.45",
+    "-1.51",
+    "-1.59",
+    "-10%",
+    "-165.85 kg",
+    "-168.40 kg",
+    "-173.64 kg",
+    "-2.04",
+    "-2.13",
+    "-2.14",
+    "-2.26",
+    "-2.38",
+    "-2.39",
+    "-2.93",
+    "-213.13 kg",
+    "-252.60 kg",
+    "-3.13",
+    "-3.14",
+    "-3.44",
+    "-3.72",
+    "-331.70 kg",
+    "-347.28 kg",
+    "-399.21 kg",
+    "-403.90 kg",
+    "-426.25 kg",
+    "-497.55 kg",
+    "-5%",
+    "-5.86",
+    "-520.92 kg",
+    "-6.26",
+    "-6.27",
+    "-6.88",
+    "-639.38 kg",
+    "-694.57 kg",
+    "-7.43",
+    "-7.44",
+    "-734.49 kg",
+    "-84.20 kg",
+    "-852.51 kg",
+    "-CAD 0.18/kg",
+    "-CAD 0.24/kg",
+    "-CAD 0.32/kg",
+    "-CAD 0.36/kg",
+    "-CAD 0.48/kg",
+    "-CAD 0.65/kg",
+    "-CAD 1,020.96",
+    "-CAD 1,067.50",
+    "-CAD 1,074.44",
+    "-CAD 1,080.28",
+    "-CAD 1,278.21",
+    "-CAD 1,374.52",
+    "-CAD 1,410.69",
+    "-CAD 1,418.87",
+    "-CAD 1,484.28",
+    "-CAD 1,566.32",
+    "-CAD 1,596.17",
+    "-CAD 1,828.07",
+    "-CAD 1,862.16",
+    "-CAD 1,909.63",
+    "-CAD 2,223.09",
+    "-CAD 2,237.28",
+    "-CAD 2,379.05",
+    "-CAD 239.57",
+    "-CAD 275.21",
+    "-CAD 3,218.60",
+    "-CAD 354.59",
+    "-CAD 359.80",
+    "-CAD 40.96",
+    "-CAD 437.50",
+    "-CAD 594.35",
+    "-CAD 596.09",
+    "-CAD 600.74",
+    "-CAD 603.91",
+    "-CAD 622.00",
+    "-CAD 703.88",
+    "-CAD 704.97",
+    "-CAD 744.17",
+    "-CAD 802.94",
+    "-CAD 837.31",
+    "-CAD 886.24",
+    "-CAD 889.40",
+    "-CAD 959.22",
+    "0.00 kg",
+    "0.5",
+    "1",
+    "1%",
+    "1,023.73 kg",
+    "1,160.74 kg",
+    "1,342.09 kg",
+    "1,575.29 kg",
+    "1,779.71 kg",
+    "1.5",
+    "11.5%",
+    "11.6%",
+    "11.9%",
+    "12.0%",
+    "14.4%",
+    "15.6%",
+    "15.8%",
+    "16,073.77 kg",
+    "163.30 kg",
+    "166.71 kg",
+    "168.40 kg",
+    "2,756.75 kg",
+    "20.4%",
+    "21.2%",
+    "21.4%",
+    "262.80 kg",
+    "3,720.77 kg",
+    "3,902.38 kg",
+    "3.1%",
+    "331.70 kg",
+    "34.4%",
+    "347.28 kg",
+    "36.9%",
+    "37.5%",
+    "4,756.97 kg",
+    "4,820.05 kg",
+    "4.2%",
+    "4.3%",
+    "40,872.18 kg",
+    "426.25 kg",
+    "44,649.25 kg",
+    "448.71 kg",
+    "5,357.92 kg",
+    "5.8%",
+    "50%",
+    "54,637.63 kg",
+    "562.51 kg",
+    "57,083.69 kg",
+    "572.68 kg",
+    "694.57 kg",
+    "7,150.58 kg",
+    "7,351.34 kg",
+    "7.2%",
+    "751.18 kg",
+    "795.16 kg",
+    "8.5%",
+    "80,965.13 kg",
+    "85,806.90 kg",
+    "852.51 kg",
+    "882.16 kg",
+    "CAD 0.00",
+    "CAD 0.96/kg",
+    "CAD 1.14/kg",
+    "CAD 1.30/kg",
+    "CAD 1.32/kg",
+    "CAD 1.50/kg",
+    "CAD 1.54/kg",
+    "CAD 1.68/kg",
+    "CAD 1.78/kg",
+    "CAD 1.89/kg",
+    "CAD 10,154.55",
+    "CAD 10,195.50",
+    "CAD 10,300.05",
+    "CAD 10,559.67",
+    "CAD 10,650.80",
+    "CAD 10,693.66",
+    "CAD 10,758.31",
+    "CAD 10,879.36",
+    "CAD 10,939.41",
+    "CAD 10,999.97",
+    "CAD 11,001.56",
+    "CAD 11,144.85",
+    "CAD 11,199.05",
+    "CAD 11,241.63",
+    "CAD 11,409.77",
+    "CAD 11,673.92",
+    "CAD 11,724.27",
+    "CAD 12,125.88",
+    "CAD 12,202.98",
+    "CAD 18,000.00",
+    "CAD 2.02/kg",
+    "CAD 2.17/kg",
+    "CAD 2.22/kg",
+    "CAD 2.25/kg",
+    "CAD 2.26/kg",
+    "CAD 2.54/kg",
+    "CAD 2.87/kg",
+    "CAD 2.95/kg",
+    "CAD 3.02/kg",
+    "CAD 3.05/kg",
+    "CAD 3.19/kg",
+    "CAD 3.21/kg",
+    "CAD 3.39/kg",
+    "CAD 3.43/kg",
+    "CAD 3.57/kg",
+    "CAD 3.75/kg",
+    "CAD 3.83/kg",
+    "CAD 3.92/kg",
+    "CAD 3.93/kg",
+    "CAD 3.96/kg",
+    "CAD 4.35/kg",
+    "CAD 4.59/kg",
+    "CAD 4.65/kg",
+    "CAD 4.83/kg",
+    "CAD 5.07/kg",
+    "CAD 5.31/kg",
+    "CAD 5.85/kg",
+    "CAD 6.18/kg",
+    "CAD 6.26/kg",
+    "CAD 6.50/kg",
+    "CAD 6.83/kg",
+    "CAD 7,958.22",
+    "CAD 7,972.41",
+    "CAD 7.15/kg",
+    "CAD 74,890.60",
+    "CAD 8,285.87",
+    "CAD 8,333.35",
+    "CAD 8,367.43",
+    "CAD 8,599.33",
+    "CAD 8,776.63",
+    "CAD 8,784.82",
+    "CAD 9,115.23",
+    "CAD 9,128.00",
+    "CAD 9,236.28",
+    "CAD 9,306.10",
+    "CAD 9,309.27",
+    "CAD 9,358.19",
+    "CAD 9,490.53",
+    "CAD 9,573.51",
+    "CAD 9,601.16",
+    "CAD 9,840.91",
+    "December 2024",
+    "December 2025",
+    "January 2024",
+    "January 2025",
+    "January 2026",
+    "July 2025"
+  ]
+}
