@@ -16,10 +16,15 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -B -m unittest discover -s tests -v
       - run: node tests/scenarios.mjs
+  browser:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Verify executive dashboard in Chrome
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
+        shell: pwsh
         run: |
-          mkdir -p delivery
-          python -m http.server 8000 --bind 127.0.0.1 --directory docs > /dev/null 2>&1 &
+          Start-Process python -ArgumentList '-m','http.server','8000','--bind','127.0.0.1','--directory','docs' -WindowStyle Hidden
           node tests/browser.mjs

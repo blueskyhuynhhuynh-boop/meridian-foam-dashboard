@@ -9,13 +9,14 @@ import assert from "node:assert/strict";
 await mkdir("delivery",{recursive:true});
 const profile=await mkdtemp(join(tmpdir(),"meridian-chrome-"));
 const chrome=spawn(process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  ["--headless=new","--remote-debugging-port=0","--user-data-dir="+profile,"--window-size=1360,1130","--no-first-run","about:blank"],
+  ["--headless=new","--remote-debugging-port=0","--user-data-dir="+profile,"--window-size=1360,1130","--no-first-run","--disable-dev-shm-usage","about:blank"],
   {windowsHide:true,stdio:"ignore"});
 let socket;
 try {
   let port;
-  for(let i=0;i<100 && !port;i++) {
+  for(let i=0;i<500 && !port;i++) {
     try {port=(await readFile(join(profile,"DevToolsActivePort"),"utf8")).split("\n")[0]} catch {}
+    assert.equal(chrome.exitCode,null,"Chrome exited before opening its debugging port");
     if(!port) await new Promise(r=>setTimeout(r,80));
   }
   assert.ok(port,"Chrome debugging port did not open");
