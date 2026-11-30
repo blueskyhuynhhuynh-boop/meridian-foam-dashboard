@@ -71,9 +71,9 @@ def main():
             page_call("wait_for", text=["Reset prices"])
         screenshot = ROOT / "work" / "mcp-dashboard.png"
         observed = page_call("evaluate_script", function="""async () => {
-          for (let i=0;i<30 && document.querySelectorAll('.metric').length!==3;i++)
+          for (let i=0;i<30 && document.querySelectorAll('.metric').length!==4;i++)
             await new Promise(resolve=>setTimeout(resolve,100));
-          const read = () => document.querySelectorAll('.metric strong')[2]?.textContent;
+          const read = () => document.querySelectorAll('.metric strong')[0]?.textContent;
           const before=read();
           const rows=[...document.querySelectorAll('#products tr')];
           const change=(index,value)=>{
@@ -92,10 +92,10 @@ def main():
         page_call("take_screenshot", filePath=str(screenshot), fullPage=True)
         reset = page_call("evaluate_script", function="""() => {
           document.querySelector('#reset').click();
-          return {profit:document.querySelectorAll('.metric strong')[2].textContent,
-                  deltas:[...document.querySelectorAll('.metric p:last-child')].map(x=>x.textContent)};
+          return {profit:document.querySelectorAll('.metric strong')[0].textContent,
+                  deltas:[...document.querySelectorAll('.metric small')].map(x=>x.textContent)};
         }""")
-        if "10,195.50" not in reset or "CAD\u00a00.00" not in reset.replace("CAD ", "CAD\u00a0"):
+        if "10,195.50" not in reset or "0.00 CAD" not in reset:
             raise AssertionError("Reset did not restore baseline and zero delta")
         errors = page_call("list_console_messages", types=["error"])
         if "no console messages found" not in errors.casefold() and "0 of 0" not in errors:

@@ -1,6 +1,6 @@
 # Local acceptance evidence
 
-Active run 20261129T225909-1d57cae2. These are synthetic projections.
+Active run 20261129T230852-aca4484f. These are synthetic projections.
 
 | Scenario | Projected kg | Revenue CAD | Operating profit CAD |
 |---|---:|---:|---:|
@@ -36,3 +36,9 @@ On the active dashboard enable EPS blocks and enter 3.82 CAD/kg. Profit should s
 ## Additional audit checks
 
 Browser test verified inactive prices and volumes, restoration for an individual product after toggling off, and reset of all input fields on three run exports. Seed regeneration compared both raw files byte for byte. A 36-month fixture with a zero-error seasonal baseline and a higher-error regression verified that the forecast selector falls back to the seasonal baseline.
+
+## Executive decision views
+
+After the two increases, read operating margin (15.81%) and compare blocks' contribution gain (CAD 908.36) with sheets' gain (CAD 543.08). Open the bridge values and switch the sensitivity selector between products. Each current price reproduces company profit of CAD 11,646.95. The volume cushion shows how many more kg the product can lose before its contribution falls below baseline. Reset returns margin to 13.61%.
+
+Automated Chrome checks compared all four KPIs, every bridge step, product kg and each displayed sensitivity point with independent arithmetic. Baseline, single, combined, toggling one product off, reset, CAD 0.01/kg and all demand reaching zero passed. Separate fixtures exercised negative and zero starting profit, a zero-volume product and rising revenue with falling profit. Layout checks passed at 1360, 375 and 320 CSS pixels. Chrome DevTools MCP found zero console errors after the release changes. The personal walkthrough remains pending.

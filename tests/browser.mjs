@@ -1,10 +1,12 @@
+import {checkExecutive} from "./executive.mjs";
 // Local Chrome smoke test and evidence captures for both generated runs.
 import {spawn} from "node:child_process";
-import {mkdtemp, readFile, readdir, writeFile} from "node:fs/promises";
+import {mkdir, mkdtemp, readFile, readdir, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import assert from "node:assert/strict";
 
+await mkdir("delivery",{recursive:true});
 const profile=await mkdtemp(join(tmpdir(),"meridian-chrome-"));
 const chrome=spawn(process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe",
   ["--headless=new","--remote-debugging-port=0","--user-data-dir="+profile,"--window-size=1360,1130","--no-first-run","about:blank"],
@@ -43,22 +45,33 @@ try {
   });
   await call("Page.enable");
   await call("Runtime.enable");
-  await call("Fetch.enable",{patterns:[{urlPattern:"*/data.json"}]});
+  const live=process.argv.includes("--live");
+  if(!live) await call("Fetch.enable",{patterns:[{urlPattern:"*/data.json"}]});
   async function evaluate(expression) {
     const result=await call("Runtime.evaluate",{expression,returnByValue:true});
     assert.ok(!result.exceptionDetails,result.exceptionDetails?.text);
     return result.result.value;
   }
-  for(const folder of (await readdir("work/runs")).sort()){
+  const site=live?"https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/":"http://127.0.0.1:8000/";
+  const active=JSON.parse(await readFile("docs/data.json","utf8")).runId;
+  for(const folder of (live?[active]:(await readdir("work/runs")).sort())){
     const path=join("work/runs",folder);
     const log=JSON.parse(await readFile(join(path,"run.json"),"utf8"));
     if(log.status!=="PASS") continue;
     payload=await readFile(join(path,"dashboard.json"));
     const data=JSON.parse(payload);
-    await call("Page.navigate",{url:"http://127.0.0.1:8000/?run="+folder});
+    await call("Page.navigate",{url:site+"?run="+folder});
     for(let i=0;i<75;i++){
-      if(await evaluate("document.querySelectorAll('.metric').length===3 && location.search.includes("+JSON.stringify(folder)+")")) break;
+      if(await evaluate("document.querySelectorAll('.metric').length===4 && location.search.includes("+JSON.stringify(folder)+")")) break;
       await new Promise(r=>setTimeout(r,80));
+    }
+    assert.equal(await evaluate("document.querySelectorAll('.metric').length"),4);
+    if(folder===active){
+      await checkExecutive(evaluate,call,data,live?null:async width=>{
+        const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
+        await writeFile("delivery/executive-"+width+".png",Buffer.from(shot.data,"base64"));
+      });
+      console.log(live?"LIVE":"LOCAL","PASS executive views, sensitivity samples, edge prices, reset and widths 1360/375/320");
     }
     const metrics="Array.from(document.querySelectorAll('.metric strong'),n=>n.textContent).join('|')";
     const base=await evaluate(metrics);
@@ -77,7 +90,7 @@ try {
       assert.deepEqual(inactive.slice(i+1),baselineInputs.slice(i+1).map(v=>[true,v]));
     }
     const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
-    await writeFile(join(path,"dashboard.png"),Buffer.from(shot.data,"base64"));
+    if(!live) await writeFile(join(path,"dashboard.png"),Buffer.from(shot.data,"base64"));
     await evaluate("document.querySelector('#products tr input[type=checkbox]').click()");
     assert.equal((await evaluate(quantities))[0],baselineLines[0]);
     assert.notEqual((await evaluate(quantities))[1],baselineLines[1]);
@@ -87,6 +100,24 @@ try {
     assert.equal(await evaluate("document.querySelectorAll('input[type=checkbox]:checked').length"),0);
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('input[type=number]'),n=>n.value)"),baselineInputs);
     console.log(folder,"single and combined changes, unchanged products, toggle-off, reset and screenshot PASS");
+  }
+  if(!live) {
+    // Separate browser fixture for negative and zero starting denominators and a zero-volume product.
+    const fixture=JSON.parse(await readFile("docs/data.json","utf8"));
+    fixture.products.forEach((p,i)=>{p.volume=i===0?100:0;p.price=5;p.cost=3;p.response=-1.4;});
+    for(const fixed of [200,400]){
+      fixture.fixedCost=fixed;payload=Buffer.from(JSON.stringify(fixture));
+      await call("Page.navigate",{url:site+"?fixture="+fixed});
+      for(let i=0;i<80;i++){
+        if(await evaluate("location.search==='?fixture="+fixed+"' && !!document.querySelector('#sensitivity svg')")) break;
+        await new Promise(r=>setTimeout(r,80));
+      }
+      assert.ok((await evaluate("document.querySelector('.metric small').textContent")).includes(fixed===200?"zero baseline":"negative baseline"));
+      await evaluate("(()=>{const boxes=document.querySelectorAll('[type=checkbox]'),n=document.querySelectorAll('[type=number]');for(const i of [0,1]){boxes[i].click();n[i].value='4.9';n[i].dispatchEvent(new Event('input'));}})()");
+      assert.ok((await evaluate("document.querySelector('#insights').textContent")).includes("Revenue rises while operating profit falls"));
+      assert.ok((await evaluate("document.querySelector('#risk').textContent")).includes("No baseline volume"));
+    }
+    console.log("PASS zero/negative starting profit, zero-volume risk and revenue/profit divergence");
   }
   assert.deepEqual(errors,[]);
 } finally {

@@ -72,6 +72,18 @@ para("7. Cloud bonus", "Heading2")
 para('Course delivery is a group upload in Canvas. The <a href="https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/" color="#123f34">live GitHub Pages dashboard</a> passed the browser flow checks. The <a href="https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard/actions/runs/46324407281" color="#123f34">GitHub Actions run</a> passed. The Streamlit interface and database code are available locally. The live MySQL connection, loaded rows and Streamlit URL are pending password rotation and deployment access.')
 para("8. AI-use statement", "Heading2")
 para("Codex assisted with implementation, tests, dashboard design, the spreadsheet comparison and this technical report. Claude Code coordinated the live refresh and review. Chrome DevTools MCP tested the browser. The team should update this statement after final editing.")
+flow.append(PageBreak())
+para("9. Executive pricing decision", "Heading2")
+para("Increasing blocks to CAD 3.82/kg and sheets to CAD 5.13/kg lifts modeled monthly operating profit from CAD 10,195.50 to CAD 11,646.95. Margin moves from 13.61% to 15.81%. Revenue and volume decline. The improvement depends on customers responding as assumed.")
+matrix([
+    ["Changed product","Contribution gain","Allowable loss","Modeled loss"],
+    ["EPS blocks","CAD 908.36","1,170.60 kg","592.02 kg"],
+    ["EPS sheets","CAD 543.08","695.20 kg","434.10 kg"],
+], [128,125,120,117])
+para("The bridge attributes the profit movement to each product. The volume chart includes unchanged products. The sensitivity curve varies one price at a time and keeps the other scenario prices fixed. Use its value table to compare a candidate price with baseline and current markers.")
+para("Break-even volume equals baseline product contribution divided by scenario contribution per kg. A price cut can require additional volume. A product with no baseline volume, no positive baseline contribution or no positive scenario unit contribution has no positive-volume target in this view. Profit can be negative. Zero revenue leaves operating margin undefined.")
+para("Calculations retain full precision until display. A difference computed before rounding can differ by a cent from subtracting displayed totals. Margin movements use percentage points. Relative changes have a percentage only for a positive baseline.")
+para("Browser acceptance compared displayed totals, product contributions, chart tables and sensitivity values with independently calculated expectations. Single, combined, toggle-off and reset flows passed, including zero revenue, negative profit and layouts at 1360, 375 and 320 pixels. The personal walkthrough is still pending.")
 (ROOT/"delivery").mkdir(exist_ok=True)
 SimpleDocTemplate(str(ROOT/"delivery/Technical_Report.pdf"),leftMargin=54,rightMargin=54,
                   topMargin=42,bottomMargin=42,title="Meridian Foam Co. Price Desk").build(flow)

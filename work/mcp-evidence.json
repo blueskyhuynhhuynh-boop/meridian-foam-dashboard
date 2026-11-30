@@ -14,8 +14,8 @@
     "evaluate_script",
     "list_console_messages"
   ],
-  "scenario": "Script ran on page and returned:\n```json\n{\"before\":\"CAD\u00a010,195.50\",\"one\":\"CAD\u00a011,103.87\",\"two\":\"CAD\u00a011,646.95\"}\n```",
-  "reset": "Script ran on page and returned:\n```json\n{\"profit\":\"CAD\u00a010,195.50\",\"deltas\":[\"0 kg vs baseline\",\"CAD\u00a00.00 vs baseline\",\"CAD\u00a00.00 vs baseline\"]}\n```",
+  "scenario": "Script ran on page and returned:\n```json\n{\"before\":\"CAD 10,195.50\",\"one\":\"CAD 11,103.87\",\"two\":\"CAD 11,646.95\"}\n```",
+  "reset": "Script ran on page and returned:\n```json\n{\"profit\":\"CAD 10,195.50\",\"deltas\":[\"0.00 CAD \u00b7 0.00%\",\"0.00 CAD \u00b7 0.00%\",\"0.00 kg \u00b7 0.00%\",\"0.00 pp \u00b7 0.00%\"]}\n```",
   "console_errors": 0,
   "screenshot": "work/mcp-dashboard.png"
 }

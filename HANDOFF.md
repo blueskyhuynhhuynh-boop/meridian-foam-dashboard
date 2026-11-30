@@ -6,7 +6,7 @@ Work in C:\meridian-price-desk-class. This is the synthetic-only ITOM 4336 submi
 
 ## Verified class state
 
-- PASS | Python 3.12.10, Node 24.16.0, Git and installed Chrome. The active class branch is main. Local milestone 4945f40 contains 55 class files. GitHub CLI is authenticated and the author uses the account-linked GitHub noreply address configured only here. The class remote is the owner-confirmed public repository at https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard. Local main tracks origin/main. All class project files are untracked. Keep .env, .streamlit/secrets.toml, SQLite files, virtual environments and Python caches ignored.
+- PASS | Python 3.12.10, Node 24.16.0, Git and installed Chrome. The active class branch is main. Local milestone 4945f40 contains 55 class files. GitHub CLI is authenticated and the author uses the account-linked GitHub noreply address configured only here. The class remote is the owner-confirmed public repository at https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard. Local main tracks origin/main. Class project files are tracked in the published repository. Keep .env, .streamlit/secrets.toml, SQLite files, virtual environments and Python caches ignored.
 - PASS | Two 36-month fixed-seed raw files, seeds 4336 and 4337. Each run accepted 864 rows and rejected three known dirty rows. SQLite count matched the cleaned row count, and each run has its own SQLite snapshot, log, rejected rows and JSON. The active JSON selects the associated run ID. Its contents stayed unchanged across the deliberately invalid input.
 - PASS | Four Python tests and five independently checked Node scenarios. Two hand calculations, full outcomes and walkthrough expectations are in work/ACCEPTANCE.md.
 - PASS | Forecast holdout July to December 2025. Seasonal baseline MAE 262.80 kg, seasonal regression MAE 166.71 kg. Regression selected for January 2026. Price-response percentages remain labeled synthetic assumptions.
@@ -15,7 +15,7 @@ Work in C:\meridian-price-desk-class. This is the synthetic-only ITOM 4336 submi
 - PASS | Claude Code 2.1.286 ran the slash workflow on data/raw/sales.csv and delegated to pricing-reviewer. The logged tool calls show both commands and the reviewer handback. Active run 20261129T230852-aca4484f accepted 864 rows and rejected three. The review checked the raw hash, active JSON, run JSON, SQLite snapshot and baseline.
 - PASS | Chrome DevTools MCP 1.14.0 exercised one change, combined changes and reset. It found a missing favicon. After the fix, rerun console had zero errors and saved work/mcp-dashboard.png. The local check used an isolated profile and disabled MCP telemetry.
 - NOT RUN | Loc's personal walkthrough. The timed classmate test was removed at Loc's request. Course guide values outside-team UX evidence, which is separate from his walkthrough.
-- NOT RUN | live MySQL checks and writes, Streamlit deployment, grader access and final submission. No repo or app links are verified.
+- NOT RUN | live MySQL checks and writes, Streamlit deployment, grader access and final submission. The public repository and Pages link are verified below.
 
 ## Commands used
 
@@ -121,7 +121,7 @@ Update the handoff after each milestone, before long work or a model/session cha
 | P35 | User walkthrough instructions and expected results | VERIFIED COMPLETE | work/ACCEPTANCE.md | None. |
 | P36 | Loc personally completes the single, combined and reset walkthrough | PENDING | Instructions ready, no observed result from Loc | Loc follows the steps and reports the outcomes. |
 | P37 | Milestone commit created and checked | VERIFIED COMPLETE | Local Git commit 4945f40 on main with 55 staged class paths and privacy checks | None for local commit. |
-| P38 | Instructor submission destination and applicable branch verified | VERIFIED COMPLETE | [Canvas Project Delivery](https://smu.instructure.com/courses/154375/assignments/1378831) accepts a group file upload. The rubric allows the ZIP route, for which no Git branch is required. | None for Canvas. The public deployment branch remains pending in P23 and P39. |
+| P38 | Instructor submission destination and applicable branch verified | VERIFIED COMPLETE | [Canvas Project Delivery](https://smu.instructure.com/courses/154375/assignments/1378831) accepts a group file upload. The rubric allows the ZIP route, for which no Git branch is required. | None for Canvas. Pages serves the public main branch. |
 | P39 | Approved GitHub Pages deployment and live browser verification | VERIFIED COMPLETE | [Pages run](https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard/actions/runs/46324405176) succeeded and the [live dashboard](https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/) passed baseline, single product, combined, unchanged packaging, toggle-off and reset checks | None. Loc's personal walkthrough remains P36. |
 | P40 | Project ZIP or permitted repository package prepared | VERIFIED COMPLETE | delivery/Meridian_Foam_Co_project_DRAFT.zip passed manifest and integrity checks | None for local packaging. Submission is tracked separately. |
 | P41 | Technical report with evidence and AI-use statement finalized | VERIFIED COMPLETE | delivery/Technical_Report.pdf, verified local results and pending links clearly marked | None. Append human and live evidence when observed. |
@@ -158,3 +158,11 @@ Loc replaced the original 90-second classmate test with his personal walkthrough
 | 2026-11-29 authenticated GitHub and verified local milestone commit | 37 / 44 (84.09%) | 3 / 8 (37.50%) |
 | 2026-11-29 verified official Canvas group upload route | 38 / 44 (86.36%) | 3 / 8 (37.50%) |
 | 2026-11-29 public Actions and Pages browser verification | 40 / 44 (90.91%) | 4 / 8 (50.00%) |
+
+## Executive dashboard revision
+November 29. Building the requested KPI, contribution bridge, volume comparison, sensitivity and pricing risk views. Engine milestone PASS. Five pricing scenarios and eight Python tests passed. Desktop, narrow and live executive checks pending. Main 40/44 and bonus 4/8.
+
+
+Executive enhancement checklist (tracked separately). PASS locally for all four KPIs, reconciled profit bridge, volume pairs, selected-product sensitivity, live insights, pricing-risk detail, responsive controls and edge-case/browser regression tests. The sensitivity view holds peer prices fixed, sampling from the minimum cent through the zero-demand tail and including exact baseline and current markers. Price inputs above that tail extend the view. Difference amounts use full precision before display rounding. See work/ACCEPTANCE.md and tests/executive.mjs. Chrome DevTools MCP captured work/mcp-dashboard.png and confirmed zero console errors. The updated technical report rendered as four pages. Main 40/44 (90.91%) and cloud bonus 4/8 (50.00%). Publishing and release verification in progress.
+
+Rerun from the class root with a local docs server on port 8000: node tests/browser.mjs, then python -B scripts/check_dashboard_mcp.py. After publishing, node tests/browser.mjs --live checks the public release directly. Secrets and live MySQL are outside this revision.

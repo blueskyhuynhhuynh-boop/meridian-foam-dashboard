@@ -12,7 +12,7 @@ PROJECT_FILES = (
     "bonus/app.py", "bonus/pricing.py", "bonus/mysql_store.py", "bonus/load_mysql.py", "bonus/schema.sql", ".claude/agents/pricing-reviewer.md",
     ".claude/commands/refresh-price-desk.md", ".github/workflows/check.yml",
     "HANDOFF.md", "PROJECT_SPEC.md", "README.md",
-    "docs/index.html", "docs/app.mjs", "docs/pricing.mjs", "docs/style.css", "docs/data.json",
+    "docs/index.html", "docs/app.mjs", "docs/pricing.mjs", "docs/style.css", "docs/charts.mjs", "tests/executive.mjs", "docs/data.json",
     "scripts/generate_data.py", "scripts/refresh_price_desk.py", "scripts/review_refresh.py",
     "scripts/check_dashboard_mcp.py", "scripts/build_report.py", "scripts/package_submission.py",
     "tests/test_refresh.py", "tests/test_bonus.py", "tests/scenarios.mjs", "tests/browser.mjs",

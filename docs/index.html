@@ -1,13 +1,14 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
-<title>Meridian Foam Co. Price Desk</title><link rel="stylesheet" href="style.css"></head>
-<body><main>
-<header><p>Meridian Foam Co.</p><h1>Price Desk</h1><p id="period">Loading the forecast...</p></header>
-<section aria-labelledby="outcome"><h2 id="outcome">Monthly company outlook</h2>
-<div id="metrics" class="metrics" aria-live="polite"></div></section>
-<section class="controls" aria-labelledby="pricing"><div class="section-title"><h2 id="pricing">Product prices</h2><button id="reset" disabled>Reset prices</button></div>
-<div class="scroll"><table><thead><tr><th>Product</th><th>Baseline</th><th>Change price</th><th>Scenario price</th><th>Projected sales</th><th>Volume loss limit</th></tr></thead><tbody id="products"></tbody></table></div>
-<p id="assumptions"></p><p class="muted">Fictional data and assumed price response. Competitor actions and customer behavior may differ. Fixed costs are charged once per month.</p>
-</section><p id="error" role="alert" hidden></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Meridian Foam Co. Price Desk</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><div><p>Meridian Foam Co.</p><h1>Price Desk</h1></div><p id="period">Loading forecast…</p></header>
+<section aria-labelledby="outcome"><h2 id="outcome">Monthly company outlook</h2><div id="metrics" class="metrics" aria-live="polite"></div></section>
+<section class="panel"><div class="section-title"><h2>Product prices</h2><button id="reset" disabled>Reset prices</button></div>
+<table class="controls"><thead><tr><th>Product</th><th>Baseline / kg</th><th>Change price</th><th>Scenario CAD/kg</th><th>Projected sales</th><th>Allowable loss</th></tr></thead><tbody id="products"></tbody></table>
+<p id="error" role="alert" hidden></p></section>
+<aside class="insights"><h2>Scenario insights</h2><ul id="insights" aria-live="polite"></ul></aside>
+<div class="charts"><section class="panel"><h2>Operating profit bridge</h2><p>Each step shows a product’s change in monthly contribution, in CAD.</p><div id="bridge"></div></section>
+<section class="panel"><h2>Product volume</h2><p>Baseline and projected monthly sales in kilograms.</p><div id="volume"></div></section></div>
+<section class="panel"><div class="section-title"><h2>Price sensitivity</h2><label>Product <select id="selected"></select></label></div>
+<p>Monthly company profit at alternative CAD/kg prices. Other products keep their scenario settings. The curve starts at CAD 0.01/kg and spans the modeled loss of all demand. Beyond that point this product sells zero kg.</p><div id="sensitivity"></div></section>
+<section class="panel"><h2>Pricing risk and assumptions</h2><p id="assumptions"></p><div id="risk"></div><p class="note">Break-even volume preserves baseline product contribution at the scenario price, holding unit variable cost constant. Synthetic price responses exclude competitor and customer reactions beyond the model.</p></section>
 </main><script type="module" src="app.mjs"></script></body></html>

@@ -29,6 +29,10 @@ ACCEPTANCE CHECKS
 - Forecast performance. Compare the regression forecast and the seasonal baseline on the same later, unseen months using mean absolute error in kg. Report the evaluation period and both scores. Use regression only if its error is no higher than the seasonal baseline’s. Otherwise, retain the baseline and label the price-response assumptions used by the dashboard.
 - Dashboard walkthrough. I will personally verify the single-product, multi-product, and reset flows. Give me a short set of steps with the expected results so I can check them myself.
 
+EXECUTIVE DECISION VIEWS
+
+The Pages dashboard compares operating profit, revenue, kg and operating margin. Show a contribution bridge, product volume pairs and company profit across prices for a selected product while peers keep their settings. Recalculate insights, demand risks and break-even volumes after every change. Show chart values in tables and verify loss, zero and narrow-screen cases. Track this revision separately from the original scope.
+
 GITHUB SUBMISSION
 
 Before pushing, check the Canvas assignment or Dr. Kannan’s instructions for the required repository. If he assigned our team an SMU GitHub repository or GitHub Classroom repository for submission, use that destination. If he supplied a starter repository, follow the assignment’s instructions for using or forking it. If the course allows our own team repository, use the one I designate.

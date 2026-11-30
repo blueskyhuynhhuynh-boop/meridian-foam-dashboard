@@ -1,83 +1,96 @@
-import {project} from "./pricing.mjs";
-const byId = id => document.getElementById(id);
-const money = new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD",currencyDisplay:"code"});
-const kg = new Intl.NumberFormat("en-CA",{maximumFractionDigits:2});
-const columns = [["volume","Projected sales",v=>kg.format(v)+" kg"],["revenue","Company revenue",v=>money.format(v)],
-                 ["profit","Operating profit",v=>money.format(v)]];
-function element(tag, content) {
-  const node = document.createElement(tag);
-  if (content !== undefined) node.textContent = content;
-  return node;
+import {project,sensitivity} from "./pricing.mjs";
+import {bridge,volumes,curve,el,num,signed} from "./charts.mjs";
+const id=key=>document.getElementById(key);
+const money=v=>"CAD "+num(v);
+const kg=v=>num(v)+" kg";
+const percent=v=>num(v)+"%";
+const metrics=[["profit","Operating profit",money," CAD"],["revenue","Company revenue",money," CAD"],
+  ["volume","Projected sales",kg," kg"],["operatingMargin","Operating margin",percent," pp"]];
+function renderMetrics(base,scen) {
+  id("metrics").replaceChildren(...metrics.map(([key,title,format,unit])=>{
+    const a=base[key], b=scen[key], card=el("article"); card.className="metric";
+    card.append(el("h3",title),el("strong",b===null?"Undefined":format(b)),el("p","Baseline "+(a===null?"undefined":format(a))));
+    if(a===null||b===null) card.append(el("small","Margin requires positive revenue."));
+    else {
+      const d=b-a;
+      const relative=a>0?signed(d/a*100)+"%":a===0?"zero baseline":"negative baseline";
+      const change=el("small",signed(d)+unit+" · "+relative);
+      change.className=d>0?"up":d<0?"down":"";
+      card.append(change);
+    }
+    return card;
+  }));
+}
+function details(p) {
+  const card=el("article"); card.append(el("h3",p.name));
+  const fields=[["Price / kg",money(p.basePrice)+" → "+money(p.price)],["Variable cost / kg",money(p.cost)],
+    ["Contribution / kg",money(p.basePrice-p.cost)+" → "+money(p.margin)],["Monthly volume",kg(p.volume)+" → "+kg(p.quantity)],
+    ["Assumed response",p.response+"% kg per +1% price"]];
+  if(p.required!==null) {
+    fields.push(["Break-even volume",kg(p.required)],["Volume cushion / shortfall",signed(p.quantity-p.required)+" kg"]);
+    const room=p.volume-p.required;
+    fields.push([room>=0?"Allowable loss":"Required gain",kg(Math.abs(room))+" ("+percent(100*Math.abs(room)/p.volume)+")"]);
+  } else fields.push(["Break-even volume",p.volume===0?"No baseline volume":p.margin<=0?"No positive unit contribution":"No positive baseline contribution"]);
+  const dl=el("dl");
+  fields.forEach(([key,v])=>dl.append(el("dt",key),el("dd",v)));
+  card.append(dl);return card;
+}
+function insights(b,s,changed) {
+  if(!changed.length) return ["Baseline prices are in effect for every product."];
+  const notes=[`Monthly operating profit changes by ${signed(s.profit-b.profit)} CAD and projected sales by ${signed(s.volume-b.volume)} kg.`];
+  const drivers=[...changed].sort((a,b)=>b.delta-a.delta);
+  if(drivers[0].delta>0) notes.push(`${drivers[0].name} adds the most contribution (${money(drivers[0].delta)}).`);
+  if(drivers.at(-1).delta<0) notes.push(`${drivers.at(-1).name} has the largest contribution decline (${money(-drivers.at(-1).delta)}).`);
+  if(s.revenue>b.revenue && s.profit<b.profit) notes.push("Revenue rises while operating profit falls.");
+  for(const p of changed) if(p.lossLimit!==null && p.quantity<p.required)
+    notes.push(`${p.name}: modeled volume loss of ${kg(p.volume-p.quantity)} exceeds the allowable ${kg(p.lossLimit)}.`);
+  return notes;
 }
 try {
-  const response = await fetch("./data.json");
-  if (!response.ok) throw new Error("Run the local refresh to create dashboard data.");
-  const data = await response.json();
-  const baseline = project(data.products,data.fixedCost);
-  byId("period").textContent = `Forecast ${data.forecastMonth} | Sales through ${data.asOf} | Synthetic data`;
-  const inputs = new Map();
-  for (const product of data.products) {
-    const row = element("tr");
-    const title = element("th",product.name);
-    title.scope = "row";
-    row.append(title,element("td",money.format(product.price)+"/kg"));
-    const toggle = element("input");
-    toggle.type = "checkbox";
-    toggle.setAttribute("aria-label","Change price for "+product.name);
-    const price = element("input");
-    Object.assign(price,{type:"number",min:"0.01",step:"0.01",value:product.price.toFixed(2),disabled:true});
-    price.setAttribute("aria-label","Scenario CAD per kg for "+product.name);
-    for (const input of [toggle,price]) {
-      input.addEventListener("input",render);
-      const cell = element("td");
-      cell.append(input);
-      row.append(cell);
-    }
-    const quantity = element("td"), threshold = element("td");
-    row.append(quantity,threshold);
-    byId("products").append(row);
-    inputs.set(product.code,{toggle,price,quantity,threshold,product});
+  const response=await fetch("./data.json");
+  if(!response.ok) throw Error("Forecast data could not be loaded.");
+  const data=await response.json(), baseline=project(data.products,data.fixedCost), inputs=[];
+  id("period").textContent=`Forecast ${data.forecastMonth} · Sales through ${data.asOf} · Synthetic data`;
+  for(const p of data.products) {
+    const row=id("products").insertRow(), title=el("th",p.name);title.scope="row";row.append(title);
+    const cell=(key,node)=>{const td=row.insertCell();td.dataset.label=key;td.append(node);return td;};
+    cell("Baseline / kg",money(p.price));
+    const toggle=el("input"), price=el("input");
+    toggle.type="checkbox";toggle.setAttribute("aria-label","Change price for "+p.name);
+    Object.assign(price,{type:"number",min:"0.01",step:"0.01",disabled:true,value:p.price.toFixed(2)});
+    price.setAttribute("aria-label","Scenario CAD per kg for "+p.name);
+    cell("Change price",toggle);cell("Scenario CAD/kg",price);
+    inputs.push({toggle,price,p,quantity:cell("Projected sales",""),limit:cell("Allowable loss","")});
+    toggle.oninput=render;price.oninput=render;
+    const option=el("option",p.name);option.value=p.code;id("selected").append(option);
   }
   function render() {
-    const changes = {};
-    let invalid = false;
-    for (const [code,{toggle,price}] of inputs) {
-      price.disabled = !toggle.checked;
-      if (toggle.checked && price.validity.valid && price.valueAsNumber>0) changes[code]=price.valueAsNumber;
-      else if (toggle.checked) invalid=true;
+    const changes={};let invalid=false;
+    for(const {toggle,price,p} of inputs) {
+      price.disabled=!toggle.checked;
+      if(toggle.checked && price.value!=="" && price.validity.valid) changes[p.code]=price.valueAsNumber;
+      else if(toggle.checked) invalid=true;
     }
-    byId("error").hidden = !invalid;
-    byId("error").textContent = invalid ? "Enter a positive price in cents. Invalid entries use the baseline price." : "";
-    const scenario = project(data.products,data.fixedCost,changes);
-    byId("metrics").replaceChildren(...columns.map(([k,label,format])=>{
-      const cents = value => Math.round(value * 100);
-      const delta = (cents(scenario[k]) - cents(baseline[k])) / 100;
-      const card = element("article"); card.className = "metric";
-      const change = element("p",(delta>0?"+":"")+format(delta)+" vs baseline");
-      if (Math.abs(delta)>0.001) change.className=delta>0?"up":"down";
-      card.append(element("h3",label),element("strong",format(scenario[k])),
-                  element("p","Baseline "+format(baseline[k])),change);
-      return card;
-    }));
-    for(const line of scenario.lines) {
-      const item=inputs.get(line.code);
-      item.quantity.textContent=kg.format(line.quantity)+" kg";
-      item.threshold.textContent=line.lossLimit===null?"-":kg.format(line.lossLimit)+" kg";
-    }
+    id("error").hidden=!invalid;
+    id("error").textContent=invalid?"Enter at least CAD 0.01 in whole cents. An invalid entry uses its baseline price.":"";
+    const scenario=project(data.products,data.fixedCost,changes),changed=scenario.lines.filter(p=>p.price!==p.basePrice);
+    renderMetrics(baseline,scenario);
+    scenario.lines.forEach((p,i)=>{
+      inputs[i].quantity.textContent=kg(p.quantity);
+      inputs[i].limit.textContent=p.lossLimit===null?"—":kg(p.lossLimit);
+    });
+    id("insights").replaceChildren(...insights(baseline,scenario,changed).map(s=>el("li",s)));
+    id("risk").replaceChildren(...changed.map(details));
+    bridge(baseline,scenario);volumes(scenario);
+    const selected=scenario.lines.find(p=>p.code===id("selected").value);
+    curve(sensitivity(data,changes,data.products.find(p=>p.code===selected.code)),selected);
   }
-  byId("reset").disabled=false;
-  byId("reset").addEventListener("click",()=>{
-    for(const {toggle,price,product} of inputs.values()) {
-      toggle.checked=false;
-      price.value=product.price.toFixed(2);
-    }
-    render();
-  });
-  const effects=data.products.map(p=>`${p.name} ${p.response}% sales per +1% price`).join(" | ");
-  byId("assumptions").textContent=`${data.forecast.selected}. ${effects}. Volume loss limit holds unit cost and other products constant.`;
+  id("selected").onchange=render;
+  id("reset").disabled=false;
+  id("reset").onclick=()=>{
+    inputs.forEach(({toggle,price,p})=>{toggle.checked=false;price.value=p.price.toFixed(2);});
+    id("selected").selectedIndex=0;render();
+  };
+  id("assumptions").textContent=`${data.forecast.selected} supplies baseline kg. Fixed costs of ${money(data.fixedCost)} are deducted once per month. Assumed volume change per 1% price increase: ${data.products.map(p=>p.name+" "+p.response+"%").join(", ")}. Demand stops at zero kg.`;
   render();
-} catch (error) {
-  byId("period").textContent="Forecast unavailable";
-  byId("error").hidden=false;
-  byId("error").textContent=error.message;
-}
+} catch(error) {id("error").hidden=false;id("error").textContent=error.message;}
