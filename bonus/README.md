@@ -26,6 +26,32 @@ Inspect first. This reads database identity and existing table definitions for t
 
 On the verified destination app in Streamlit Community Cloud, use the confirmed repository and branch with main file `bonus/app.py` and the root requirements file. With rotated values in Secrets, verify the deployed app says it read 864 synthetic MySQL sales rows, then compare baseline, combined scenario, and reset with `work/ACCEPTANCE.md`. Check grader access in the required sharing mode. Record the app URL only after it is observed.
 
+## Advisor page
+
+`bonus/pages/1_Advisor.py` is a second page of the same Streamlit app. Start the app with the command above and choose Advisor in the sidebar. Without the database the first page shows "The generated MySQL snapshot is unavailable." That is expected: choose Advisor in the sidebar or open http://localhost:8501/Advisor. Code computes and the model only explains: `bonus/advisor.py` ranks a fixed set of price moves with the project's own pricing function and writes one evidence document, and everything on the page comes from that document.
+
+The page works with no database, no API key and no network. It shows, in this order: a banner that names the data source, the decision in one sentence, the ranked price moves, pros and cons of the top three, what happened and what is expected, the limits, and the chat. One custom price for one product can be added to the ranking. With the five database settings it reads the payload as `bonus/app.py` does and the sales rows with `mysql_store.load_sales`, a read-only function that uses one connection at a time. The result is cached for 60 seconds. Without the settings, or when the database cannot be reached, the banner says "Showing the local file. The class database is not connected." and the page uses the local export after the same checks as `scripts/ask_advisor.py`. If those checks fail it shows no advice.
+
+Chat is off by default. It turns on only when an API key and an access code are both set and the visitor has typed the code. Chat also needs the `anthropic` package, which was added to `requirements.txt` with the advisor: run the pip install line above again in the checkout the app runs from. The three settings are read like the database settings: Streamlit Secrets first, then the process environment, then the ignored `.env`.
+
+| Setting | Meaning |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | A paid Claude API key. Each question uses it for one answer. |
+| `ADVISOR_ACCESS_CODE` | The code a visitor types before chat opens. Use at least 8 characters and share it privately. |
+| `ADVISOR_MODEL` | Optional and not a secret. Empty means `claude-opus-5-5`, the model the request is written for. |
+
+Each question makes one Claude API call in `bonus/advisor_chat.py`. The system prompt is `bonus/advisor_persona.md` followed by the evidence, then the conversation so far. The model gets no tools. If the service rejects the call with HTTP 400, for example because the account does not have the fallback beta, the code sends it exactly once more as a plain call without the `betas` and `fallbacks` settings. A rejected call gives no answer. One attempt may take up to three minutes, and the SDK repeats a call at most once, only when the service is busy, fails, cannot be reached or does not answer in time. After each reply the page runs the number check from `bonus/advisor.py`, the one `scripts/check_advice.py` uses, and shows a warning that lists every checked figure not found in the evidence. A figure is checked when it has a decimal point, a thousands comma, CAD or $ in front, or %, percent, kg or kilograms behind, or is a whole number of three or more digits other than a year from 2000 to 2099. Whole numbers of one or two digits are not checked. The evidence itself is in an expander above the chat. A question is at most 500 characters, and one that looks like it holds a key or a password is refused before any call. A browser session can send 12 questions, and a question that fails still counts. Wait for each answer: a question sent while another is still being answered starts a second call, both count, and the earlier answer appears when the page is next drawn. A reload starts a new session, so the access code and a spend limit set in the Claude Console are the real cost controls.
+
+`scripts/set_secrets.py` stores the secrets. Run it yourself in a terminal, with no arguments:
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts/set_secrets.py
+```
+
+It asks with hidden input for the database password and, optionally, the API key and the access code, and writes them to the ignored `.env` and `.streamlit/secrets.toml`. Other settings in those files are kept. It first confirms with `git check-ignore` that both files are ignored and stops if they are not. It can change the database password on the server first. It never prints a value. Set `ADVISOR_MODEL` by hand if you need it. For a deployed app, paste the same settings into Streamlit Secrets yourself. Never put a key, a code or a password in a command line, a chat message or a tracked file.
+
+The tests in `tests/test_advisor_app.py` replace MySQL and the anthropic package with fakes, so they need no key, no database and no network. They do not make a live Claude call. Check one real answer yourself after the key is set.
+
 ## Pages and submission
 
 The proposed Pages source is `/docs` on the verified class branch. After confirming the course destination, use ordinary `git push -u origin <verified-branch>`. Watch the resulting check with `gh run watch <actual-run-id> --exit-status --repo <verified-repo>`. In repository Settings > Pages, select the verified branch and `/docs` if course policies permit it. Verify the actual live URL in a clean browser. The main deliverable deadline and receipt status are in HANDOFF.md.

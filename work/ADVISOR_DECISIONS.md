@@ -1,0 +1,102 @@
+# Pricing advisor: design decisions
+
+Proposed by the AI assistant on 2026-11-30. The team confirms or overrules each one.
+
+Nothing here is a team decision yet. Each entry gives the options, the proposal that was built, why, and the evidence. Write your decision on the blank line. Figures come from the active synthetic run 20261129T230852-aca4484f.
+
+## 1. Who does the arithmetic
+
+- Options: (a) the AI model reads the data and calculates. (b) Code calculates and the model only explains. (c) Code only, with no model.
+- Proposal: (b).
+- Why: a language model can state a wrong number with confidence. Code gives the same answer every time and can be checked by hand. The model adds plain words, not numbers.
+- Evidence: `bonus/advisor.py` takes every profit figure from the project's own `bonus.pricing.project`. `tests/test_advisor.py` checks it against the hand-calculated two-product fixture. An instruction planted in a question leaves the evidence unchanged (`test_ask_writes_the_run_folder_from_the_tracked_files`).
+
+Team decision:
+
+## 2. Which price moves are compared
+
+- Options: (a) search for the single best price. (b) A fixed list: -10%, -5%, +5% and +10% for each product, keeping prices, plus any price the user adds. (c) Only prices the user types.
+- Proposal: (b).
+- Why: a fixed list is small enough to check by hand. A "best price" would look more exact than an assumed customer response allows. Each move changes one product's price. Combined moves are not ranked. Moves for the same product are alternatives, so the evidence's limits say to pick at most one per product.
+- Evidence: the active run gives 13 ranked entries: 12 moves and Keep prices. `--move BLK=3.82` adds EPS blocks at CAD 3.82/kg, which gains CAD 908.36 a month as assumed, the same figure as the dashboard check in `work/ACCEPTANCE.md`.
+
+Team decision:
+
+## 3. How uncertainty is shown
+
+- Options: (a) one result per move, as assumed. (b) Three demand cases: as assumed, customers react half as much, customers react 50% more. (c) A probability for each outcome.
+- Proposal: (b), with three verdict words. Robust: profit rises in all three cases. Depends on demand: it rises as assumed but not in every case. Avoid: it falls or is flat as assumed.
+- Why: nobody has measured how customers react, so the response rate is an assumption. Three cases show whether a move survives a wrong assumption. A probability would be an invented number.
+- Evidence: on the active run 5 moves are robust, 1 depends on demand and 6 are to avoid. The verdict rule is tested in `test_hand_calculated_profit_changes_and_verdicts`, and `scripts/check_advice.py` applies it again on its own. Each move states two response rates: where it stops paying as assumed, and where its verdict stops being robust. The second is the first divided by 1.5 for a rise and by 0.5 for a cut. For the top move on the active run they are -2.04 and -1.36, against an assumption of -0.85. `test_break_even_figures_pros_and_cons` pins both and shows the verdict changing at the second.
+
+Team decision:
+
+## 4. How the moves are ranked
+
+- Options: (a) largest gain as assumed first. (b) Best worst case first. (c) Robust moves first by gain as assumed, then Keep prices, then moves that depend on demand, then moves to avoid. Ties go by product code, then price.
+- Proposal: (c).
+- Why: a move that can lose money should not rank above changing nothing. Leadership reads from the top, so the safe moves come first.
+- Evidence: raising EPS sheets 10% has the fourth-largest gain as assumed (CAD 743.90) but ranks seventh, below Keep prices, because it loses CAD 40.96 a month if customers react 50% more. Order and ties are tested in `test_ranking_order_custom_moves_and_stable_ties`.
+
+Team decision:
+
+## 5. What counts as a number in an answer
+
+- Options: (a) check every number. (b) Check money only. (c) Check any figure with a decimal point, a thousands comma, CAD or $ in front, or %, percent, kg or kilograms behind, and any whole number of three or more digits. A year from 2000 to 2099, a run id and digits glued to a letter are left out. A figure passes only if a figure of the same value is in the evidence. Whole numbers of one or two digits, such as list numbering and small counts, are not checked.
+- Proposal: (c).
+- Why: the rule fits in one sentence. It catches invented, rounded and added-up amounts, and a bare amount such as "about 1500". Checking every number would fail an honest answer for "3 moves" or "30 days".
+- Evidence: `CheckerTests` in `tests/test_advisor.py`. In a hand-run check, a sum of two moves and the phrase "100% sure" were both flagged.
+- Known gaps, wrong figures that pass: a whole number of one or two digits. A bare number from 2000 to 2099, because it is read as a year. A whole number glued to a letter, such as 500k. An amount split by a space or a word is read only up to the split, so "CAD 5 million" passes as 5. A number written in words. A figure straight after a letter or a full stop, such as x2.4 or USD9999.99, is taken as part of a name and not read. A correct figure placed beside the wrong product. Sign and unit are not compared, so any value in the evidence passes with any unit.
+- Known gaps, honest text that fails: a count of 100 or more that is not in the evidence, such as "120 days". Sub-numbering such as "1.1". A figure of speech such as "100% sure". A product name that contains a checked number, because a number in a data cell is never evidence.
+- The check catches slips. It does not stop an answer written to dodge it, and it proves the figures, not the reasoning.
+
+Team decision:
+
+## 6. Who checks an answer
+
+- Options: (a) the agent that writes the answer checks it. (b) A second agent runs a separate script. The script recomputes every profit change with its own short formula, checks a SHA-256 seal on the evidence, and looks up the checked figures in the answer. On FAIL the writer gets one retry.
+- Proposal: (b). The writer agent can only read and write files. The reviewer agent reads and runs the checker. Claude Code cannot limit a tool to one folder from an agent file, so "write only `answer.md`" is an instruction, backed by the seal.
+- Why: a writer that checks itself is not a check. One retry fixes a slip. More retries would be fishing for a pass.
+- Evidence: `test_check_passes_a_good_answer_and_fails_a_bad_answer_or_tampered_evidence` and `test_checker_formula_agrees_with_the_engine_across_a_price_sweep`. The two scripts were also run by hand in a scratch copy: FAIL on a planted figure, PASS after the fix, FAIL on edited evidence.
+- Known gap: the script recomputes each move's exact profit change, its profit after the move, its two response rates, the profit at today's prices and the verdict. Everything else rests on the seal: the display strings an answer quotes, the list of allowed numbers, kg and revenue changes, history and forecast, the ranking order and the decision sentence. Someone who edits `evidence.json` and also recomputes the seal in `request.json` can change any of those unnoticed. The writer agent has no shell, so it cannot compute a seal.
+- Accepted risk: only instructions keep the two agents away from `.env` and `.streamlit/secrets.toml`. The project has no `.claude/settings.json` that denies reading them. The slash command and both agents have not been run in Claude Code yet.
+
+Team decision:
+
+## 7. Persona and voice
+
+- Options: (a) a named human expert. (b) A neutral report voice. (c) An AI advisor that applies a veteran finance manager's playbook, in a clear, direct, action-first coaching voice.
+- Proposal: (c). It always says it is an AI. It names and quotes no real coach or author. It starts from the reader's goal, applies the 80/20 idea, asks the zero-based question when history and the plan disagree, and stays positive about the next step. Among the top moves it names one move per product and says that moves on different products are not added together. It states the data date, that the data is synthetic and that customer response is an assumption. It gives no personal investment advice.
+- Why: the owner asked for the style of a classic sales coach. The style is described and no person is named, because the project is synthetic and the advisor must not pass as a person. One persona file serves both surfaces, so they cannot drift apart.
+- Evidence: `bonus/advisor_persona.md` and `PersonaTests` in `tests/test_advisor.py`.
+
+Team decision:
+
+## 8. Where the advisor runs
+
+- Options: (a) Claude Code only: `/ask-advisor`, with no API key. (b) The Streamlit page only. (c) Both, from the same evidence and persona.
+- Proposal: (c). The Streamlit page shows the decision, the ranked table, pros and cons, history and forecast with no key. Chat is off by default. It turns on only when an API key and an access code are set and the visitor types the code. Each question is one API call. If the service rejects that call with HTTP 400, the code sends it exactly once more without the fallback settings, so chat still works on an account that does not have the fallback beta. A rejected call gives no answer. A session can ask 12 questions. The model is `claude-opus-5-5` unless `ADVISOR_MODEL` names another.
+- Why: the ranking is the product and it costs nothing to show. Chat spends the owner's money, so it is opt-in and capped. A reload starts a new session, so the access code and a spend limit on the key are the real cost controls.
+- Evidence: `tests/test_advisor_app.py` runs the page with mocked data and a stand-in for the model, and tests the second call: accepted first time, rejected then answered, and rejected twice. The chat has not been checked against the live Claude API, so nobody has seen yet whether the account accepts the fallback beta.
+- Known gaps, left for the team: wrong access codes are not counted or slowed, and the page accepts a short code set by hand, so the code's length is the only guard. In database mode the sales rows read from MySQL are counted but not compared with the local file. A custom price far from today's can become the page's decision line, and a custom move outside the top three gets no pros and cons. A question that fails is shown only until the next action, although it counted. The SDK may repeat a call that got no reply in time, so one question can wait about six minutes. A reviewer expects each new session to pay for writing the long prompt to the cache again. That was not measured.
+
+Team decision:
+
+## 9. How secrets are entered
+
+- Options: (a) edit `.env` and `.streamlit/secrets.toml` by hand. (b) Give the values to an AI assistant to store. (c) `scripts/set_secrets.py`: the owner types each value at a hidden prompt in their own terminal.
+- Proposal: (c). The helper refuses to run without a real terminal, takes no arguments, checks with `git check-ignore` that both files are ignored, and never prints a value. Changing the database password is optional. Afterwards it tests which password works instead of assuming.
+- Why: the course deducts points for one secret in the repository. A value typed into a chat is exposed and must be replaced. For the same reason both surfaces refuse a question that looks like it holds a key or a password, before it is stored or sent.
+- Evidence: `tests/test_set_secrets.py` uses scripted answers and stand-ins for the database. `tests/test_no_secrets.py` scans every file git tracks or would add. The helper has not been run in a real terminal and no password has been changed with it.
+- Known gaps, left for the team: with its input and output both sent to the Windows null device the helper does not refuse. It waits at the first hidden question, and nothing can be typed in or written that way. Each stored value is typed once, so a slip of the keyboard is stored as typed. Only a new database password is typed twice and tested. The secret scan knows one key prefix and three setting names. It does not find other vendors' keys or a password written in a sentence or a web address.
+
+Team decision:
+
+## 10. Scope and release
+
+- Options: (a) merge the `advisor` branch into `main` before the deadline. (b) Show it from the branch at the presentation and leave `main` as published. (c) Leave it out of the submission.
+- Proposal: merge only after one live `/ask-advisor` run passes its review and both students can explain every advisor file. Otherwise choose (b). A reviewed run folder under `work/runs/advisor-.../` may be kept as evidence: `tests/browser.mjs` now reads refresh run folders only.
+- Why: the published dashboard is finished and verified. The advisor is an add-on and should not put that at risk two days before the deadline. It is tracked apart from the 40 / 44 main scope.
+- Evidence: the branch changes nothing under `docs/` or `data/raw/` and leaves `scripts/refresh_price_desk.py` alone. Every earlier test still passes. The add-on is on branch `advisor` only: nothing is merged into `main` or published. In a scratch copy, `node tests/browser.mjs` passed both without and with an advisor run folder present.
+
+Team decision:

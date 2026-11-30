@@ -18,6 +18,12 @@ PROJECT_FILES = (
     "tests/test_refresh.py", "tests/test_bonus.py", "tests/scenarios.mjs", "tests/browser.mjs",
     "work/ACCEPTANCE.md", "work/PRESENTATION.md", "work/design-comparison.xlsx", "work/mcp-evidence.json",
     "work/mcp-dashboard.png", "work/pages-verification.json",
+    # Pricing advisor add-on.
+    ".claude/agents/price-advisor.md", ".claude/commands/ask-advisor.md",
+    "bonus/advisor.py", "bonus/advisor_persona.md", "bonus/advisor_chat.py", "bonus/pages/1_Advisor.py",
+    "scripts/ask_advisor.py", "scripts/check_advice.py", "scripts/set_secrets.py",
+    "tests/test_advisor.py", "tests/test_advisor_app.py", "tests/test_no_secrets.py", "tests/test_set_secrets.py",
+    "work/ADVISOR_DECISIONS.md",
 )
 
 

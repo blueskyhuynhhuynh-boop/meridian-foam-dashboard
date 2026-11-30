@@ -70,7 +70,7 @@ try {
   }
   const site=live?"https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/":await localPreview();
   const active=JSON.parse(await readFile("docs/data.json","utf8")).runId;
-  for(const folder of (live?[active]:(await readdir("work/runs")).sort())){
+  for(const folder of (live?[active]:(await readdir("work/runs")).filter(name=>/^\d{8}T\d{6}-[a-f\d]{8}$/.test(name)).sort())){
     const path=join("work/runs",folder);
     const log=JSON.parse(await readFile(join(path,"run.json"),"utf8"));
     if(log.status!=="PASS") continue;

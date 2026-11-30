@@ -113,6 +113,20 @@ def load_dashboard(settings):
         return json.loads(row[0]), actual_count
 
 
+def load_sales(settings):
+    """Read the active snapshot's sales rows, shaped like source_sales(). It writes nothing."""
+    digest, _ = active_export()
+    with connected(settings) as (_, cursor):
+        cursor.execute(f"SELECT sales_count FROM {SNAPSHOT} WHERE snapshot_id=%s",(digest,))
+        expected = cursor.fetchone()
+        cursor.execute(f"SELECT sale_id,month,product,customer,kg,price,cost,fixed FROM {SALE} "
+                       "WHERE snapshot_id=%s ORDER BY sale_id",(digest,))
+        rows = cursor.fetchall()
+        if not expected or not rows or len(rows) != expected[0]:
+            raise ValueError("Generated sales rows do not match the snapshot.")
+        return rows
+
+
 def seed(settings):
     digest, payload = active_export()
     rows = source_sales(payload)
