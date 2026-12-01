@@ -14,7 +14,15 @@ The app test patches the database read. The loader tests use mocked connections.
 
 ## Assigned database, after password rotation
 
-Set all five variables in the ignored `.env` or trusted process environment. Never enter any password into the command line. At deployment, set the same variables through Streamlit Secrets. Both tracked example files contain placeholders only. Preserve TLS identity verification. If certificate verification fails, obtain the instructor's certificate chain and verify the configured hostname before retrying.
+Set all five variables in the ignored `.env` or trusted process environment. Never enter any password into the command line. At deployment, set the same variables through Streamlit Secrets. Both tracked example files contain placeholders only.
+
+Every connection uses TLS, requires a valid certificate and checks the server's name. The class server's certificate comes from a private issuer that computers do not trust by themselves, so `bonus/class-db-ca.pem` adds that issuer. It is a public certificate, not a secret. The app, the loader and the password helper all use it through `bonus/mysql_store.py`. Without the file no connection is made. The assistant fetched it from the class server on November 30, 2026, and the owner chose to trust it before the instructor had confirmed it. Its SHA-256 fingerprint is:
+
+```text
+EC:D4:96:44:1C:B3:EF:2E:CE:00:7B:2E:C7:FD:6A:80:63:BB:B8:1A:BD:0D:8D:1E:72:1F:AC:0A:9C:AF:6A:1E
+```
+
+Ask the instructor to confirm that fingerprint. If it differs, stop, do not connect again, and ask for a password reset. Never turn a check off to get connected. The app always uses the driver's pure Python code (`use_pure`), so a Windows computer and the Linux deployment run the same code.
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m bonus.load_mysql

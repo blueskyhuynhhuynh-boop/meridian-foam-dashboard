@@ -9,7 +9,7 @@ RUN_IDS = ("20261129T225908-a40ec87f", "20261129T225909-1d57cae2", "20261129T230
 PROJECT_FILES = (
     ".gitattributes", ".gitignore", ".mcp.json", ".env.example",
     ".streamlit/secrets.toml.example", "requirements.txt", "bonus/README.md",
-    "bonus/app.py", "bonus/pricing.py", "bonus/mysql_store.py", "bonus/load_mysql.py", "bonus/schema.sql", ".claude/agents/pricing-reviewer.md",
+    "bonus/app.py", "bonus/pricing.py", "bonus/mysql_store.py", "bonus/load_mysql.py", "bonus/schema.sql", "bonus/class-db-ca.pem", ".claude/agents/pricing-reviewer.md",
     ".claude/commands/refresh-price-desk.md", ".github/workflows/check.yml",
     "HANDOFF.md", "PROJECT_SPEC.md", "README.md",
     "docs/index.html", "docs/app.mjs", "docs/pricing.mjs", "docs/style.css", "docs/charts.mjs", "tests/executive.mjs", "docs/data.json",

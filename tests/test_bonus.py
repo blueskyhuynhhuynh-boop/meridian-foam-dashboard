@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
+import ssl
 import subprocess
 import sys
 import unittest
@@ -37,6 +38,23 @@ class BonusTests(unittest.TestCase):
                     self.assertIsNone(observed["lossLimit"])
                 else:
                     self.assertAlmostEqual(float(observed["lossLimit"]),reference["lossLimit"],places=6)
+
+    def test_connection_verifies_the_class_server_with_the_recorded_certificate(self):
+        try:
+            import dotenv
+        except ImportError:
+            self.skipTest("Install requirements.txt to test the connection settings")
+        made_up = dict.fromkeys(mysql_store.FIELDS, "made-up") | {"DB_PORT": "3306"}
+        with patch.object(dotenv, "dotenv_values", return_value={}):     # never read the real settings
+            settings = mysql_store.config(made_up)
+        self.assertEqual([settings[key] for key in ("ssl_disabled", "ssl_verify_cert", "ssl_verify_identity", "use_pure")],
+                         [False, True, True, True])
+        self.assertEqual(Path(settings["ssl_ca"]), ROOT/"bonus/class-db-ca.pem")
+        pem = Path(settings["ssl_ca"]).read_text(encoding="ascii")
+        self.assertEqual((pem.count("BEGIN CERTIFICATE"), "PRIVATE KEY" in pem), (1, False))
+        # The fingerprint the owner chose to trust on November 30, 2026. A changed file must be a decision, not an accident.
+        self.assertEqual(hashlib.sha256(ssl.PEM_cert_to_DER_cert(pem)).hexdigest(),
+                         "ecd496441cb3ef2ece007b2ec7fd6a8063bbb81abd0d8d1e721fac0a9caf6a1e")
 
     def test_mysql_read_requires_exact_snapshot_and_matching_count(self):
         _, payload=mysql_store.active_export()

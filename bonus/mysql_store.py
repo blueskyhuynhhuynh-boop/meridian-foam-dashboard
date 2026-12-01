@@ -10,6 +10,8 @@ import sqlite3
 from threading import BoundedSemaphore
 
 ROOT = Path(__file__).resolve().parents[1]
+# The public certificate of the class server's private issuer. It is not a secret. Without this file no connection is made.
+CA_FILE = ROOT/"bonus/class-db-ca.pem"
 SNAPSHOT = "meridian_pd_v1_snapshot"
 SALE = "meridian_pd_v1_sale"
 CONNECTION_SLOT = BoundedSemaphore(1)
@@ -29,9 +31,11 @@ def config(secrets=None):
     port = int(values["DB_PORT"])
     if not 1 <= port <= 65535:
         raise ValueError("The database port is invalid.")
+    # use_pure: the Linux package also has a compiled driver. Both systems then run the same, tested driver code.
     return {"host":values["DB_HOST"],"port":port,"user":values["DB_USER"],
             "password":values["DB_PASSWORD"],"database":values["DB_NAME"],
-            "connection_timeout":5,"ssl_disabled":False,"ssl_verify_cert":True,"ssl_verify_identity":True}
+            "connection_timeout":5,"use_pure":True,"ssl_ca":str(CA_FILE),
+            "ssl_disabled":False,"ssl_verify_cert":True,"ssl_verify_identity":True}
 
 
 @contextmanager
