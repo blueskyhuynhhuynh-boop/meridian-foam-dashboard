@@ -1,6 +1,6 @@
 """Rank a fixed set of price moves and build the evidence every advisor answer must quote.
 
-Code computes and the model only explains. Every profit figure comes from bonus.pricing.project.
+Code computes, and the model is told only to explain. Every profit figure comes from bonus.pricing.project.
 Each number in the evidence is written twice: {"exact": "1234.56", "display": "CAD 1,234.56"}.
 """
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation

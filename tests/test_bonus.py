@@ -51,7 +51,8 @@ class BonusTests(unittest.TestCase):
                          [False, True, True, True])
         self.assertEqual(Path(settings["ssl_ca"]), ROOT/"bonus/class-db-ca.pem")
         pem = Path(settings["ssl_ca"]).read_text(encoding="ascii")
-        self.assertEqual((pem.count("BEGIN CERTIFICATE"), "PRIVATE KEY" in pem), (1, False))
+        # One certificate and nothing else: OpenSSL would also read blocks with other names.
+        self.assertEqual(pem.split(), ssl.DER_cert_to_PEM_cert(ssl.PEM_cert_to_DER_cert(pem)).split())
         # The fingerprint the owner chose to trust on November 30, 2026. A changed file must be a decision, not an accident.
         self.assertEqual(hashlib.sha256(ssl.PEM_cert_to_DER_cert(pem)).hexdigest(),
                          "ecd496441cb3ef2ece007b2ec7fd6a8063bbb81abd0d8d1e721fac0a9caf6a1e")

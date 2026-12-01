@@ -1,6 +1,6 @@
 """Chat for the advisor page: its settings, the access-code gate and one Claude API call per question.
 
-Code computes and the model only explains. The system prompt is the persona file plus the evidence
+Code computes, and the model is told only to explain. The system prompt is the persona file plus the evidence
 document from bonus.advisor, and the page checks every reply with bonus.advisor.unsupported_numbers.
 If the service rejects the call (HTTP 400), it is sent once more without the fallback settings.
 """
