@@ -4,7 +4,11 @@ from pathlib import Path
 import sys
 import streamlit as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+for folder in (ROOT/"scripts", ROOT):
+    if str(folder) not in sys.path:
+        sys.path.insert(0, str(folder))
+import ask_advisor
 from bonus import mysql_store
 from bonus.pricing import project
 
@@ -17,7 +21,11 @@ def fetch_live():
 
 @st.cache_data(ttl=60, show_spinner=False)
 def fetch_cached():
-    return fetch_live()
+    """The dashboard payload and its MySQL row count, or the verified local payload and None, as on the Advisor page."""
+    try:
+        return fetch_live()
+    except Exception:
+        return ask_advisor.load_local()[0], None
 
 def reset():
     for p in st.session_state["products"]:
@@ -29,10 +37,14 @@ st.title("Meridian Foam Co. Price Desk")
 try:
     data, count = fetch_cached()
 except Exception:
-    st.error("The generated MySQL snapshot is unavailable. Check the deployment configuration.")
+    st.error("The active synthetic export could not be verified against its run log and raw file, so no prices "
+             "are shown. Run the refresh again.")
     st.stop()
+if count is None:
+    st.warning("Showing the local file. The class database is not connected.")
 
-st.caption(f"Forecast {data['forecastMonth']} | Sales through {data['asOf']} | MySQL synthetic rows: {count:,}")
+st.caption(f"Forecast {data['forecastMonth']} | Sales through {data['asOf']} | "
+           + (f"MySQL synthetic rows: {count:,}" if count is not None else "Synthetic data from the local file"))
 st.session_state["products"] = data["products"]
 totals = st.container()
 st.button("Reset prices", on_click=reset)

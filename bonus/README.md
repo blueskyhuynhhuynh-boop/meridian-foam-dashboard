@@ -1,6 +1,6 @@
 # Optional Streamlit and MySQL bonus
 
-The Streamlit app reads the SHA-256-addressed snapshot matching `docs/data.json` from MySQL and verifies the generated sales count. The snapshot ID is taken from the file with Unix line endings, so a Windows checkout that loads the database and the Linux deployment that reads it agree. The static dashboard and Streamlit use the same pricing contract, checked by comparing Python against the browser scenarios.
+The Streamlit app reads the SHA-256-addressed snapshot matching `docs/data.json` from MySQL and verifies the generated sales count. The snapshot ID is taken from the file with Unix line endings, so a Windows checkout that loads the database and the Linux deployment that reads it agree. If the database cannot be read, the app says "Showing the local file. The class database is not connected." and uses the verified file that comes with the project. The static dashboard and Streamlit use the same pricing contract, checked by comparing Python against the browser scenarios.
 
 ## Verified local commands
 
@@ -28,7 +28,7 @@ On the verified destination app in Streamlit Community Cloud, use the confirmed 
 
 ## Advisor page
 
-`bonus/pages/1_Advisor.py` is a second page of the same Streamlit app. Start the app with the command above and choose Advisor in the sidebar. Without the database the first page shows "The generated MySQL snapshot is unavailable." That is expected: choose Advisor in the sidebar or open http://localhost:8501/Advisor. Code computes and the model only explains: `bonus/advisor.py` ranks a fixed set of price moves with the project's own pricing function and writes one evidence document, and everything on the page comes from that document.
+`bonus/pages/1_Advisor.py` is a second page of the same Streamlit app. Start the app with the command above and choose Advisor in the sidebar. Without the database both pages say "Showing the local file. The class database is not connected." That is expected. You can also open http://localhost:8501/Advisor directly. Code computes and the model only explains: `bonus/advisor.py` ranks a fixed set of price moves with the project's own pricing function and writes one evidence document, and everything on the page comes from that document.
 
 The page works with no database, no API key and no network. It shows, in this order: a banner that names the data source, the decision in one sentence, the ranked price moves, pros and cons of the top three, what happened and what is expected, the limits, and the chat. One custom price for one product can be added to the ranking. With the five database settings it reads the payload as `bonus/app.py` does and the sales rows with `mysql_store.load_sales`, a read-only function that uses one connection at a time. The result is cached for 60 seconds. Without the settings, or when the database cannot be reached, the banner says "Showing the local file. The class database is not connected." and the page uses the local export after the same checks as `scripts/ask_advisor.py`. If those checks fail it shows no advice.
 

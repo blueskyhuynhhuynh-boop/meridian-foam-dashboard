@@ -4,12 +4,16 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import unittest
 from unittest.mock import Mock, patch
 from bonus import mysql_store
 from bonus.pricing import project
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/"scripts"))
+import ask_advisor
+
 SAMPLE = json.loads((ROOT/"docs/data.json").read_text())
 
 
@@ -76,12 +80,16 @@ class BonusTests(unittest.TestCase):
 
     def test_streamlit_with_mock_mysql(self):
         try:
+            import streamlit
             from streamlit.testing.v1 import AppTest
         except ImportError:
             self.skipTest("Install requirements.txt to run the Streamlit AppTest")
+        streamlit.cache_data.clear()                             # every test loads its own data
         with patch.object(mysql_store,"config",return_value={}), patch.object(mysql_store,"load_dashboard",return_value=(SAMPLE,864)):
             app=AppTest.from_file(str(ROOT/"bonus/app.py"),default_timeout=45).run()
             self.assertFalse(app.exception)
+            self.assertFalse(app.warning)
+            self.assertIn("MySQL synthetic rows: 864",app.caption[0].value)
             self.assertEqual(app.metric[2].value,"10,195.50 CAD")
             app.checkbox(key="on-BLK").check().run()
             app.number_input(key="price-BLK").set_value(3.82).run()
@@ -97,6 +105,31 @@ class BonusTests(unittest.TestCase):
             self.assertFalse(app.checkbox(key="on-SHT").value)
             self.assertEqual(app.number_input(key="price-BLK").value,3.57)
             self.assertEqual(app.metric[2].value,"10,195.50 CAD")
+
+    def test_streamlit_without_the_database_says_so_and_shows_the_verified_file(self):
+        try:
+            import streamlit
+            from streamlit.testing.v1 import AppTest
+        except ImportError:
+            self.skipTest("Install requirements.txt to run the Streamlit AppTest")
+        with patch.object(mysql_store,"config",side_effect=ValueError("The five database settings are required.")):
+            streamlit.cache_data.clear()                         # every test loads its own data
+            app=AppTest.from_file(str(ROOT/"bonus/app.py"),default_timeout=45).run()
+            self.assertFalse(app.exception)
+            self.assertEqual([item.value for item in app.warning],
+                             ["Showing the local file. The class database is not connected."])
+            self.assertIn("Sales through 2025-12 | Synthetic data from the local file",app.caption[0].value)
+            self.assertEqual(app.metric[2].value,"10,195.50 CAD")
+            app.checkbox(key="on-BLK").check().run()
+            app.number_input(key="price-BLK").set_value(3.82).run()
+            self.assertEqual(app.metric[2].value,"11,103.87 CAD")
+            # A local file that fails its checks shows no figures at all.
+            streamlit.cache_data.clear()
+            with patch.object(ask_advisor,"load_local",side_effect=ValueError("sales.csv does not match the run log.")):
+                app=AppTest.from_file(str(ROOT/"bonus/app.py"),default_timeout=45).run()
+            self.assertFalse(app.exception)
+            self.assertIn("could not be verified",app.error[0].value)
+            self.assertEqual((len(app.metric),len(app.warning),len(app.caption)),(0,0,0))
 
     def test_snapshot_id_is_the_same_for_windows_and_unix_line_endings(self):
         # Git gives a Windows checkout CRLF and the Linux deployment LF. Both must name one MySQL snapshot.
