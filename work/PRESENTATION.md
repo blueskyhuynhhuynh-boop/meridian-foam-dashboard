@@ -11,7 +11,7 @@
 | 4:05-5:00 | Both | Explain synthetic demand assumptions, the malformed-file test and the dashboard fallback. Show the optional live bonus only if verified. |
 | 5:00-6:00 | Both | Questions. |
 
-Optional, suggested by the AI assistant on November 30 and for the team to decide: about 20 seconds inside the last speaking slot, only if rehearsed. Open work/runs/advisor-20261130T232336-b7060c60 and show evidence.json, answer.md and review.json (PASS). Say in your own words that code computes every figure, a model only words the answer, and a second agent runs a script that looks up the amounts, prices, kg figures and percentages of the answer in the evidence. Small whole numbers and the reasoning are not checked. The table above runs to 6:00 without it, so something else must give up the time.
+Optional, suggested by the AI assistant on November 30 and for the team to decide: about 20 seconds inside the last speaking slot, only if rehearsed. Open work/runs/advisor-20261130T232336-b7060c60 and show evidence.json, answer.md and review.json (PASS). Say in your own words that code calculates the evidence, a model is told to use only its figures, and a second agent runs a script that looks up the amounts, prices, kg figures and percentages of the answer in the evidence. Small whole numbers and the reasoning are not checked. The table above runs to 6:00 without it, so something else must give up the time.
 
 ## Demonstration checklist
 

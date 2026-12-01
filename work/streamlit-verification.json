@@ -1,0 +1,59 @@
+{
+  "url": "https://meridian-price-desk.streamlit.app/",
+  "checkedOn": "2026-11-30",
+  "testedCommit": "3cc275f4775363c3d03f8d381499716f00a71872",
+  "deployment": {
+    "branch": "main",
+    "mainFile": "bonus/app.py",
+    "python": "3.12",
+    "secrets": "none"
+  },
+  "browser": "Chrome with a new profile, signed out",
+  "steps": [
+    "Open the link without signing in",
+    "Set EPS blocks to CAD 3.82/kg",
+    "Set EPS sheets to CAD 5.13/kg as well",
+    "Select Reset prices",
+    "Open the Advisor page"
+  ],
+  "notice": "Showing the local file. The class database is not connected.",
+  "caption": "Forecast 2026-01 | Sales through 2025-12 | Synthetic data from the local file",
+  "units": [
+    "kg",
+    "CAD",
+    "CAD"
+  ],
+  "totals": {
+    "baseline": [
+      "16073.77",
+      "74890.60",
+      "10195.50"
+    ],
+    "blocks": [
+      "15481.75",
+      "74466.92",
+      "11103.87"
+    ],
+    "combined": [
+      "15047.65",
+      "73685.98",
+      "11646.95"
+    ],
+    "reset": [
+      "16073.77",
+      "74890.60",
+      "10195.50"
+    ]
+  },
+  "advisorPage": {
+    "notices": [
+      "Showing the local file. The class database is not connected.",
+      "Raise Molded packaging 10% to CAD 7.15/kg is the top-ranked move and it is robust: operating profit rises by CAD 1,478.42 a month as assumed and still rises in the other two demand cases.",
+      "Chat is off. The ranking above needs no API key. Chat turns on when the app owner sets an API key and an access code."
+    ],
+    "chatOff": true,
+    "errorText": false
+  },
+  "classDatabaseRead": false,
+  "screenshot": "work/streamlit-live.png, with EPS blocks at CAD 3.82/kg"
+}

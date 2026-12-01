@@ -2,6 +2,8 @@
 
 [Open the live synthetic dashboard](https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/)
 
+[Open the live Streamlit app](https://meridian-price-desk.streamlit.app/). Its first page has the same price controls, and its Advisor page ranks price moves. Chat is off there.
+
 Synthetic ITOM 4336 class project. See [PROJECT_SPEC.md](PROJECT_SPEC.md) and [HANDOFF.md](HANDOFF.md). Run from the class repository with Python 3.12 and Node 24.
 
 ```powershell
@@ -20,7 +22,7 @@ Forecast comparisons average absolute error over the same product-month observat
 
 ## Ask the advisor
 
-The advisor ranks price moves and explains them. Code does the arithmetic and an AI model only puts it into words. For each product it prices four moves (-10%, -5%, +5% and +10%), plus keeping prices and any price you add. Each move is priced three times: as assumed, if customers react half as much, and if they react 50% more. A move is robust when profit rises in all three cases, depends on demand when it rises as assumed but not in every case, and avoid when it falls or is flat as assumed. Robust moves rank first, then keeping prices, then the moves that depend on demand, then the ones to avoid. Every figure sits in one evidence file, and an answer may quote only those figures.
+The advisor ranks price moves and explains them. Code does the arithmetic, and an AI model is told to explain the results without adding figures of its own. For each product it prices four moves (-10%, -5%, +5% and +10%), plus keeping prices and any price you add. Each move is priced three times: as assumed, if customers react half as much, and if they react 50% more. A move is robust when profit rises in all three cases, depends on demand when it rises as assumed but not in every case, and avoid when it falls or is flat as assumed. Robust moves rank first, then keeping prices, then the moves that depend on demand, then the ones to avoid. Every figure sits in one evidence file, and an answer may quote only those figures.
 
 There are two ways to use it:
 

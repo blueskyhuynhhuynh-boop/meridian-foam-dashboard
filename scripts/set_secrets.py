@@ -295,7 +295,7 @@ def main(argv=None, root=ROOT):
     print(f"Written to {' and '.join(FILES)} in {root}. Every other setting was left as it was.")
     print(f"Still empty in {FILES[0]}: {', '.join(empty) or 'none'}.")
     print("Check the database settings with a read-only look: .\\.venv\\Scripts\\python.exe -B -m bonus.load_mysql")
-    print("For a deployed app, enter the same settings in Streamlit Secrets yourself.")
+    print("For the deployed app, paste only the five DB_ settings into Streamlit Secrets. The API key and access code would turn its chat on.")
     return 0
 
 
