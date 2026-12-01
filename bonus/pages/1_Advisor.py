@@ -58,7 +58,7 @@ def converse(chat, entered, evidence):
         asked = state["advisor-asked"] = asked + 1               # counted before the call, so a failed call counts too
     st.caption(f"Each question uses a paid API key: one answer from Claude. {advisor_chat.QUESTION_CAP-asked} of "
                f"{advisor_chat.QUESTION_CAP} questions left in this session, and a question that fails still counts. "
-               "Wait for each answer before you ask again. An AI model writes the answers. Amounts, prices, kg, "
+               "Wait for each answer before you ask again. The answers come from an AI advisor that applies a veteran finance manager's playbook. Amounts, prices, kg, "
                "percentages and whole numbers of three or more digits in them are checked against the evidence on "
                "this page; smaller whole numbers and years are not. The chat starts again when the custom move changes.")
     for turn in turns:

@@ -4,14 +4,14 @@
 
 | Time | Speaker | Show |
 |---|---|---|
-| 0:00â€“0:45 | Loc | Dana's pricing decision. Ask whether raising two prices can improve profit even as revenue falls. |
-| 0:45â€“1:35 | Paisley | Show the generated CSV, three rejected rows, and the SQLite snapshot. Open the logged Claude reviewer result. |
-| 1:35â€“3:05 | Loc | Open the dashboard. Enable blocks at CAD 3.82/kg, then sheets at CAD 5.13/kg. Explain the loss limit, disable blocks, then reset. |
-| 3:05â€“4:05 | Paisley | Compare the same cases in the spreadsheet. Point to the holdout MAE and explain why regression was selected. |
-| 4:05â€“5:00 | Both | Explain synthetic demand assumptions, the malformed-file test and the dashboard fallback. Show the optional live bonus only if verified. |
-| 5:00â€“6:00 | Both | Questions. |
+| 0:00-0:45 | Loc | Dana's pricing decision. Ask whether raising two prices can improve profit even as revenue falls. |
+| 0:45-1:35 | Paisley | Show the generated CSV, three rejected rows, and the SQLite snapshot. Open the logged Claude reviewer result. |
+| 1:35-3:05 | Loc | Open the dashboard. Enable blocks at CAD 3.82/kg, then sheets at CAD 5.13/kg. Explain the loss limit, disable blocks, then reset. |
+| 3:05-4:05 | Paisley | Compare the same cases in the spreadsheet. Point to the holdout MAE and explain why regression was selected. |
+| 4:05-5:00 | Both | Explain synthetic demand assumptions, the malformed-file test and the dashboard fallback. Show the optional live bonus only if verified. |
+| 5:00-6:00 | Both | Questions. |
 
-Optional, suggested by the AI assistant on November 30 and for the team to decide: about 20 seconds inside the last speaking slot, only if rehearsed. Open work/runs/advisor-20261130T232336-b7060c60 and show evidence.json, answer.md and review.json (PASS). Say that code computes every figure, a model only words the answer, and a second agent checks each figure. The table above runs to 6:00 without it, so something else must give up the time.
+Optional, suggested by the AI assistant on November 30 and for the team to decide: about 20 seconds inside the last speaking slot, only if rehearsed. Open work/runs/advisor-20261130T232336-b7060c60 and show evidence.json, answer.md and review.json (PASS). Say in your own words that code computes every figure, a model only words the answer, and a second agent runs a script that looks up the amounts, prices, kg figures and percentages of the answer in the evidence. Small whole numbers and the reasoning are not checked. The table above runs to 6:00 without it, so something else must give up the time.
 
 ## Demonstration checklist
 

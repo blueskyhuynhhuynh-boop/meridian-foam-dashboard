@@ -40,7 +40,7 @@ def ask(question, moves=(), root=ROOT):
     question = str(question).strip()
     if not 0 < len(question) <= QUESTION_LIMIT:
         raise ValueError(f"Ask one question of at most {QUESTION_LIMIT} characters.")
-    if SECRET.search(question):                                  # refused before anything is written: git would add request.json
+    if SECRET.search(question):                                  # refused before anything is written: request.json stores the question
         raise ValueError(NO_SECRETS)
     moves = [(str(code), str(price)) for code, price in moves]
     payload, rows = load_local(root)

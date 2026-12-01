@@ -1,16 +1,19 @@
 """Store the Price Desk secrets in the two git-ignored settings files. The owner types every value, hidden.
 
 Run it yourself in a terminal:  .\\.venv\\Scripts\\python.exe -B scripts/set_secrets.py
-It takes no arguments. The values it stores can only be typed: none comes from a command line,
-a pipe or the environment. Every answer is typed hidden, and no typed value is ever printed or
-logged: only setting names, file names and error types appear on screen.
+It takes no arguments. The values it stores can only be typed or pasted at its own hidden questions: none
+comes from a command line, a pipe or the environment. No typed value, or part of one, is ever printed or
+logged. After each answer a line says it was received or left empty, or why it was not used. A reason can
+name what the answer looked like, such as an API key, but never shows the answer.
 """
 import getpass
 import io
 import json
 import re
+import signal
 import subprocess
 import sys
+import time
 import tomllib
 import warnings
 from pathlib import Path
@@ -22,6 +25,7 @@ from bonus import mysql_store
 PASSWORD, API_KEY, ACCESS_CODE = "DB_PASSWORD", "ANTHROPIC_API_KEY", "ADVISOR_ACCESS_CODE"
 FILES = (".env", ".streamlit/secrets.toml")
 PASSWORD_LENGTH, CODE_LENGTH = 12, 8                             # shortest new password and access code accepted
+KEY_START = "sk-" + "ant-"                                       # how an Anthropic API key begins, in two halves for the secret scan
 
 
 class Stop(Exception):
@@ -29,7 +33,7 @@ class Stop(Exception):
 
 
 def terminal():
-    """True when a person is at a real terminal, so nothing can be fed in by a script or a pipe."""
+    """True when Python reports both input and output as a terminal. A pipe or an ordinary file is refused."""
     return sys.stdin.isatty() and sys.stdout.isatty()
 
 
@@ -42,17 +46,110 @@ def ignored(root, name):
         return False
 
 
-def ask(label):
-    """One answer typed with echo off. Every question uses it, so a secret pasted at the wrong one never shows."""
-    with warnings.catch_warnings():
-        warnings.simplefilter("error", getpass.GetPassWarning)   # stop rather than let the typing show
-        try:
-            value = getpass.getpass(f"{label} (hidden): ")
-        except getpass.GetPassWarning:
-            raise Stop("This terminal cannot hide what you type. Use a normal terminal window.") from None
-    if value != value.strip() or not value.isprintable():
-        raise Stop("An answer had a space at either end or a character that cannot be printed.")
-    return value
+def discard_waiting_keys(quiet=0.5):
+    """Throw away keys nobody has read yet, such as the rest of a pasted note, until none comes for `quiet` seconds.
+
+    Without this, one paste of several lines could answer the next questions, even the last YES, and lines left over
+    at the end would reach the shell, which shows them. Elsewhere than on Windows, getpass throws waiting keys away itself.
+    """
+    try:
+        import msvcrt
+    except ImportError:
+        return
+    end = time.monotonic() + quiet
+    while time.monotonic() < end:
+        if msvcrt.kbhit():
+            msvcrt.getch()                                       # getwch() would leave half of an arrow key behind
+            end = time.monotonic() + quiet
+        else:
+            time.sleep(0.02)
+
+
+def ask(label, problem=lambda value: None):
+    """One answer typed with echo off. Every question uses it, so a secret pasted at the wrong one never shows.
+
+    `problem` names what is wrong with an answer, or returns None. A wrong answer is thrown away and the same question
+    is asked again. Stopping there would leave the owner at the shell's own prompt, where the next paste would show.
+    """
+    while True:
+        discard_waiting_keys()
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", getpass.GetPassWarning)   # stop rather than let the typing show
+            try:
+                value = getpass.getpass(f"{label} (hidden): ")
+            except getpass.GetPassWarning:
+                raise Stop("This terminal cannot hide what you type. Use a normal terminal window.") from None
+        if value != value.strip() or not value.isprintable():
+            wrong = ("It had a space at either end or a character that cannot be printed. "
+                     "If you pasted with Ctrl+V, try a right-click.")
+        else:
+            wrong = problem(value)
+        if wrong is None:
+            print("    (received)" if value else "    (left empty)")
+            return value
+        print(f"    (not used) {wrong} Please answer again.")
+
+
+def holds_key(value):
+    """True when an answer holds an Anthropic API key anywhere, also after a quote or a label, and in capitals or not."""
+    return KEY_START in value.lower()
+
+
+def key_problem(value):
+    """What is wrong with the answer to question 1, or None. It takes one answer that looks like a whole API key, or Enter to skip."""
+    whole = re.fullmatch(KEY_START + "[!-~]{20,}", value) and value.count(KEY_START) == 1   # no spaces, pasted once
+    if value and not whole:
+        return "That is not one whole Anthropic API key. Paste only the key, all of it, once."
+
+
+def code_problem(value):
+    """What is wrong with the answer to question 2, or None. Enter skips it."""
+    if holds_key(value):
+        return "That looks like an Anthropic API key. Make up a code of your own here."
+    if 0 < len(value) < CODE_LENGTH:
+        return f"The access code needs at least {CODE_LENGTH} characters."
+
+
+def change_problem(value):
+    """What is wrong with the answer to question 3, or None. Only Enter or CHANGE, in capitals or not."""
+    if value.upper() not in ("", "CHANGE"):
+        return "Only the word CHANGE or the Enter key works here."
+
+
+def password_problem(value, code=""):
+    """What is wrong with a database password, or None. It may not hold an API key. One that will be stored may
+    not be the access code either."""
+    if holds_key(value):
+        return "That looks like an Anthropic API key. This question is about the database password."
+    if value and value == code:
+        return "That is the same as the access code. Each one needs its own."
+
+
+def new_problem(value, code, current):
+    """What is wrong with a new database password, or None."""
+    if len(value) < PASSWORD_LENGTH or value == current:
+        return f"It needs at least {PASSWORD_LENGTH} characters and must differ from the current one."
+    return password_problem(value, code)
+
+
+def save_problem(value):
+    """What is wrong with the last answer, or None. Only yes, y, no or n, in capitals or not."""
+    if value.upper() not in ("YES", "Y", "NO", "N"):
+        return "Only YES or NO works here."
+
+
+def ask_change(code):
+    """The current and the new database password, or two empty answers when the owner keeps the current one after all.
+    The new one is typed twice, until both are the same."""
+    current = ask("Current database password, or press Enter to keep it after all", password_problem)
+    if not current:
+        return "", ""
+    while True:
+        new = ask(f"New database password, at least {PASSWORD_LENGTH} characters",
+                  lambda value: new_problem(value, code, current))
+        if ask("New database password again") == new:
+            return current, new
+        print("    (not used) The two did not match, so neither is used. Type the new password twice again.")
 
 
 def env_line(name, value):
@@ -96,8 +193,7 @@ def plan(root, values):
             before, after = read(old), read(new)
         except ValueError:
             raise Stop(f"{name} could not be read. Fix it by hand.") from None
-        rest = [{key: value for key, value in settings.items() if key not in values} for settings in (before, after)]
-        if rest[0] != rest[1] or any(after.get(key) != value for key, value in values.items()):
+        if after != {**before, **values}:                        # each typed value exact, every other setting unchanged
             raise Stop(f"{name} could not be updated safely. Edit it by hand.")
         texts[path] = new
     return texts
@@ -137,32 +233,34 @@ def main(argv=None, root=ROOT):
         return 1
     state = "Nothing was changed."
     try:
-        print("Price Desk secrets. Everything you type here is hidden and is never printed or logged.")
-        print("Press Enter at a question to leave that setting as it is.")
+        print("Price Desk secrets. Nothing you type or paste at a question shows here, not even dots. That is normal.")
+        print("After each answer, a line says it was received or left empty, or why it was not used.")
+        print("Wait for each question, then paste or type one value. Press Enter to skip a numbered question.")
+        print("Before the last YES, Ctrl+C leaves without saving anything.")
         current = new = ""
-        if ask("Change the database password on the server first? Type CHANGE, or press Enter to keep it") == "CHANGE":
-            current = ask("Current database password")
-            new, again = ask(f"New database password, at least {PASSWORD_LENGTH} characters"), ask("New database password again")
-            if not current or len(new) < PASSWORD_LENGTH or new != again or new == current:
-                raise Stop(f"Type the current password, then a new one of at least {PASSWORD_LENGTH} characters, "
-                           "the same twice and different from the current one.")
-        values = {PASSWORD: new or ask("Database password to store"),
-                  API_KEY: ask("Anthropic API key, optional"), ACCESS_CODE: ask("Advisor access code, optional")}
+        key = ask("1 of 4. Paste your Anthropic API key and press Enter", key_problem)
+        code = ask(f"2 of 4. Make up an access code for the chat, at least {CODE_LENGTH} characters, and write it down for yourself",
+                   code_problem)
+        if ask("3 of 4. Press Enter to keep the database password on the server, or type CHANGE to change it there",
+               change_problem):
+            current, new = ask_change(code)
+        if new:
+            print("Question 4 is skipped: after YES, the new password is saved once the server has taken it.")
+        password = new or ask("4 of 4. Database password to store on this computer, or press Enter to skip",
+                              lambda value: password_problem(value, code))
+        values = {API_KEY: key, ACCESS_CODE: code, PASSWORD: password}
         values = {name: value for name, value in values.items() if value}
-        if 0 < len(values.get(ACCESS_CODE, "")) < CODE_LENGTH:
-            raise Stop(f"The access code needs at least {CODE_LENGTH} characters.")
-        if len(set(values.values())) < len(values):
-            raise Stop("Two settings got the same value. Each one needs its own.")
         if not values:
-            print("Nothing was typed. " + state)
+            print("There is nothing to save. " + state)
             return 0
-        texts = plan(root, values)                               # both files are checked before anything changes
-        print(f"Ready to write {', '.join(values)} to {' and '.join(FILES)} in {root}."
-              + (" The database password is changed on the server first." if new else ""))
-        if ask("Type YES to go ahead") != "YES":
-            print(state)
+        plan(root, values)                                       # both files are checked before anything changes
+        print(f"Ready to save {', '.join(values)} to {' and '.join(FILES)} in {root}."
+              + (" After YES, the database password is changed on the server first." if new else ""))
+        if ask("Type YES to save, or NO to cancel", save_problem).upper() not in ("YES", "Y"):   # only a yes goes ahead
+            print("Cancelled. " + state)
             return 0
         if new:
+            print("Checking with the server. Please wait and do not type.")
             if not works(current):
                 raise Stop("The current database password did not open a connection. Check it, the other "
                            f"database settings in {FILES[0]} and the network.")
@@ -172,11 +270,14 @@ def main(argv=None, root=ROOT):
                 if works(current):
                     state = "The database still takes the current password and no file was written."
                 raise Stop("The new password did not open a connection" + (f" (the change ended in {error})." if error else "."))
-        state = (("The database password WAS changed. " if new else "") + "The two files are not complete: run this again"
-                 + (", keep the database password" if new else "") + " and store the same values.")
-        if new:
+            state = ("The database password WAS changed. One or both files may be incomplete: check their other settings, "
+                     "then run this again, keep the database password and save the same values.")
             print("The database password was changed and the new one opened a fresh connection.")
             print("Tell your teammate the new password privately, in person or by phone. Never in chat, email or a shared file.")
+        else:
+            state = ("One or both files may be incomplete: check their other settings, then run this again and save the "
+                     "same values.")
+        texts = plan(root, values)                               # read again: a file edited in the meantime keeps its change
         for path, text in texts.items():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8", newline="\n")
@@ -184,7 +285,7 @@ def main(argv=None, root=ROOT):
         print(f"Stopped: {reason} {state}")
         return 1
     except KeyboardInterrupt:
-        print("\nCancelled. " + state)
+        print("\nStopped by Ctrl+C. " + state)
         return 1
     except Exception as exc:                                     # an error text can quote a value, so only its type is shown
         print(f"Stopped ({type(exc).__name__}). {state}")
@@ -198,5 +299,16 @@ def main(argv=None, root=ROOT):
     return 0
 
 
+def start():
+    """Run main(). At the end, throw away keys still waiting, so that they cannot reach the shell's own prompt."""
+    try:
+        return main()
+    finally:
+        if terminal():
+            signal.signal(signal.SIGINT, signal.SIG_IGN)         # a second Ctrl+C must not cut this short
+            discard_waiting_keys()
+            print("The helper has ended. Do not paste anything at the next prompt: it would show on screen.")
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(start())

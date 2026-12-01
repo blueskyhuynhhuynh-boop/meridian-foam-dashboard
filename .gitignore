@@ -7,3 +7,5 @@ __pycache__/
 *.tmp
 delivery/
 work/Technical_Report_DRAFT.pdf
+# A new advisor run folder stores the question as typed. Keep one as evidence on purpose: git add -f.
+work/runs/advisor-*/
