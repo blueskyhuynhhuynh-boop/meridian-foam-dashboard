@@ -2,21 +2,56 @@
 
 [Open the live synthetic dashboard](https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/)
 
-[Open the live Streamlit app](https://meridian-price-desk.streamlit.app/). Its first page has the same price controls, and its Advisor page ranks price moves. Chat is off there.
+[Open the live Streamlit app](https://meridian-price-desk.streamlit.app/). Its first page has the same price controls, and its Advisor page ranks price moves. Both pages read the class MySQL database. If they cannot reach it, they say so and show the local file. Chat is off there.
 
-Synthetic ITOM 4336 class project. See [PROJECT_SPEC.md](PROJECT_SPEC.md) and [HANDOFF.md](HANDOFF.md). Run from the class repository with Python 3.12 and Node 24.
+Synthetic ITOM 4336 class project. See [PROJECT_SPEC.md](PROJECT_SPEC.md) and [HANDOFF.md](HANDOFF.md). You need Python 3.12 and Node 24. Run every command from the project folder.
+
+## Open the dashboard
+
+This opens the saved dashboard and changes no files:
 
 ```powershell
-python -B scripts/generate_data.py --seed 4336 --output data/raw/sales.csv
-python -B scripts/refresh_price_desk.py data/raw/sales.csv
-python -B -m unittest discover -s tests -v
-node tests/scenarios.mjs
 python -B -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-The generator creates raw files exclusively. If an input already exists, use a new filename or rerun the refresh against it. In Claude Code, use `/refresh-price-desk data/raw/sales.csv`. The command coordinates the refresh and pricing reviewer. Each refresh creates a run log, rejection file, SQLite snapshot and export under `work/runs/`. The active export identifies its matching database by run ID. Invalid headers, conflicting duplicates, excess rejects and incomplete histories stop the refresh.
+Open [the local dashboard](http://127.0.0.1:8000/). In a second terminal, run `node tests/scenarios.mjs`. Each row shows sales in kg, then revenue and operating profit in CAD. In the dashboard, toggle EPS blocks and increase the displayed baseline price by CAD 0.25/kg. Compare the three figures with the row `Blocks +0.25`. Leave blocks on, enable EPS sheets and increase its price by CAD 0.30/kg. Compare with the row `Blocks +0.25, sheets +0.30`. Select Reset prices and verify that all three differences show zero. Press Ctrl+C in the first terminal to stop the server.
 
-Open [the local dashboard](http://127.0.0.1:8000/). Toggle EPS blocks and increase the displayed baseline price by CAD 0.25/kg. Then enable EPS sheets and increase its price by CAD 0.30/kg. Compare sales, revenue and operating profit to the corresponding rows in `node tests/scenarios.mjs`. Select Reset prices and verify all three differences show zero.
+## Check the saved run
+
+These commands check the run behind the dashboard and run the tests. They change no project files:
+
+```powershell
+python -B scripts/review_refresh.py
+python -B -m unittest discover -s tests -v
+node tests/scenarios.mjs
+```
+
+The first command needs the run's SQLite file, which is in the project ZIP but not on GitHub. Tests that need a package from `requirements.txt` are skipped if it is not installed.
+
+## Run the workflow
+
+Run it in a separate copy of the project, such as the extracted ZIP. A refresh replaces the dashboard's data and gives it a new run ID, even when the raw file is the same. The saved advisor run then fails its check, and the ZIP cannot be rebuilt until the new run has a screenshot. If you refresh with a different raw file, some tests also fail, because they check the saved run's figures. With `data/raw/sales.csv` the figures stay the same, so the tests still pass. If the new data is pushed, the live Streamlit app shows its local file until that data is loaded into MySQL.
+
+In Claude Code, use `/refresh-price-desk data/raw/sales.csv`. The command coordinates the refresh and pricing reviewer. Each successful refresh creates a run log, rejection file, SQLite snapshot and export under `work/runs/`. The active export identifies its matching database by run ID. Invalid headers, conflicting duplicates, excess rejects and incomplete histories stop the refresh. A refresh that stops leaves a run log with the reason and keeps the dashboard's old data.
+
+These are the two scripts the command uses. You can also run them yourself:
+
+```powershell
+python -B scripts/refresh_price_desk.py data/raw/sales.csv
+python -B scripts/review_refresh.py
+```
+
+## Make another raw file
+
+The generator makes synthetic data and never replaces a file, so give it a new file name:
+
+```powershell
+python -B scripts/generate_data.py --seed 4338 --output data/raw/sales-new.csv
+```
+
+The saved files came from seed 4336 (`data/raw/sales.csv`) and seed 4337 (`data/raw/sales-alternate.csv`).
+
+## Forecast
 
 Forecast comparisons average absolute error over the same product-month observations. The regression uses a seasonal lag plus a fitted constant annual difference. The training period ends before the six-month evaluation. Demand-response rates are separate illustrative assumptions. Price and unit cost are based on the latest month's volume-weighted historical records and expressed to cents. The dashboard does not estimate real demand.
 
@@ -36,6 +71,6 @@ python -B scripts/ask_advisor.py --question="Which price move should we make fir
 python -B scripts/check_advice.py work/runs/advisor-20261201T150000-0a1b2c3d
 ```
 
-The first command writes `evidence.json` and `request.json` into a new run folder and prints the folder. The name in the second line is only an example: use the one that was printed. The first command stops if the active export, its run log and the raw file do not match, or if the question looks like it holds a key or a password. The slash command saves the advisor's answer in the same folder as `answer.md`. Run by hand, nothing writes `answer.md`: save the answer you want to check under that name in the folder first, or the second command prints FAIL with the reason `answer.md is missing or empty.` To check an answer, run the second command on its folder. It recomputes every profit change with its own formula and looks up the figures in the answer. It prints PASS or FAIL with the reasons and saves them in `review.json`.
+The first command writes `evidence.json` and `request.json` into a new run folder and prints the folder. The name in the second line is only an example: use the one that was printed. The first command stops if the active export, its run log and the raw file do not match, or if the question has the start of an Anthropic API key, or a name such as `DB_PASSWORD` followed by `=`. This check misses other keys and passwords, such as a password written in a sentence, so never type one. The slash command saves the advisor's answer in the same folder as `answer.md`. Run by hand, nothing writes `answer.md`: save the answer you want to check under that name in the folder first, or the second command prints FAIL with the reason `answer.md is missing or empty.` To check an answer, run the second command on its folder. It recomputes every profit change with its own formula and looks up the figures in the answer. It prints PASS or FAIL with the reasons and saves them in `review.json`.
 
 What the advisor cannot tell you: how real customers will react. The data is synthetic and the response rates are assumptions, not measurements. Unit costs and the other products' prices are held constant. Capacity, competitors, contracts and freight are not modelled. Each move changes one product's price, so combined moves are not ranked. Moves for the same product are alternatives, so pick at most one per product. A PASS means the checked figures in an answer match the evidence: every figure with a decimal point, a thousands comma, CAD or $ in front, or %, percent, kg or kilograms behind, and every whole number of three or more digits except a year from 2000 to 2099. It does not mean the advice is right, and whole numbers of one or two digits are not checked. The advisor is not personal investment advice. The owner asked for the advisor, its ranked decisions with pros and cons, history and forecast, and its coaching style. The design choices in [work/ADVISOR_DECISIONS.md](work/ADVISOR_DECISIONS.md) are the AI assistant's proposals. The owner's approval is recorded there, and each one has a line for the team's own decision.

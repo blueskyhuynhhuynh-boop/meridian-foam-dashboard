@@ -1,12 +1,13 @@
 {
   "url": "https://meridian-price-desk.streamlit.app/",
-  "checkedOn": "2026-11-30",
-  "testedCommit": "3cc275f4775363c3d03f8d381499716f00a71872",
+  "checkedOn": "2026-12-01",
+  "testedCommit": "b0c1328ecc812d37460b3deee60b48e0d5359ff6",
+  "testedCommitNote": "The head of main at the time. The app does not show which commit it runs.",
   "deployment": {
     "branch": "main",
     "mainFile": "bonus/app.py",
     "python": "3.12",
-    "secrets": "none"
+    "secrets": "The owner saved the database settings in Streamlit Secrets. The assistant has not viewed that page since."
   },
   "browser": "Chrome with a new profile, signed out",
   "steps": [
@@ -16,8 +17,8 @@
     "Select Reset prices",
     "Open the Advisor page"
   ],
-  "notice": "Showing the local file. The class database is not connected.",
-  "caption": "Forecast 2026-01 | Sales through 2025-12 | Synthetic data from the local file",
+  "frontPageNotices": [],
+  "caption": "Forecast 2026-01 | Sales through 2025-12 | MySQL synthetic rows: 864",
   "units": [
     "kg",
     "CAD",
@@ -47,13 +48,15 @@
   },
   "advisorPage": {
     "notices": [
-      "Showing the local file. The class database is not connected.",
+      "Showing the class database (MySQL): 864 synthetic sales rows.",
       "Raise Molded packaging 10% to CAD 7.15/kg is the top-ranked move and it is robust: operating profit rises by CAD 1,478.42 a month as assumed and still rises in the other two demand cases.",
       "Chat is off. The ranking above needs no API key. Chat turns on when the app owner sets an API key and an access code."
     ],
     "chatOff": true,
     "errorText": false
   },
-  "classDatabaseRead": false,
-  "screenshot": "work/streamlit-live.png, with EPS blocks at CAD 3.82/kg"
+  "classDatabaseRead": true,
+  "mysqlRows": 864,
+  "screenshot": "work/streamlit-live.png, with EPS blocks at CAD 3.82/kg",
+  "earlierCheck": "This file in commit cc6ab82 records the November 30 check, before the database settings were saved. The totals were the same."
 }

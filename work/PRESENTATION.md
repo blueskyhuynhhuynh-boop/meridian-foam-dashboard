@@ -39,7 +39,7 @@ Decide whether to add the advisor, the Streamlit app and the class database. A q
 
 ## The run to show
 
-Use run `20261129T230852-aca4484f`. Claude Code ran it on November 29, and its data is on the dashboard now. The brief lets you walk through a saved run, so you do not need to run it live. **Do not start a new run.** It would change the dashboard data, the ZIP could not be rebuilt until the new run had a screenshot, and the saved advisor run would fail its check.
+Use run `20261129T230852-aca4484f`. Claude Code ran it on November 29, and its data is on the dashboard now. The brief lets you walk through a saved run, so you do not need to run it live. **Do not start a new run.** It would change the dashboard data, the ZIP could not be rebuilt until the new run had a screenshot, and the saved advisor run would fail its check. If you pushed the new data, the live Streamlit app would also go back to its local file until that data was loaded into MySQL.
 
 You have about ten seconds for most files. Open them all as tabs first, and type the commands without pressing Enter. In file 5, say only the two counts. In step 8, show only the first price change and Reset prices. Keep the rest for questions.
 
@@ -139,8 +139,8 @@ Make every change in the main project folder, not in an extracted copy. The next
 - [ ] Loc's walkthrough of the dashboard is separate. Record its result in `work/ACCEPTANCE.md`.
 - [ ] When all your notes are in, rebuild the ZIP (HANDOFF.md, "Needs the team", step 4). Extract it to a new folder and open that folder in VS Code. If you add notes later, do this again. Never show Loc's main project folder, because it holds real secrets. The ZIP has no commit history, so open any commits on GitHub, signed out.
 - [ ] In the extracted folder, run both commands in step 6 and check their results.
-- [ ] Open the public dashboard from the link above. Don't use the first code block in `README.md`, because it refreshes the data. As a backup without the internet, open a second terminal in the extracted folder and run `python -B -m http.server 8000 --bind 127.0.0.1 --directory docs`. Then open http://127.0.0.1:8000/. It is the same dashboard, and no file changes.
-- [ ] If you show the live Streamlit app, open it beforehand, because it may be asleep. Its notice or caption says whether its data comes from the local file or the class database.
+- [ ] Open the public dashboard from the link above. As a backup without the internet, open a second terminal in the extracted folder and run `python -B -m http.server 8000 --bind 127.0.0.1 --directory docs`. Then open http://127.0.0.1:8000/. It is the same dashboard, and no file changes.
+- [ ] If you show the live Streamlit app, open it beforehand, because it may be asleep. Under the first page's title it should say "MySQL synthetic rows: 864". If it says it is showing the local file, it could not read the class database, so wait a minute and reload the page.
 - [ ] Close other windows and browser tabs and turn off notifications, so nothing private shows on the screen.
 - [ ] Check that the podium's HDMI or USB-C adapter works with your laptop.
 - [ ] Know the time of your slot. If you miss it without arranging another, you score 0 on the first two lines of the grading table, which are worth 20 of the 50 points.
