@@ -56,7 +56,7 @@ def files_for_submission():
 
 def main():
     files = files_for_submission()
-    target = ROOT/"delivery/Meridian_Foam_Co_project_DRAFT.zip"
+    target = ROOT/"delivery/Meridian_Foam_Co_project.zip"
     target.parent.mkdir(exist_ok=True)
     scratch = target.with_suffix(".tmp")
     archive_names = [p.relative_to(ROOT).as_posix() for p in files]
