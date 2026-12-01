@@ -18,6 +18,7 @@
   "separateCheck": "scripts/check_advice.py on a scratch run folder with the same question, evidence and answer: PASS, 36 profit changes recomputed and 44 figures matched",
   "notCheckedByAnyRule": [
     "\"It is the one move that carries most of the gain\" goes further than the evidence, which never adds up the gains of different moves.",
+    "\"A drop near 331.70 kg means the assumption held\" goes further than the evidence: the assumption predicts that drop, but forecast error (166.71 kg on average in the test) and things the model leaves out also move kg sold, so one such drop does not show that the assumption held.",
     "\"A drop well past 795.16 kg\" is looser than the evidence: any loss above 795.16 kg stops the rise paying."
   ]
 }
