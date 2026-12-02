@@ -125,6 +125,24 @@ class BonusTests(unittest.TestCase):
             self.assertEqual(app.number_input(key="price-BLK").value,3.57)
             self.assertEqual(app.metric[2].value,"10,195.50 CAD")
 
+    def test_streamlit_emptied_price_box_keeps_the_baseline_price(self):
+        # A ticked price box that the user empties returns None. The page must not crash.
+        try:
+            import streamlit
+            from streamlit.testing.v1 import AppTest
+        except ImportError:
+            self.skipTest("Install requirements.txt to run the Streamlit AppTest")
+        streamlit.cache_data.clear()                             # every test loads its own data
+        with patch.object(mysql_store,"config",return_value={}), patch.object(mysql_store,"load_dashboard",return_value=(SAMPLE,864)):
+            app=AppTest.from_file(str(ROOT/"bonus/app.py"),default_timeout=45).run()
+            app.checkbox(key="on-BLK").check().run()
+            app.number_input(key="price-BLK").set_value(None).run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.metric[2].value,"10,195.50 CAD")
+            app.number_input(key="price-BLK").set_value(3.82).run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.metric[2].value,"11,103.87 CAD")
+
     def test_streamlit_without_the_database_says_so_and_shows_the_verified_file(self):
         try:
             import streamlit

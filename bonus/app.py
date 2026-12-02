@@ -58,7 +58,7 @@ for product in data["products"]:
     selected = cols[2].number_input(f"{product['name']} CAD/kg", min_value=0.01,
                                    step=0.01, format="%.2f", value=None,
                                    disabled=not active,key="price-"+code)
-    if active:
+    if active and selected is not None:                          # an emptied box keeps the baseline price
         changes[code] = Decimal(str(selected))
 
 base = project(data["products"],data["fixedCost"])
