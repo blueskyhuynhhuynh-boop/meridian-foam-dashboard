@@ -23,8 +23,10 @@ PROJECT_FILES = (
     # Pricing advisor add-on.
     ".claude/agents/price-advisor.md", ".claude/commands/ask-advisor.md",
     "bonus/advisor.py", "bonus/advisor_persona.md", "bonus/advisor_chat.py", "bonus/pages/1_Advisor.py",
+    "bonus/dana.py", "bonus/dana_persona.md", "bonus/pages/2_Ask_Dana.py",
     "scripts/ask_advisor.py", "scripts/check_advice.py", "scripts/set_secrets.py",
-    "tests/test_advisor.py", "tests/test_advisor_app.py", "tests/test_no_secrets.py", "tests/test_set_secrets.py",
+    "tests/test_advisor.py", "tests/test_advisor_app.py", "tests/test_dana.py", "tests/test_no_secrets.py",
+    "tests/test_set_secrets.py",
     "work/ADVISOR_DECISIONS.md", "work/ADVISOR_SPEC.md", "work/advisor-run-evidence.json", "work/live-chat-evidence.json",
     # The first live /ask-advisor run, kept as evidence.
     *(f"work/runs/advisor-20261130T232336-b7060c60/{name}" for name in ("evidence.json", "request.json", "answer.md", "review.json")),

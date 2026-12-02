@@ -1,7 +1,7 @@
 """Chat for the advisor page: its settings, the access-code gate and one Claude API call per question.
 
-Code computes, and the model is told only to explain. The system prompt is the persona file plus the evidence
-document from bonus.advisor, and the page checks every reply with bonus.advisor.unsupported_numbers.
+Code computes, and the model is told only to explain. The system prompt is the page's persona file plus its evidence
+document (bonus.advisor, or bonus.dana on Ask Dana), and the page checks every reply with bonus.advisor.unsupported_numbers.
 If the service rejects the call (HTTP 400), it is sent once more without the fallback settings.
 """
 import hmac
@@ -13,6 +13,7 @@ import threading
 from bonus.advisor import NO_SECRETS, SECRET
 
 ROOT = Path(__file__).resolve().parents[1]
+PERSONA = ROOT/"bonus/advisor_persona.md"                        # the Ask Dana page passes bonus/dana_persona.md instead
 NAMES = {"key": "ANTHROPIC_API_KEY", "code": "ADVISOR_ACCESS_CODE", "model": "ADVISOR_MODEL"}
 MODEL = "claude-opus-5-5"
 QUESTION_CAP = 12                                                # questions one browser session may send
@@ -57,10 +58,10 @@ def take_slot(counter, today):
         return True
 
 
-def system_prompt(evidence):
+def system_prompt(evidence, persona=PERSONA):
     """The persona, then the evidence as JSON. Sorted keys and no clock, so one evidence document gives one text."""
-    persona = (ROOT/"bonus/advisor_persona.md").read_text(encoding="utf-8").strip()
-    return persona + "\n\n## Evidence document\n\n" + json.dumps(evidence, sort_keys=True, separators=(",", ":"))
+    rules = Path(persona).read_text(encoding="utf-8").strip()
+    return rules + "\n\n## Evidence document\n\n" + json.dumps(evidence, sort_keys=True, separators=(",", ":"))
 
 
 def request(system, turns, question, model=MODEL, fallback=True):
@@ -99,7 +100,7 @@ def read(response):
     return (text, None) if text else (None, "The advisor returned no text. Ask again.")
 
 
-def ask(chat, entered, evidence, turns, question):
+def ask(chat, entered, evidence, turns, question, persona=PERSONA):
     """Answer one question with one Claude API call. Returns (answer, None) or (None, a short plain message).
 
     If the service rejects that call with HTTP 400, for example because the account does not have the fallback
@@ -121,7 +122,7 @@ def ask(chat, entered, evidence, turns, question):
         return None, "Chat needs the anthropic package. Install requirements.txt and start the app again."
     try:
         client = anthropic.Anthropic(api_key=chat["key"], timeout=TIMEOUT, max_retries=RETRIES)
-        parts = system_prompt(evidence), turns, question, chat["model"] or MODEL
+        parts = system_prompt(evidence, persona), turns, question, chat["model"] or MODEL
         try:
             return read(client.beta.messages.create(**request(*parts)))
         except anthropic.BadRequestError:                        # HTTP 400: rejected, so no answer was written
