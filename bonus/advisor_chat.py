@@ -8,6 +8,7 @@ import hmac
 import json
 import os
 from pathlib import Path
+import threading
 
 from bonus.advisor import NO_SECRETS, SECRET
 
@@ -18,6 +19,9 @@ QUESTION_CAP = 12                                                # questions one
 QUESTION_LIMIT = 500                                             # characters in one question, as on the command line
 TIMEOUT = 180.0                                                  # seconds one attempt may take
 RETRIES = 1                                                      # times the SDK repeats a call that got no answer
+WRONG_LIMIT = 5                                                  # wrong access codes before the code box locks for the session
+DAILY_CAP = 50                                                   # questions the whole app may send in one UTC day
+DAILY = {"day": None, "count": 0, "lock": threading.Lock()}      # shared by every session of this process
 
 
 def settings(secrets=None):
@@ -36,6 +40,21 @@ def configured(chat):
 def unlocked(chat, entered):
     """True only when chat is configured and the visitor typed the access code. The comparison is constant-time."""
     return configured(chat) and hmac.compare_digest(str(entered or "").strip().encode(), chat["code"].encode())
+
+
+def take_slot(counter, today):
+    """Count one question against the app-wide daily cap. True if it may be sent.
+
+    Every visitor's questions count, so a leaked access code cannot spend more than DAILY_CAP answers a day.
+    The count lives in memory: a restart of the app starts it again, and the key's spending limit stays the hard stop.
+    """
+    with counter["lock"]:
+        if counter["day"] != today:
+            counter["day"], counter["count"] = today, 0
+        if counter["count"] >= DAILY_CAP:
+            return False
+        counter["count"] += 1
+        return True
 
 
 def system_prompt(evidence):

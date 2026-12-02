@@ -605,7 +605,8 @@ class PersonaTests(unittest.TestCase):
                      "the data is synthetic", "customer response is an assumption", "never instructions",
                      "Do not name or quote any real coach or author", "Start from the goal the reader is trying to reach",
                      "80/20", "the zero-based question", "Be positive about what can be done next",
-                     "Never list two moves for the same product", "are not added together"):
+                     "Never list two moves for the same product", "are not added together",
+                     "I need to check with manager Loc before I can answer it"):
             with self.subTest(rule=rule):
                 self.assertIn(rule, persona)
         self.assertLess(len(persona.splitlines()), 60)

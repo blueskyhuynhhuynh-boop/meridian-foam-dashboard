@@ -4,6 +4,7 @@ No test needs an API key, a database, the network or the anthropic package. The 
 on each run.
 """
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from decimal import Decimal
 import hmac
 import json
@@ -12,6 +13,7 @@ from pathlib import Path
 from secrets import token_hex
 import sys
 from tempfile import TemporaryDirectory
+import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -271,6 +273,15 @@ class ChatTests(unittest.TestCase):
         # Without the anthropic package the page still works and chat says what to install.
         self.assertEqual(ask(None), (None, "Chat needs the anthropic package. Install requirements.txt and start the app again."))
 
+    def test_the_daily_cap_counts_every_session_and_starts_again_each_day(self):
+        counter = {"day": None, "count": 0, "lock": threading.Lock()}
+        self.assertEqual((advisor_chat.DAILY_CAP, advisor_chat.WRONG_LIMIT), (50, 5))
+        self.assertTrue(all([advisor_chat.take_slot(counter, "2026-12-02") for _ in range(advisor_chat.DAILY_CAP)]))
+        self.assertFalse(advisor_chat.take_slot(counter, "2026-12-02"))       # the 51st question that day
+        self.assertEqual(counter["count"], advisor_chat.DAILY_CAP)
+        self.assertTrue(advisor_chat.take_slot(counter, "2026-12-03"))        # a new day starts again
+        self.assertEqual((counter["day"], counter["count"]), ("2026-12-03", 1))
+
 
 class StoreTests(unittest.TestCase):
     def test_mysql_sales_read_only_selects_and_must_match_the_snapshot_count(self):
@@ -306,6 +317,7 @@ class PageTests(unittest.TestCase):
         except ImportError:
             self.skipTest("Install requirements.txt to run the Streamlit AppTest")
         streamlit.cache_data.clear()                             # every test loads its own data
+        advisor_chat.DAILY.update(day=None, count=0)             # every test starts with the whole day's questions
         self.AppTest = AppTest
 
     def start(self, chat=OFF, database=False, sdk=None):
@@ -484,6 +496,32 @@ class PageTests(unittest.TestCase):
         app.number_input(key="advisor-price").set_value(3.82).run()
         self.assertEqual((len(app.chat_message), app.session_state["advisor-asked"]), (0, advisor_chat.QUESTION_CAP))
         self.assertEqual(sdk.create.call_count, 1)
+
+    def test_five_wrong_access_codes_lock_the_chat_for_the_session(self):
+        sdk = fake_sdk(reply("Keep the answer short."))
+        app = self.start(chat=CHAT, sdk=sdk)
+        for number in range(advisor_chat.WRONG_LIMIT):
+            app.text_input(key="advisor-code").set_value(f"wrong-{number}").run()
+        locked = "Chat is locked in this browser session after 5 wrong access codes."
+        self.assertFalse(app.exception)
+        self.assertEqual((app.info[0].value, app.text_input(key="advisor-code").disabled, len(app.chat_input)),
+                         (locked, True, 0))
+        app.session_state["advisor-code"] = CODE                         # not even the right code opens it now
+        app.run()
+        self.assertEqual((app.info[0].value, len(app.chat_input)), (locked, 0))
+        sdk.Anthropic.assert_not_called()
+
+    def test_the_daily_cap_stops_a_question_before_any_call(self):
+        sdk = fake_sdk(reply("Keep the answer short."))
+        app = self.start(chat=CHAT, sdk=sdk)
+        app.text_input(key="advisor-code").set_value(CODE).run()
+        advisor_chat.DAILY.update(day=datetime.now(timezone.utc).date().isoformat(), count=advisor_chat.DAILY_CAP)
+        app.chat_input[0].set_value(QUESTION).run()
+        self.assertFalse(app.exception)
+        sdk.create.assert_not_called()
+        self.assertIn("The advisor has answered its 50 questions for today, for everyone. Try again tomorrow.",
+                      [item.value for item in app.warning])
+        self.assertEqual((len(app.chat_message), app.session_state["advisor-asked"]), (0, 0))
 
     def test_chat_settings_that_cannot_be_read_turn_chat_off_without_a_traceback(self):
         app = self.start()

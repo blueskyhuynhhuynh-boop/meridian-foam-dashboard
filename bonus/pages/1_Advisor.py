@@ -1,4 +1,5 @@
 """Advisor page of the synthetic Price Desk: the ranked price moves first, then an optional chat."""
+from datetime import datetime, timezone
 from pathlib import Path
 import sys
 import pandas as pd
@@ -40,6 +41,13 @@ def reply(turn):
                    + ", ".join(turn["unsupported"]))
 
 
+def count_wrong(chat):
+    """Count each newly typed access code that does not match. After WRONG_LIMIT of them the box locks for the session."""
+    typed = st.session_state.get("advisor-code")
+    if typed and not advisor_chat.unlocked(chat, typed):
+        st.session_state["advisor-wrong"] = st.session_state.get("advisor-wrong", 0) + 1
+
+
 def converse(chat, entered, evidence):
     """The chat: the earlier turns, then at most one new question, one answer and the number check on that answer.
 
@@ -54,6 +62,10 @@ def converse(chat, entered, evidence):
     question = st.chat_input(f"Ask about the price moves (up to {advisor_chat.QUESTION_LIMIT} characters)",
                              max_chars=advisor_chat.QUESTION_LIMIT, disabled=full)
     question = "" if full else (question or "").strip()
+    if question and not advisor_chat.take_slot(advisor_chat.DAILY, datetime.now(timezone.utc).date().isoformat()):
+        st.warning(f"The advisor has answered its {advisor_chat.DAILY_CAP} questions for today, for everyone. "
+                   "Try again tomorrow.")
+        question = ""                                            # nothing is sent, and the session's count stays
     if question:
         asked = state["advisor-asked"] = asked + 1               # counted before the call, so a failed call counts too
     st.caption(f"Each question uses a paid API key: one answer from Claude. {advisor_chat.QUESTION_CAP-asked} of "
@@ -161,8 +173,12 @@ if not advisor_chat.configured(chat):
     st.info("Chat is off. The ranking above needs no API key. Chat turns on when the app owner sets an API key "
             "and an access code.")
 else:
-    entered = st.text_input("Access code", type="password", key="advisor-code")
-    if advisor_chat.unlocked(chat, entered):
+    locked = st.session_state.get("advisor-wrong", 0) >= advisor_chat.WRONG_LIMIT
+    entered = st.text_input("Access code", type="password", key="advisor-code", disabled=locked,
+                            on_change=count_wrong, args=(chat,))
+    if locked:                                                   # checked first: not even the right code opens it now
+        st.info(f"Chat is locked in this browser session after {advisor_chat.WRONG_LIMIT} wrong access codes.")
+    elif advisor_chat.unlocked(chat, entered):
         converse(chat, entered, evidence)
     else:
         st.info("Chat is off until you enter the access code. The ranking above needs no API key."
