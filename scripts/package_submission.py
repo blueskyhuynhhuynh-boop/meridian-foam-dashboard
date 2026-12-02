@@ -15,9 +15,11 @@ PROJECT_FILES = (
     "docs/index.html", "docs/app.mjs", "docs/pricing.mjs", "docs/style.css", "docs/charts.mjs", "tests/executive.mjs", "docs/data.json",
     "scripts/generate_data.py", "scripts/refresh_price_desk.py", "scripts/review_refresh.py",
     "scripts/check_dashboard_mcp.py", "scripts/build_report.py", "scripts/package_submission.py",
-    "tests/test_refresh.py", "tests/test_bonus.py", "tests/scenarios.mjs", "tests/browser.mjs",
+    "tests/test_refresh.py", "tests/test_review.py", "tests/test_bonus.py", "tests/scenarios.mjs", "tests/browser.mjs",
+    # A raw file with a planted instruction, for testing the agents.
+    "data/raw/planted-instruction.csv",
     "work/ACCEPTANCE.md", "work/PRESENTATION.md", "work/design-comparison.xlsx", "work/mcp-evidence.json",
-    "work/mcp-dashboard.png", "work/pages-verification.json", "work/streamlit-verification.json", "work/streamlit-live.png",
+    "work/mcp-dashboard.png", "work/pages-verification.json", "work/streamlit-verification.json", "work/streamlit-live.png", "work/diagram.png",
     # Pricing advisor add-on.
     ".claude/agents/price-advisor.md", ".claude/commands/ask-advisor.md",
     "bonus/advisor.py", "bonus/advisor_persona.md", "bonus/advisor_chat.py", "bonus/pages/1_Advisor.py",

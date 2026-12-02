@@ -35,7 +35,7 @@ On the active dashboard enable EPS blocks and enter 3.82 CAD/kg. Profit should s
 
 ## Additional audit checks
 
-Browser test verified inactive prices and volumes, restoration for an individual product after toggling off, and reset of all input fields on three run exports. Seed regeneration compared both raw files byte for byte. A 36-month fixture with a zero-error seasonal baseline and a higher-error regression verified that the forecast selector falls back to the seasonal baseline.
+Browser test verified inactive prices and volumes, restoration for an individual product after toggling off, and reset of all input fields on three run exports. Seed regeneration compares all three generated raw files byte for byte. A 36-month fixture with a zero-error seasonal baseline and a higher-error regression verified that the forecast selector falls back to the seasonal baseline.
 
 ## Executive decision views
 

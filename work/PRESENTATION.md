@@ -9,7 +9,7 @@ Use this guide to prepare. While presenting, use a short cue card in your own wo
 | Time | Speaker | What to cover | Have open |
 |---|---|---|---|
 | 0:00-0:30 | Loc | The pitch: who Dana is, the problem, and what the tool is worth. | The public dashboard |
-| 0:30-1:30 | Paisley | How it is built: one diagram of the command, the agents and what each one does, the MCP server, the database and the dashboard. | Your diagram: (write here) |
+| 0:30-1:30 | Paisley | How it is built: one diagram of the command, the agents and what each one does, the MCP server, the database and the dashboard. | `work/diagram.png`. Claude drafted it, and you must check it |
 | 1:30-2:30 | Paisley | One run, first half: the raw file, what each step and agent did, and what was rejected. | Files 1 to 5 below |
 | 2:30-3:30 | Loc | One run, second half: what went into the database, what came out, and how the dashboard figures trace back to the data. | Files 6 to 8 below |
 | 3:30-5:00 | Each of you presents one decision | Two or three decisions about the business, the data and the agents. Include one time you overruled an agent or caught its mistake. | Your decisions below |
@@ -49,7 +49,7 @@ Files 4 to 7 are in `work/runs/20261129T230852-aca4484f`. Use this order:
 2. `.claude/commands/refresh-price-desk.md` is the command. It was run on that raw file.
 3. `work/claude-run-evidence.json` is the agent log. It lists five steps: the refresh script, the handover to the reviewer, the reviewer's check, the reviewer handing back (its own report is not in the file), and a look at the run's files. Check it before you show it (see the checklist). One line is very long, so turn on word wrap in VS Code (Alt+Z).
 4. `rejections.csv` lists the three rejected rows: an exact duplicate, a missing or extra field, and an invalid quantity, price or cost.
-5. `run.json` is the run log. It shows 864 accepted rows and 3 rejected ones. It also has both forecast test errors, unrounded: 262.80 kg for the seasonal baseline and 166.71 kg for the regression, which was chosen.
+5. `run.json` is the run log. It shows 864 accepted rows and 3 rejected ones. It also has both forecast test errors, unrounded: 262.80 kg for the seasonal baseline and 166.71 kg for the regression, which was chosen. It has no `steps` list, because the refresh script has only recorded its steps since December 1.
 6. `price-desk.sqlite` is the database. Its `sales` table has 864 rows. VS Code cannot show it without an extension, so use these two commands. Each took less than a second in a test and changed no files.
 
    This one prints the eight rows behind the blocks price in step 7:
@@ -58,21 +58,21 @@ Files 4 to 7 are in `work/runs/20261129T230852-aca4484f`. Use this order:
    python -B -c "import sqlite3; [print(r) for r in sqlite3.connect('file:work/runs/20261129T230852-aca4484f/price-desk.sqlite?mode=ro', uri=True).execute('SELECT id, kg, price FROM sales WHERE id LIKE ?', ['2025-12-BLK%'])]"
    ```
 
-   This one is the reviewer's check. It should print `PASS`, 864 rows and a profit of CAD 10195.50:
+   This one is the reviewer's check. It should print `PASS`, 864 rows, a profit of CAD 10195.50, and a line that says what it checked:
 
    ```powershell
    python -B scripts/review_refresh.py
    ```
 
-   It checks the raw file's hash and the database's row count against `run.json`. It checks `docs/data.json` against the run's `dashboard.json` and the copy in the database. Then it works out the profit again from `docs/data.json`. It does not check the values in the sales rows.
+   It checks that the raw file is the one named in `run.json` and that every raw row was stored or rejected. It also checks that the database has exactly the usable rows: no missing or extra cells, all four numbers above zero and below a billion, and a price of at most CAD 55 per kg. From those rows, it works out the dates, fixed cost, forecast errors and choice, and each product's kg, price and unit cost again. It compares them with `docs/data.json`. It also checks that `docs/data.json` matches `dashboard.json` and the copy in the database. If a check fails, it prints `FAIL` and the reason. It does not check the product names, the response rates or the reasons in `rejections.csv`. A price typed 10 times too high, or a very large kg or cost, can still pass.
 7. `dashboard.json` is the data that went to the dashboard. `docs/data.json` is the same, and its `runId` is this run. To trace one figure back to the raw data, use the blocks price, CAD 3.57. It is the average price on lines 842 to 849 of `data/raw/sales.csv`, weighted by kg and rounded to the cent. `summarize` in `scripts/refresh_price_desk.py` works it out.
 8. The [public dashboard](https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/) starts with the same blocks price and the same operating profit, CAD 10,195.50. The price boxes stay locked until you tick Change price. Tick it for EPS blocks and change 3.57 to 3.82: CAD 11,103.87. Tick it for EPS sheets and change 4.83 to 5.13: CAD 11,646.95. Untick it for EPS blocks: CAD 10,738.58. Select Reset prices: CAD 10,195.50.
 
 Three things you may be asked about:
 
 - The project has no `CLAUDE.md`. Its rules for the agents are in `.claude/commands`, `.claude/agents` and, for the advisor, `bonus/advisor_persona.md`.
-- `.claude/agents/pricing-reviewer.md` got its second job, checking advisor answers, on November 30. That was after this run.
-- Report section 5 uses run `20261129T225909-1d57cae2`. It used the same raw file. The run above was made later and replaced it on the dashboard. The agent log covers only the run above.
+- Some files changed after this run. `.claude/agents/pricing-reviewer.md` got its second job, checking advisor answers, on November 30. On December 1 that file and the command file got new rules, `scripts/review_refresh.py` was rewritten, and `scripts/refresh_price_desk.py` began listing its finished steps in `run.json`. The run used the earlier versions.
+- Report section 5 describes the run above. The picture in report section 2 is from the earlier run `20261129T225909-1d57cae2`, which used the same raw file. The agent log covers only the run above.
 
 ## Your decisions
 
@@ -131,7 +131,7 @@ Make every change in the main project folder, not in an extracted copy. The next
 - [ ] Fill in every "(write here)" above. Delete decision 3 if you don't use it.
 - [ ] If you keep the advisor, write your own decision under each proposal in `work/ADVISOR_DECISIONS.md`. All ten "Team decision" lines are blank.
 - [ ] The brief says each member runs their own agent sessions. Check that both of you have, and never claim one that did not happen. A new session must not refresh the project's data.
-- [ ] Finish your diagram and have it ready to open. Put it in report section 3 too. The brief asks for it there, and there is only a table now. Keep your copy and any slides in a separate folder, because the ZIP takes only the files listed in `scripts/package_submission.py`.
+- [ ] Check every part of `work/diagram.png` against the project, and have it ready to open. Claude drafted it, and report section 3 shows it too. Keep any slides in a separate folder, because the ZIP takes only the files listed in `scripts/package_submission.py`.
 - [ ] Decide whether to use slides. The brief allows up to four, for the context and your design choices.
 - [ ] Read `work/claude-run-evidence.json` sentence by sentence and compare it with the run's own files before you show it.
 - [ ] Both of you can explain any file or rule in the project: what it does, why it is there, and what would break without it. If you keep the advisor, that includes its files.

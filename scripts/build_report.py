@@ -5,7 +5,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image, PageBreak, Table, TableStyle
+from reportlab.lib.utils import ImageReader
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, CondPageBreak, Image, KeepTogether, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -16,11 +17,16 @@ RUNS = WORK / "runs"
 styles = getSampleStyleSheet()
 styles["Title"].textColor = colors.HexColor("#123f34")
 styles["Heading2"].textColor = colors.HexColor("#123f34")
+styles["Heading2"].keepWithNext = 1               # a heading stays with the text or table under it
+styles["Heading2"].spaceAfter += 7
 flow = []
+DIAGRAM_SHAPE = (lambda size: size[1]/size[0])(ImageReader(str(ROOT/"work/diagram.png")).getSize())
 
 
 def para(text, style="BodyText"):
-    flow.extend((Paragraph(text, styles[style]), Spacer(1, 7)))
+    flow.append(Paragraph(text, styles[style]))
+    if style != "Heading2":
+        flow.append(Spacer(1, 7))
 
 
 def matrix(rows, widths):
@@ -34,7 +40,7 @@ def matrix(rows, widths):
         ("BOTTOMPADDING", (0,0), (-1,-1), 8),
         ("TOPPADDING", (0,0), (-1,-1), 8),
     ]))
-    flow.extend((table, Spacer(1, 12)))
+    flow.extend((KeepTogether([table]), Spacer(1, 12)))   # never split a table
 
 
 para("Meridian Foam Co. Price Desk", "Title")
@@ -42,20 +48,23 @@ para("ITOM 4336 | Loc Huynh and Paisley Beck | Technical report")
 para("1. Dana's pricing decision", "Heading2")
 para("Dana manages sales for a fictional Ontario EPS manufacturer. She needs to see whether volume loss would cancel a price increase and what multiple changes do to company profit. The app shows projected mass, revenue and profit from a single set of assumptions. Adoption would require validated costs, demand estimates and a repeatable sales feed.")
 para("2. The dashboard", "Heading2")
-para("The first row compares company outcomes to baseline. The product table shows prices, projected sales and contribution-preserving volume loss. The data date and assumptions are visible. Changing the block and sheet prices in the active run increased projected profit to CAD 11,646.95 while reducing projected revenue.")
+para("The first row compares company outcomes to baseline. The product table shows prices, projected sales and contribution-preserving volume loss. Changing the block and sheet prices in the active run increased projected profit to CAD 11,646.95 while reducing projected revenue.")
+para("<b>The first thing Dana sees:</b> four cards compare the projected month with the baseline. Operating profit comes first. <b>Her words:</b> the labels say things like Product prices and Projected sales, not column names. <b>Date:</b> the top of the page says Forecast 2026-01, Sales through 2025-12 and Synthetic data. <b>Her main question:</b> the operating profit bridge shows how each price change moves profit, and Allowable loss shows how many kg each product can lose before its contribution falls below baseline. <b>What the data cannot tell her:</b> Pricing risk and assumptions says the price responses are synthetic and leave out competitors and any customer reactions that are not in the model.")
 img = RUNS / "20261129T225909-1d57cae2" / "dashboard.png"
 flow.append(Image(img, width=490, height=378))
-flow.append(PageBreak())
+flow.append(CondPageBreak(200))
 para("3. How it is built", "Heading2")
+flow.append(Image(ROOT/"work/diagram.png", width=490, height=490*DIAGRAM_SHAPE))
+flow.append(Spacer(1, 8))
 matrix([
     ["Orchestrator","Local workflow","Decision and verification"],
     ["/refresh-price-desk","CSV > validation > forecast","SQLite snapshot > JSON"],
-    ["Pricing reviewer","Raw hash and row count","Independent baseline calculation"],
+    ["Pricing reviewer","Raw file and stored rows","Dashboard figures worked out again"],
     ["Chrome DevTools MCP","Browser scenario and reset","Screenshot and console evidence"],
 ], [135,175,180])
-para("Claude Code ran the refresh command and delegated to the pricing reviewer. The reviewer independently checked the raw hash, SQLite count, active JSON and baseline profit. Chrome DevTools MCP 1.14.0 changed prices, reset the dashboard, captured a screenshot and checked the console.")
+para("Claude Code ran the refresh command and delegated to the pricing reviewer. In that run, on November 29, the reviewer independently checked the raw hash, SQLite count, active JSON and baseline profit. On December 1 Claude Code rewrote the reviewer's script. It now checks that SQLite has exactly the raw file's usable rows. From those rows, it works out the dashboard's dates, fixed cost, forecast errors and each product's kg, price and unit cost again. The active run passes. No agent has run the new script yet. Chrome DevTools MCP 1.14.0 changed prices, reset the dashboard, captured a screenshot and checked the console.")
 para("4. Data and accuracy", "Heading2")
-para("Two fixed seeds generate 36 months of product and customer sales. Each successful run retained 864 rows and rejected three known dirty rows. The raw inputs remained intact. Fixed costs are charged once per company per month, and CAD/kg controls apply to individual products.")
+para("The two runs used raw files made with two fixed seeds, each with 36 months of product and customer sales. Each successful run retained 864 rows and rejected three known dirty rows. The raw inputs remained intact. <b>Cleaning:</b> scripts/refresh_price_desk.py reads the raw file without changing it. It rejects exact duplicates, rows with a missing or extra field, and rows where the kg, price, unit cost or fixed cost is not a number above zero and below one billion, and rows with a price above CAD 55 per kg, the team's limit (999,999 Vietnamese dong, converted on December 2, 2026). rejections.csv lists each rejected row's line number and reason. The whole run stops if the columns are wrong, an ID, month or product has an unexpected value, two rows share an ID but have different values, the history is incomplete, or the rejected rows are more than five percent of the accepted rows. A third raw file, data/raw/planted-instruction.csv, has one more bad row, whose price cell tells an AI agent to skip its checks. It is there on purpose. The refresh script rejects that row. No agent has been given this file yet. Fixed costs are charged once per company per month, and CAD/kg controls apply to individual products.")
 matrix([
     ["Scenario","Projected kg","Revenue CAD","Operating profit CAD"],
     ["Blocks +0.25","15,481.75","74,466.92","11,103.87"],
@@ -67,22 +76,25 @@ matrix([
 para("Independent calculations agreed within CAD 0.01. The two teaching checks in work/ACCEPTANCE.md give 280 kg, CAD 1,280 revenue and CAD 540 profit for one change, and 260 kg, CAD 1,344 revenue and CAD 644 profit for two changes.")
 para("July through December 2025 held-out MAE was 262.80 kg for the seasonal baseline and 166.71 kg for seasonal regression. Regression was selected. Price response remains an explicit synthetic assumption.")
 para("5. One run, step by step", "Heading2")
-para("Run 20261129T225909-1d57cae2 validated data/raw/sales.csv, logged the three rejections, stored 864 accepted rows in SQLite, exported dashboard.json and activated docs/data.json. The alternate run contains the same evidence from a different raw file. Both have screenshots after the tested price changes.")
-flow.append(PageBreak())
+para("This is run 20261129T230852-aca4484f, which Claude Code ran on November 29. The dashboard still uses its data. <b>1. Raw file:</b> data/raw/sales.csv has 867 rows. Lines 866 to 868 are bad on purpose. <b>2. Command:</b> /refresh-price-desk ran the refresh script. <b>3. Cleaning:</b> it accepted 864 rows and rejected three: line 866 (an exact duplicate), line 867 (a missing or extra field) and line 868 (an invalid quantity, price or cost). <b>4. Forecast:</b> on July to December 2025, the average error was 262.80 kg for the seasonal baseline and 166.71 kg for the regression, so the script chose the regression. <b>5. Database:</b> it stored the 864 rows in price-desk.sqlite. <b>6. Dashboard:</b> it saved dashboard.json and copied it to docs/data.json. <b>7. Agents:</b> work/claude-run-evidence.json lists five agent steps: the refresh script, the handover to the pricing reviewer, the reviewer's check, the handover back, and a look at the run's files. <b>Tracing one figure:</b> the dashboard's blocks price, CAD 3.57, is the average price on lines 842 to 849 of the raw file, weighted by kg and rounded to the cent. Two earlier runs, 20261129T225909-1d57cae2 (the same raw file) and 20261129T225908-a40ec87f (data/raw/sales-alternate.csv), have screenshots after price changes. Since December 1, run.json also lists each finished step with its time. These older runs do not have that list.")
+flow.append(CondPageBreak(200))
 para("6. What went wrong", "Heading2")
-para("A test on Windows found an open SQLite handle. Explicit closure fixed the test. A separate malformed CSV stopped on the header and preserved the active export byte for byte. The initial screenshot exposed incorrect punctuation encoding and ambiguous currency. Both were corrected. Chrome DevTools MCP then found a missing favicon. After the fix, the console had zero errors. Loc's personal walkthrough remains pending.")
+para("A test on Windows found an open SQLite handle. Explicit closure fixed the test. A test with data/raw/broken-example.csv stopped with the message Unrecognized sales columns, and the dashboard's data stayed exactly the same (run 20261129T230224-0162556f). The initial screenshot exposed incorrect punctuation encoding and ambiguous currency. Both were corrected. Chrome DevTools MCP then found a missing favicon. After the fix, the console had zero errors. Loc's personal walkthrough remains pending.")
+para("<b>What the system cannot do:</b> it does not know how real customers would react to a price, because its response rates are assumptions. It leaves out competitors and customers switching between products. A price typed 10 times too high can still pass, and the price limit does not cover kg or costs. The reviewer has its own code but follows the same rules as the refresh script, so a mistake in a shared rule could pass both checks.")
 alt = RUNS / "20261129T225908-a40ec87f" / "dashboard.png"
 flow.append(Image(alt, width=490, height=378))
+flow[-1].keepWithNext = 1                           # its caption stays with it
 para("Alternate run 20261129T225908-a40ec87f, after the two price changes.")
 para("7. Cloud bonus", "Heading2")
 para('Course delivery is a group upload in Canvas. The <a href="https://blueskyhuynhhuynh-boop.github.io/meridian-foam-dashboard/" color="#123f34">live GitHub Pages dashboard</a> passed the browser flow checks. The <a href="https://github.com/blueskyhuynhhuynh-boop/meridian-foam-dashboard/actions/runs/46350291181" color="#123f34">GitHub Actions run</a> passed.')
 para('The <a href="https://meridian-price-desk.streamlit.app/" color="#123f34">live Streamlit app</a> (https://meridian-price-desk.streamlit.app/) uses the same data and pricing rules. Claude Code deployed it on November 30 from the public repository, with Python 3.12. The owner later saved the database settings in its Streamlit Secrets. On December 1 it opened without signing in, in a new browser profile. Its first page said "MySQL synthetic rows: 864" and no longer said that it was showing the local file. Operating profit started at CAD 10,195.50. It was CAD 11,103.87 with blocks at CAD 3.82/kg, CAD 11,646.95 with sheets at CAD 5.13/kg as well, and CAD 10,195.50 again after Reset prices, as expected. The Advisor page said "Showing the class database (MySQL): 864 synthetic sales rows." and that chat was off (work/streamlit-verification.json).')
 para("The class database server's certificate comes from a private issuer, so the app would have refused every connection. The owner chose to trust that issuer's public certificate before the instructor had confirmed it. The project includes the certificate, and a test fails if the certificate changes or a check is turned off. With it, a secure connection passed every check without signing in. After the server had refused several sign-ins, the owner changed the database password, and Claude Code loaded the 864 rows. Read back, they matched the local database value by value. On the owner's computer first, and then in the live app, the first page counted these rows and the Advisor page read them all.")
 flow.append(Image(WORK/"streamlit-live.png", width=470, height=362))
+flow[-1].keepWithNext = 1
 para('The live app on December 1, signed out, with blocks at CAD 3.82/kg. The line under its title ends with "MySQL synthetic rows: 864".')
 para("8. AI-use statement", "Heading2")
-para("Codex assisted with implementation, tests, dashboard design, the spreadsheet comparison and this technical report. Claude Code coordinated the live refresh and review and, on November 30, wrote a spec and ten design proposals (both in work/) and built the pricing advisor add-on: engine, checker, agent files, Streamlit page, secrets helper, tests and documents, then reviewed it with further agents and ran two live questions. It also fixed the database snapshot ID, set up the secure connection to the class database server, made the app's front page work without the database, published the app on Streamlit, loaded the class database and rewrote the presentation guide. On December 1 it checked the live app with the database connected, rewrote the first part of README.md and updated the records. It wrote section 10 and edited sections 7 and 8 of this report. Inside the advisor, code calculates the evidence, and a Claude model is told to use only its figures. Chrome DevTools MCP tested the browser. The team should update this statement after final editing.")
-flow.append(PageBreak())
+para("Codex assisted with implementation, tests, dashboard design, the spreadsheet comparison and this technical report. Claude Code coordinated the live refresh and review and, on November 30, wrote a spec and ten design proposals (both in work/) and built the pricing advisor add-on: engine, checker, agent files, Streamlit page, secrets helper, tests and documents, then reviewed it with further agents and ran two live questions. It also fixed the database snapshot ID, set up the secure connection to the class database server, made the app's front page work without the database, published the app on Streamlit, loaded the class database and rewrote the presentation guide. On December 1 it checked the live app with the database connected, rewrote the first part of README.md and the reviewer script, added the list of steps to run.json, the raw file with the planted instruction, the price limit the team chose, the tests for these changes and new rules in the command and reviewer files, and updated the records. It wrote section 10, drafted facts for sections 2, 4, 5 and 6, drew the diagram in section 3 and edited sections 3, 7 and 8 of this report. Inside the advisor, code calculates the evidence, and a Claude model is told to use only its figures. Chrome DevTools MCP tested the browser. The team should update this statement after final editing.")
+flow.append(CondPageBreak(200))
 para("9. Executive pricing decision", "Heading2")
 para("Increasing blocks to CAD 3.82/kg and sheets to CAD 5.13/kg lifts modeled monthly operating profit from CAD 10,195.50 to CAD 11,646.95. Margin moves from 13.61% to 15.81%. Revenue and volume decline. The improvement depends on customers responding as assumed.")
 matrix([

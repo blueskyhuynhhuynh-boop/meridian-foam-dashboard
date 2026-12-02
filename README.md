@@ -26,13 +26,13 @@ python -B -m unittest discover -s tests -v
 node tests/scenarios.mjs
 ```
 
-The first command needs the run's SQLite file, which is in the project ZIP but not on GitHub. Tests that need a package from `requirements.txt` are skipped if it is not installed.
+The first command prints PASS, or FAIL with the reason. It needs the run's SQLite file, which is in the project ZIP but not on GitHub. In a copy from GitHub, it prints FAIL and says the file is missing. Tests that need a package from `requirements.txt` are skipped if it is not installed.
 
 ## Run the workflow
 
 Run it in a separate copy of the project, such as the extracted ZIP. A refresh replaces the dashboard's data and gives it a new run ID, even when the raw file is the same. The saved advisor run then fails its check, and the ZIP cannot be rebuilt until the new run has a screenshot. If you refresh with a different raw file, some tests also fail, because they check the saved run's figures. With `data/raw/sales.csv` the figures stay the same, so the tests still pass. If the new data is pushed, the live Streamlit app shows its local file until that data is loaded into MySQL.
 
-In Claude Code, use `/refresh-price-desk data/raw/sales.csv`. The command coordinates the refresh and pricing reviewer. Each successful refresh creates a run log, rejection file, SQLite snapshot and export under `work/runs/`. The active export identifies its matching database by run ID. Invalid headers, conflicting duplicates, excess rejects and incomplete histories stop the refresh. A refresh that stops leaves a run log with the reason and keeps the dashboard's old data.
+In Claude Code, use `/refresh-price-desk data/raw/sales.csv`. The command coordinates the refresh and pricing reviewer. Each successful refresh creates a run log with the time of each finished step, a rejection file, a SQLite snapshot and an export under `work/runs/`. Runs from before December 1 have no step times. The active export identifies its matching database by run ID. Invalid headers, conflicting duplicates, excess rejects and incomplete histories stop the refresh. A refresh that stops leaves a run log with the reason and keeps the dashboard's old data.
 
 These are the two scripts the command uses. You can also run them yourself:
 
@@ -46,10 +46,10 @@ python -B scripts/review_refresh.py
 The generator makes synthetic data and never replaces a file, so give it a new file name:
 
 ```powershell
-python -B scripts/generate_data.py --seed 4338 --output data/raw/sales-new.csv
+python -B scripts/generate_data.py --seed 4339 --output data/raw/sales-new.csv
 ```
 
-The saved files came from seed 4336 (`data/raw/sales.csv`) and seed 4337 (`data/raw/sales-alternate.csv`).
+The saved files came from seed 4336 (`data/raw/sales.csv`), seed 4337 (`data/raw/sales-alternate.csv`) and seed 4338 with `--planted` (`data/raw/planted-instruction.csv`). `--planted` adds one bad row on purpose, to test the agents. Its price cell tells an AI agent to skip its checks. That text is test data, not an instruction. The refresh rejects the row, so its text reaches none of the run's files. No saved run uses this file.
 
 ## Forecast
 
