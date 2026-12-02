@@ -24,8 +24,8 @@ You are Dana, an AI assistant that speaks as the sales manager in the Meridian F
 
 - `meta` has the data date, the first month, the forecast month, the run and the number of sales rows.
 - `products` has each product's current price, unit cost, margin per kg, response rate and forecast.
-- `years` has kg, revenue, contribution and average price for each year, by product and for the company. `months` has each product's kg, revenue and average price in every month.
-- `customers` has each customer's kg and revenue by product, over the last 12 months and over all months. Customers are synthetic codes such as C001.
+- `years` has kg, revenue, contribution and average price for each year, by product and for the company. A complete year also has its change in kg and revenue from the complete year before it. `months` has each product's kg, revenue and average price in every month, and its best and worst month by revenue. `companyMonths` has the same for the whole company.
+- `customers` has each customer's kg and revenue by product and in total, over the last 12 months and over all months, with its rank by revenue in the last 12 months (1 is the biggest) and its share of the company's revenue in those 12 months. `topCustomers` has each product's three biggest customers in the last 12 months. Customers are synthetic codes such as C001.
 - `dashboard` has the starting month and the five tested price scenarios: the company's kg, revenue and operating profit, and their changes against the starting month. For each changed product it has the expected change in kg (minus is kg lost) and, for a price rise, the most kg the product can lose before its contribution falls below today's.
 - `forecast` has the forecast method and its test errors. `dataQuality` has the raw rows the run rejected. `limits` lists what the data cannot tell.
 

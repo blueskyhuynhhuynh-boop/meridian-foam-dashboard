@@ -60,43 +60,101 @@ def totals(group):
     return entry
 
 
+def raw(group):
+    """Exact kg and revenue of some rows."""
+    return sum((row[3] for row in group), Decimal(0)), sum((row[3]*row[4] for row in group), Decimal(0))
+
+
+def pair(group):
+    """kg and revenue of some rows, as the evidence writes them."""
+    kg, revenue = raw(group)
+    return {"kg": show(kg, "kg"), "revenue": show(revenue, "money")}
+
+
 def years(sales, products):
-    """Each calendar year: every product and the company."""
-    section = []
+    """Each calendar year: every product and the company.
+
+    A year with all 12 months also gets its change in kg and revenue from the year before, if that year has all 12 too.
+    A part of a year is never compared with a whole one.
+    """
+    section, before = [], {}
     for when in sorted({index//12 for index, *_ in sales}):
         rows = [row for row in sales if row[0]//12 == when]
-        section.append({"year": str(when), "company": totals(rows),
-                        "products": [{"code": p["code"], "name": p["name"], **totals([r for r in rows if r[1] == p["code"]])}
-                                     for p in products]})
+        entry = {"year": str(when), "company": totals(rows), "products": []}
+        groups = [("company", entry["company"], rows)]
+        for p in products:
+            mine = [row for row in rows if row[1] == p["code"]]
+            entry["products"].append({"code": p["code"], "name": p["name"], **totals(mine)})
+            groups.append((p["code"], entry["products"][-1], mine))
+        for key, item, group in groups:
+            kg, revenue = raw(group)
+            full = len({row[0] for row in group}) == 12
+            earlier = before.get((key, when-1))                      # only a full year is kept, so only a full one is found
+            if full and earlier and earlier[0] and earlier[1]:
+                item["kgChange"] = show(100*(kg/earlier[0]-1), "percent", True)
+                item["revenueChange"] = show(100*(revenue/earlier[1]-1), "percent", True)
+            if full:
+                before[(key, when)] = (kg, revenue)
+        section.append(entry)
+    return section
+
+
+def by_month(group):
+    """Every month's kg, revenue and average price, and the months with the highest and the lowest revenue."""
+    sums = {}
+    for row in group:
+        cell = sums.setdefault(row[0], [Decimal(0), Decimal(0)])
+        cell[0], cell[1] = cell[0]+row[3], cell[1]+row[3]*row[4]
+    series = [(index, *sums[index]) for index in sorted(sums)]
+    section = {"months": [{"month": month(index), "kg": show(kg, "kg"), "revenue": show(revenue, "money"),
+                           **({"averagePrice": show(revenue/kg, "price")} if kg else {})} for index, kg, revenue in series]}
+    if series:                                                   # no rows: no best or worst month
+        best, worst = max(series, key=lambda one: one[2]), min(series, key=lambda one: one[2])     # the earliest month on a tie
+        section["bestMonth"] = {"month": month(best[0]), "revenue": show(best[2], "money")}
+        section["worstMonth"] = {"month": month(worst[0]), "revenue": show(worst[2], "money")}
     return section
 
 
 def months(sales, products):
-    """Each product's kg, revenue and average price in every month of the data."""
-    section = []
-    for p in products:
-        mine = [row for row in sales if row[1] == p["code"]]
-        section.append({"code": p["code"], "name": p["name"], "months": [
-            {"month": month(index), **{key: value for key, value in totals([r for r in mine if r[0] == index]).items()
-                                       if key != "contribution"}}
-            for index in sorted({row[0] for row in mine})]})
-    return section
+    """Each product's kg, revenue and average price in every month of the data, with its best and worst month."""
+    return [{"code": p["code"], "name": p["name"], **by_month([row for row in sales if row[1] == p["code"]])} for p in products]
 
 
 def customers(sales, products, end):
-    """Each customer code: kg and revenue for every product, over the last 12 months and over all months."""
-    section = []
+    """Each customer code: kg and revenue by product and in total, over the last 12 months and over all months.
+
+    Customers are also ranked by their revenue in the last 12 months, with that revenue as a share of the company's.
+    """
+    recent = [row for row in sales if row[0] > end-12]
+    company, section = raw(recent)[1], []
     for code in sorted({row[2] for row in sales}):
-        mine = [row for row in sales if row[2] == code]
-        entry = {"customer": code, "products": []}
+        mine, lately = [row for row in sales if row[2] == code], [row for row in recent if row[2] == code]
+        entry = {"customer": code, "last12Months": pair(lately), "allMonths": pair(mine), "products": []}
+        if company:
+            entry["shareOfRevenueLast12Months"] = show(100*raw(lately)[1]/company, "percent")
         for p in products:
             bought = [row for row in mine if row[1] == p["code"]]
             if bought:
-                recent = [row for row in bought if row[0] > end-12]
                 entry["products"].append({"code": p["code"], "name": p["name"],
-                                          "last12Months": {k: v for k, v in totals(recent).items() if k in ("kg", "revenue")},
-                                          "allMonths": {k: v for k, v in totals(bought).items() if k in ("kg", "revenue")}})
-        section.append(entry)
+                                          "last12Months": pair([row for row in lately if row[1] == p["code"]]),
+                                          "allMonths": pair(bought)})
+        section.append((raw(lately)[1], entry))
+    for position, (_, entry) in enumerate(sorted(section, key=lambda one: (-one[0], one[1]["customer"])), 1):
+        entry["rankByRevenueLast12Months"] = position            # 1 is the biggest customer
+    return [entry for _, entry in section]
+
+
+def top_customers(sales, products, end, count=3):
+    """For each product, the customers with the most revenue in the last 12 months, biggest first."""
+    section = []
+    for p in products:
+        sums = {}
+        for row in sales:
+            if row[1] == p["code"] and row[0] > end-12:
+                sums.setdefault(row[2], []).append(row)
+        ranked = sorted(sums, key=lambda code: (-raw(sums[code])[1], code))[:count]
+        section.append({"code": p["code"], "name": p["name"],
+                        "customers": [{"customer": code, **pair(sums[code])} for code in ranked]})
     return section
 
 
@@ -167,7 +225,9 @@ def build_dana_evidence(payload, rows, root=ROOT):
                       "responseRate": show(p["response"], "rate"), "forecast": show(p["volume"], "kg")} for p in products],
         "years": years(sales, products),
         "months": months(sales, products),
+        "companyMonths": by_month(sales),
         "customers": customers(sales, products, end),
+        "topCustomers": top_customers(sales, products, end),
         "dashboard": dashboard(payload, products),
         "forecast": {"selected": info.get("selected"),
                      "testMonths": [month(month_index(info[key])) for key in ("start", "end")

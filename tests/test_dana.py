@@ -4,7 +4,7 @@ No test needs an API key, a database, the network or the anthropic package.
 """
 from collections import defaultdict
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 import json
 from pathlib import Path
 import re
@@ -84,6 +84,94 @@ class EvidenceTests(unittest.TestCase):
                 self.assertEqual(product["allMonths"]["kg"]["display"], cents(kg[key], " kg"))
                 self.assertEqual(product["last12Months"]["kg"]["display"], cents(recent[key], " kg"))
         self.assertEqual((EVIDENCE["meta"]["salesRows"]["display"], EVIDENCE["meta"]["customers"]), ("864", 8))
+
+    def test_totals_rankings_and_yearly_changes_match_the_sales_rows(self):
+        # Worked out again here, straight from the rows, without bonus/dana.py.
+        def kilos(value):
+            return f"{value.quantize(Decimal('0.01'), ROUND_HALF_UP):,} kg"
+        def money(value):
+            return f"CAD {value.quantize(Decimal('0.01'), ROUND_HALF_UP):,}"
+        def percent(value, signed):
+            rounded = value.quantize(Decimal("0.1"), ROUND_HALF_UP)
+            return ("-" if rounded < 0 else "+" if signed and rounded > 0 else "") + f"{abs(rounded):,}%"
+        def index(when):
+            return int(when[:4])*12 + int(when[5:])
+        last, year, month, recent, ever = index(PAYLOAD["asOf"]), {}, {}, {}, {}
+        for _, when, code, who, amount, price, _, _ in ROWS:
+            cells = [year.setdefault((group, when[:4]), [0, 0]) for group in ("company", code)]
+            cells += [month.setdefault((group, when), [0, 0]) for group in ("company", code)]
+            cells += [ever.setdefault((who, group), [0, 0]) for group in ("all", code)]
+            if last-12 < index(when) <= last:                          # the 12 months that end at the data date
+                cells += [recent.setdefault((who, group), [0, 0]) for group in ("all", code)]
+            for cell in cells:
+                cell[0] += amount
+                cell[1] += amount*price
+        # Years: every change in kg and revenue, for the company and for each product. The first year has none.
+        for position, entry in enumerate(EVIDENCE["years"]):
+            for group, item in [("company", entry["company"])] + [(p["code"], p) for p in entry["products"]]:
+                if position == 0:
+                    self.assertFalse({"kgChange", "revenueChange"} & set(item), group)
+                    continue
+                now, before = year[(group, entry["year"])], year[(group, str(int(entry["year"])-1))]
+                self.assertEqual((item["kgChange"]["display"], item["revenueChange"]["display"]),
+                                 (percent(100*(now[0]/before[0]-1), True), percent(100*(now[1]/before[1]-1), True)),
+                                 (group, entry["year"]))
+        self.assertEqual(EVIDENCE["years"][-1]["company"]["revenueChange"]["display"], "+10.7%")
+        # Months: all 36 for the company, and the best and worst month of the company and of each product.
+        for group, section in [("company", EVIDENCE["companyMonths"])] + [(p["code"], p) for p in EVIDENCE["months"]]:
+            mine = {when: cell for (owner, when), cell in month.items() if owner == group}
+            self.assertEqual([(e["month"]["exact"], e["kg"]["display"], e["revenue"]["display"], e["averagePrice"]["display"])
+                              for e in section["months"]],
+                             [(when, kilos(mine[when][0]), money(mine[when][1]), money(mine[when][1]/mine[when][0])+"/kg")
+                              for when in sorted(mine)])
+            best = max(sorted(mine), key=lambda when: mine[when][1])
+            worst = min(sorted(mine), key=lambda when: mine[when][1])
+            self.assertEqual((section["bestMonth"]["month"]["exact"], section["bestMonth"]["revenue"]["display"],
+                              section["worstMonth"]["month"]["exact"], section["worstMonth"]["revenue"]["display"]),
+                             (best, money(mine[best][1]), worst, money(mine[worst][1])), group)
+        # Customers: totals for the last 12 months and for all months, with rank and share, in total and by product.
+        people = sorted({who for who, group in ever if group == "all"})
+        ranked = sorted(people, key=lambda who: (-recent[(who, "all")][1], who))
+        total = sum(recent[(who, "all")][1] for who in people)
+        for entry in EVIDENCE["customers"]:
+            who = entry["customer"]
+            for group, item in [("all", entry)] + [(p["code"], p) for p in entry["products"]]:
+                self.assertEqual([item[span][key]["display"] for span in ("last12Months", "allMonths") for key in ("kg", "revenue")],
+                                 [kilos(recent[(who, group)][0]), money(recent[(who, group)][1]),
+                                  kilos(ever[(who, group)][0]), money(ever[(who, group)][1])], (who, group))
+            self.assertEqual(entry["rankByRevenueLast12Months"], ranked.index(who)+1)
+            self.assertEqual(entry["shareOfRevenueLast12Months"]["display"], percent(100*recent[(who, "all")][1]/total, False))
+        self.assertEqual(ranked[0], "C008")
+        for entry in EVIDENCE["topCustomers"]:
+            buyers = [who for who in people if (who, entry["code"]) in recent]
+            top = sorted(buyers, key=lambda who: (-recent[(who, entry["code"])][1], who))[:3]
+            self.assertEqual([(c["customer"], c["kg"]["display"], c["revenue"]["display"]) for c in entry["customers"]],
+                             [(who, kilos(recent[(who, entry["code"])][0]), money(recent[(who, entry["code"])][1])) for who in top])
+
+    def test_part_years_and_a_missing_product_do_not_break_the_evidence(self):
+        def earlier(when):                                             # the same month, six months earlier
+            months = int(when[:4])*12 + int(when[5:]) - 1 - 6
+            return f"{months//12}-{months%12+1:02}"
+        rows = [(key, earlier(when), *rest) for key, when, *rest in ROWS]
+        payload = dict(PAYLOAD, asOf=earlier(PAYLOAD["asOf"]), forecastMonth=earlier(PAYLOAD["forecastMonth"]))
+        evidence = dana.build_dana_evidence(payload, rows)
+        # Now 2022 and 2025 have six months each. Only a full year is compared, and only with a full year before it.
+        self.assertEqual({entry["year"]: "revenueChange" in entry["company"] for entry in evidence["years"]},
+                         {"2022": False, "2023": False, "2024": True, "2025": False})
+        # The last 12 months are the 12 that end at the data date (June 2025 here), not a calendar year.
+        mine = sum(row[4]*row[5] for row in rows if row[3] == "C008" and "2024-07" <= row[1] <= "2025-06")
+        biggest = next(entry for entry in evidence["customers"] if entry["customer"] == "C008")
+        self.assertEqual(biggest["last12Months"]["revenue"]["exact"], str(mine.quantize(Decimal("0.01"), ROUND_HALF_UP)))
+        # A product with no rows at all has no months, no best month and no top customers, and nothing stops.
+        without = dana.build_dana_evidence(PAYLOAD, [row for row in ROWS if row[2] != "PKG"])
+        packaging = next(product for product in without["months"] if product["code"] == "PKG")
+        self.assertEqual((packaging["months"], "bestMonth" in packaging), ([], False))
+        self.assertEqual(next(entry for entry in without["topCustomers"] if entry["code"] == "PKG")["customers"], [])
+        # Top customers are ranked by revenue, not by kg: the most kg at a very low price does not get a customer in.
+        cheap = [*ROWS, ("2025-12-BLK-cheap", "2025-12", "BLK", "C001", Decimal("100000"), Decimal("0.01"), Decimal("0.01"),
+                         Decimal("18000"))]
+        blocks = next(entry for entry in dana.build_dana_evidence(PAYLOAD, cheap)["topCustomers"] if entry["code"] == "BLK")
+        self.assertEqual([customer["customer"] for customer in blocks["customers"]], ["C008", "C007", "C006"])
 
     def test_customers_appear_only_as_synthetic_codes(self):
         self.assertTrue(all(re.fullmatch(r"C\d{3}", c["customer"]) for c in EVIDENCE["customers"]))
