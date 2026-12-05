@@ -4,6 +4,8 @@ The times below follow the brief: five minutes to present, then one for question
 
 Use this guide to prepare. While presenting, use a short cue card in your own words.
 
+After the presentation: the worksheet answers copied into this guide are the wording we presented on December 2. We revised some of them on December 3, and the report quotes the revised wording.
+
 ## Six-minute plan
 
 | Time | Speaker | What to cover | Have open |
@@ -19,9 +21,9 @@ Use this guide to prepare. While presenting, use a short cue card in your own wo
 
 Unless you time the tool, do not claim that it saves time. Its profit gains use made-up customer reactions, so do not claim proven profit.
 
-- The user: (write here)
-- The problem: (write here)
-- What the tool is worth to them: (write here)
+- The user: Dana is the sales manager at Meridian Foam. She has to decide whether raising a price will earn enough per kg to make up for the orders she might lose.
+- The problem: A higher price can look good on a quote, but if enough customers buy less, company profit can fall. Before Dana recommends a change, she needs to see both effects together.
+- What the tool is worth to them: In my walkthrough, I raised the blocks price to CAD 3.82 per kg. Projected monthly profit went up by CAD 908.37 even though projected sales fell by about 592 kg. Dana can see that tradeoff before she approves a quote. The actual customer reaction is still unknown.
 
 ## The diagram
 
@@ -78,39 +80,39 @@ Three things you may be asked about:
 
 Choose two or three, about the business, the data and the agents. Each of you presents one. If Claude or Codex suggested or built something first, say so. Then explain why you kept it or changed it.
 
-### Decision 1, presented by (write here)
+### Decision 1, presented by Loc
 
-- About the business, the data or the agents: (write here)
-- The options: (write here)
-- Our choice: (write here)
-- Why: (write here)
-- The file or log that shows it: (write here)
+- About the business, the data or the agents: The business
+- The options: We compared two ways Dana could review a price change: an equivalent spreadsheet and an interactive dashboard. Both could calculate the company totals.
+- Our choice: I’d put the dashboard in front of Dana and keep the spreadsheet as a check.
+- Why: What sold me was the reset. I could try blocks, add sheets, see the combined effect and get back to the original plan in one click. The spreadsheet has an advantage when someone wants to inspect individual cells. If managers kept opening Excel to understand what the dashboard was telling them, I’d rethink the layout.
+- The file or log that shows it: I’d open work/ACCEPTANCE.md at “Spreadsheet comparison.” It describes the steps in both tools and says the displayed totals matched. We didn’t time a person in that comparison, so I wouldn’t claim it proved the dashboard was faster.
 
-### Decision 2, presented by (write here)
+### Decision 2, presented by Paisley
 
-- About the business, the data or the agents: (write here)
-- The options: (write here)
-- Our choice: (write here)
-- Why: (write here)
-- The file or log that shows it: (write here)
+- About the business, the data or the agents: The data
+- The options: We could use the simpler seasonal baseline, or use seasonal regression if it made smaller errors on later months.
+- Our choice: The project used regression because its average error was about 167 kg, compared with about 263 kg for the baseline.
+- Why: Both were tested on the same later months. Regression takes more explaining, so I’d go back to the simpler method if it performed better the next time we tested them. This comparison helps us choose a volume forecast. How strongly customers react to a price change is still a separate assumption.
+- The file or log that shows it: I’d open work/ACCEPTANCE.md at “Forecast and robustness.” It gives the training cutoff, the evaluation months and both error figures in one paragraph.
 
-### Decision 3, presented by (write here), only if it fits in the time
+### Decision 3: not used (our worksheet says “Leave blanks”)
 
-- About the business, the data or the agents: (write here)
-- The options: (write here)
-- Our choice: (write here)
-- Why: (write here)
-- The file or log that shows it: (write here)
+- About the business, the data or the agents: not used
+- The options: not used
+- Our choice: not used
+- Why: not used
+- The file or log that shows it: not used
 
 ### A time we overruled an agent or caught its mistake
 
 Make this part of one of the decisions above, because there are only 90 seconds. The brief's timetable allows either one. The top level of its grading table says "overruled the agent".
 
-- Who tells it, and which decision it is part of: (write here)
-- What happened: (write here)
-- Who or what noticed it: (write here)
-- What we checked and what changed: (write here)
-- The file or log that shows it: (write here)
+- Who tells it, and which decision it is part of: Paisley, in Decision 2 (slide 4).
+- What happened: The specific claim I overruled was the agent’s statement that the model trained on July–December 2025. The project records show that training ended in June. The team used the next six months to see how well the model predicted sales it hadn’t seen. That’s why the presentation corrects the agent’s explanation (Loc’s note).
+- Who or what noticed it: “AI-assisted review flagged the dates: training ended June 2025. July–December was evaluation.” (slide 4)
+- What we checked and what changed: the three records on the next line. Nothing was retrained or edited; the presentation corrected the agent’s explanation. (Claude filled in this line from the project records.)
+- The file or log that shows it: `work/claude-run-evidence.json` line 31 (the agent’s sentence), `scripts/refresh_price_desk.py` lines 70-71 (`train = series[:30]`, the first 30 months), `work/ACCEPTANCE.md` line 28.
 
 ### Where to look for evidence
 
@@ -129,13 +131,13 @@ The advisor has no time of its own. If one of your decisions is about it, open `
 Make every change in the main project folder, not in an extracted copy. The next rebuild would leave out anything typed in the copy.
 
 - [ ] Fill in every "(write here)" above. Delete decision 3 if you don't use it.
-- [ ] If you keep the advisor, write your own decision under each proposal in `work/ADVISOR_DECISIONS.md`. All ten "Team decision" lines are blank.
+- [ ] If you keep the advisor, write your own decision under each proposal in `work/ADVISOR_DECISIONS.md`. On December 2 the team's worksheet answers were copied into all ten "Team decision" lines. On December 3, decisions 1, 6 and 8 were updated to our revised answers.
 - [ ] The brief says each member runs their own agent sessions. Check that both of you have, and never claim one that did not happen. A new session must not refresh the project's data.
 - [ ] Check every part of `work/diagram.png` against the project, and have it ready to open. Claude drafted it, and report section 3 shows it too. Keep any slides in a separate folder, because the ZIP takes only the files listed in `scripts/package_submission.py`.
 - [ ] Decide whether to use slides. The brief allows up to four, for the context and your design choices.
 - [ ] Read `work/claude-run-evidence.json` sentence by sentence and compare it with the run's own files before you show it.
 - [ ] Both of you can explain any file or rule in the project: what it does, why it is there, and what would break without it. If you keep the advisor, that includes its files.
-- [ ] Rehearse at least twice with a timer: five minutes to present and one for questions. Who rehearsed, how long it took, what went wrong and what you changed: (write here)
+- [ ] Rehearse at least twice with a timer: five minutes to present and one for questions. Who rehearsed, how long it took, what went wrong and what you changed: Paisley and I went through the slides and the Markdown (.md) files together. We also watched an AI-generated video that explained the project. What helped me most was quizzing each other for 2.5 hours rest and pause. We took turns picking a file and asking, “What does this file do? Why is it here? What would stop working if we left it out?” That gave us practice answering follow-up questions in our own words.
 - [ ] Loc's walkthrough of the dashboard is separate. Record its result in `work/ACCEPTANCE.md`.
 - [ ] When all your notes are in, rebuild the ZIP (HANDOFF.md, "Needs the team", step 4). Extract it to a new folder and open that folder in VS Code. If you add notes later, do this again. Never show Loc's main project folder, because it holds real secrets. The ZIP has no commit history, so open any commits on GitHub, signed out.
 - [ ] In the extracted folder, run both commands in step 6 and check their results.

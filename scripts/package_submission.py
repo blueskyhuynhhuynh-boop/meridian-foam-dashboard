@@ -5,7 +5,8 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN_IDS = ("20261129T225908-a40ec87f", "20261129T225909-1d57cae2", "20261129T230224-0162556f")
+RUN_IDS = ("20261129T225908-a40ec87f", "20261129T225909-1d57cae2", "20261129T230224-0162556f",
+           "20261202T195717-42328562", "20261202T201327-775d27ea")
 PROJECT_FILES = (
     ".gitattributes", ".gitignore", ".mcp.json", ".env.example",
     ".streamlit/secrets.toml.example", "requirements.txt", "bonus/README.md",
@@ -20,6 +21,7 @@ PROJECT_FILES = (
     "data/raw/planted-instruction.csv",
     "work/ACCEPTANCE.md", "work/PRESENTATION.md", "work/design-comparison.xlsx", "work/mcp-evidence.json",
     "work/mcp-dashboard.png", "work/pages-verification.json", "work/streamlit-verification.json", "work/streamlit-live.png", "work/diagram.png",
+    "work/leadership-view-practice.png",
     # Pricing advisor add-on.
     ".claude/agents/price-advisor.md", ".claude/commands/ask-advisor.md",
     "bonus/advisor.py", "bonus/advisor_persona.md", "bonus/advisor_chat.py", "bonus/pages/1_Advisor.py",

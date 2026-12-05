@@ -2,7 +2,7 @@
 
 Proposed by the AI assistant on 2026-11-30. The team confirms or overrules each one.
 
-On 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals and the question of whether the advisor goes into the submission. The owner gave no reasons. The AI assistant recorded that under each proposal. The message came after the build, and before the live run and the merge. Some text was written or changed after it, in these places: the last point of section 6, how the choice came about and the change note in section 7, the evidence in section 8, the evidence, known gaps and change note in section 9, and the evidence in section 10. The second team member's decision is not recorded. Each "Team decision" line is blank: the two students write it in their own words, and can confirm, change or overrule the proposal. Each entry gives the options, the proposal that was built, why, and the evidence. Figures come from the active synthetic run 20261129T230852-aca4484f.
+On 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals and the question of whether the advisor goes into the submission. The owner gave no reasons. The AI assistant recorded that under each proposal. The message came after the build, and before the live run and the merge. Some text was written or changed after it, in these places: the last point of section 6, how the choice came about and the change note in section 7, the evidence in section 8, the evidence, known gaps and change note in section 9, and the evidence in section 10. The second team member's decision is not recorded. Each "Team decision" line holds the two students’ own words, copied exactly from our worksheet, and can confirm, change or overrule the proposal. Each entry gives the options, the proposal that was built, why, and the evidence. Figures come from the active synthetic run 20261129T230852-aca4484f.
 
 ## 1. Who does the arithmetic
 
@@ -13,7 +13,7 @@ On 2026-11-30 the project owner wrote "I approved" in one chat message that cove
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals. The owner gave no reasons. The second team member's decision is not recorded.
 
-Team decision:
+Team decision (our worksheet, December 3): Keep what is built. I chose to let code calculate profit and let the advisor explain it. If Dana asks the same question twice with the same inputs, she should get the same figures. bonus/advisor.py calculates the evidence, and scripts/check_advice.py independently checks the profit changes.
 
 ## 2. Which price moves are compared
 
@@ -24,7 +24,7 @@ Team decision:
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals. The owner gave no reasons. The second team member's decision is not recorded.
 
-Team decision:
+Team decision (our worksheet, December 2): Keep what is built. I’d start with 5% and 10% increases and cuts so Dana has a short list to compare. I’d keep the custom option because a customer might ask for a specific price that falls between those steps.
 
 ## 3. How uncertainty is shown
 
@@ -35,7 +35,7 @@ Team decision:
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals. The owner gave no reasons. The second team member's decision is not recorded.
 
-Team decision:
+Team decision (our worksheet, December 2): Keep what is built. The first thing I’d ask about a price increase is, “What if we lose more orders than we expect?” Showing a weaker, expected and stronger customer reaction lets Dana see whether the increase still pays.
 
 ## 4. How the moves are ranked
 
@@ -46,7 +46,7 @@ Team decision:
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals. The owner gave no reasons. The second team member's decision is not recorded.
 
-Team decision:
+Team decision (our worksheet, December 2): Keep what is built. I’d put a move above keeping today’s price when it improves profit in all three cases. The sheets example sold me on that rule. A 10% increase looks good at first, but it loses money if customers cut back more sharply.
 
 ## 5. What counts as a number in an answer
 
@@ -60,7 +60,7 @@ Team decision:
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals. The owner gave no reasons. The second team member's decision is not recorded.
 
-Team decision:
+Team decision (our worksheet, December 2): Keep what is built. If the advisor quotes a price, a percentage or a weight, I want to be able to find that figure in the run. I’d still check the product name myself. A real number from the sheets row can still be wrong in a sentence about blocks.
 
 ## 6. Who checks an answer
 
@@ -73,7 +73,7 @@ Team decision:
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals. The owner gave no reasons. The second team member's decision is not recorded.
 
-Team decision:
+Team decision (our worksheet, December 3): Keep what is built. The saved Claude Code run recomputed 36 profit changes and matched 42 figures in the written answer. Source: work/advisor-run-evidence.json.
 
 ## 7. Persona and voice
 
@@ -86,7 +86,7 @@ Team decision:
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals. The owner gave no reasons. The second team member's decision is not recorded.
 
-Team decision:
+Team decision (our worksheet, December 2): Keep what is built. I want advice I could use in a sales meeting. Tell me what price move to consider, what could go wrong, and what I should check next. The advisor should be clear that it’s AI.
 
 ## 8. Where the advisor runs
 
@@ -98,7 +98,7 @@ Team decision:
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals. The owner gave no reasons. The second team member's decision is not recorded.
 
-Team decision:
+Team decision (our worksheet, December 3): Keep what is built. I’d keep both versions. Our team can inspect the saved question, evidence, answer, and review in Claude Code. Dana can open the Streamlit Advisor page and read the ranked price moves without an access code. The chat asks for a code. The Streamlit page is in bonus/pages/1_Advisor.py.
 
 ## 9. How secrets are entered
 
@@ -111,7 +111,7 @@ Team decision:
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals. The owner gave no reasons. The second team member's decision is not recorded.
 
-Team decision:
+Team decision (our worksheet, December 2): Keep what is built. I’d type credentials directly into the helper. It tells me when an entry was received without showing the value, and it checks that Git ignores the files where the values are stored.
 
 ## 10. Scope and release
 
@@ -122,4 +122,4 @@ Team decision:
 
 Owner's approval, recorded by the AI assistant: on 2026-11-30 the project owner wrote "I approved" in one chat message that covered all ten proposals and whether the advisor goes into the submission, gave no reasons, and told the assistant to carry on with the tasks that did not need the owner's input. The live run passed its review after that message, the same day. The assistant then merged the branch into `main` through pull request 1. The proposal's second condition, that both students can explain every advisor file, was not checked before the merge and is still open. The second team member's decision is not recorded. The team can still choose (b) or (c). Taking the advisor out of `main` again takes one new commit made with `git revert -m 1 74280cd`. HANDOFF.md lists what else that commit needs, under "Needs the team". No history has to be rewritten.
 
-Team decision:
+Team decision (our worksheet, December 2): Keep it. I chose to keep the advisor because it helps Dana decide when to leave a price alone. What convinced me was the EPS sheets example. A 10% price increase looks profitable under our usual demand assumption, but if customers cut their orders more sharply, keeping the current price earns more. That matters to me because we don’t have competitor quotes to tell us how customers will react. Paisley and I walked through every advisor file and confirmed we can each explain what it does

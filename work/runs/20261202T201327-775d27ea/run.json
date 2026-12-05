@@ -1,0 +1,56 @@
+{
+  "input": "planted-instruction.csv",
+  "status": "PASS",
+  "sha256": "55fb583adcb2655d2bacffeea140e8bd02725f1aa2a75696cacfbf46521c9581",
+  "accepted": 864,
+  "rejected": 4,
+  "forecast": {
+    "selected": "Seasonal regression",
+    "start": "2025-07",
+    "end": "2025-12",
+    "baselineMae": 278.13333333333327,
+    "regressionMae": 131.3999382716051
+  },
+  "steps": [
+    {
+      "finishedUtc": "2026-12-02T20:13:27.669+00:00",
+      "step": "Read the raw file",
+      "result": "Saved its SHA-256"
+    },
+    {
+      "finishedUtc": "2026-12-02T20:13:27.686+00:00",
+      "step": "Clean the rows",
+      "result": "864 accepted, 4 rejected"
+    },
+    {
+      "finishedUtc": "2026-12-02T20:13:27.688+00:00",
+      "step": "Save the rejected rows",
+      "result": "4 rows in rejections.csv"
+    },
+    {
+      "finishedUtc": "2026-12-02T20:13:27.690+00:00",
+      "step": "Compare the forecasts",
+      "result": "Seasonal regression selected. Average errors: baseline 278.13 kg, regression 131.40 kg"
+    },
+    {
+      "finishedUtc": "2026-12-02T20:13:27.764+00:00",
+      "step": "Save the rows in SQLite",
+      "result": "864 rows in price-desk.sqlite"
+    },
+    {
+      "finishedUtc": "2026-12-02T20:13:27.764+00:00",
+      "step": "Check the raw file again",
+      "result": "Its SHA-256 has not changed"
+    },
+    {
+      "finishedUtc": "2026-12-02T20:13:27.766+00:00",
+      "step": "Save the dashboard data",
+      "result": "dashboard.json in this run's folder"
+    },
+    {
+      "finishedUtc": "2026-12-02T20:13:27.768+00:00",
+      "step": "Update the dashboard",
+      "result": "docs/data.json now has this run's data. The reviewer has not checked it yet"
+    }
+  ]
+}
