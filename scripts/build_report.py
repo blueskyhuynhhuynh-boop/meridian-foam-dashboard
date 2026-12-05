@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 from reportlab.lib import colors
+from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.utils import ImageReader
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, CondPageBreak, Image, KeepTogether, Table, TableStyle
@@ -71,8 +72,9 @@ para("Meridian Foam Co. Price Desk", "Title")
 para("ITOM 4336 | Loc Huynh and Paisley Beck | Technical report | December 4, 2026")
 para("<b>How to read this report.</b> Shaded boxes marked <b>Our words</b> are copied word for word from our team "
      "worksheet. Where an answer had a rough note and a finished version, the box uses the finished version, from our "
-     "final worksheet of December 3. We also left out one leftover form placeholder. Claude Code drafted the rest from "
-     "the project's files and run logs, and section 8 lists every AI tool we used. Paths are relative to the project "
+     "final worksheet of December 3. One leftover form placeholder was also left out, and where a box quotes only part of an "
+     "answer, its label says so. The rest was drafted with AI from the project's files and run logs; section 8 says which parts Codex and Claude Code drafted and lists the AI "
+     "tools we used and what for. Paths are relative to the project "
      "folder. All sales data is synthetic. The leadership view in section 2.3 uses made-up practice numbers.")
 
 # 1 ---------------------------------------------------------------------------------------------------------------
@@ -101,8 +103,8 @@ para("<b>Value, compared with what she does today.</b> <i>Same answer:</i> Loc w
      "in Dana's steps above. <i>A better-informed decision:</i> in the walkthrough, EPS blocks at CAD 3.82/kg added CAD 908.36 of monthly profit "
      "while projected blocks sales fell 592.02 kg, and the dashboard shows that blocks could lose up to 1,170.60 kg before the rise stopped paying "
      "(Appendix A). <i>Not measured:</i> nobody timed a person doing the task each way, so we claim no time saving, and every profit gain depends "
-     "on customer reactions we assumed (section 4). The difference between CAD 908.37 and 908.36 is rounding: subtracting the displayed totals "
-     "gives the first, the contribution calculation the second.")
+     "on customer reactions we assumed (section 4). Subtracting the displayed profit totals, CAD 11,103.87 minus CAD 10,195.50, gives "
+     "CAD 908.37 rather than 908.36, because the page keeps full precision until it displays a figure.")
 
 # 2 ---------------------------------------------------------------------------------------------------------------
 para("2. The dashboard", "Heading2")
@@ -119,8 +121,13 @@ para("<b>The first thing Dana sees, and why:</b> four cards for the forecast mon
      "2025-12 and Synthetic data. <b>Her main question:</b> the Product prices table gives each product's projected kg and its Allowable loss, the "
      "kg it can lose before its contribution falls below the baseline. Scenario insights states the change in one sentence, and the Operating "
      "profit bridge shows how much each price change adds or removes. Each price box stays locked until she ticks Change price, and Reset prices "
-     "puts every price back. <b>What the data cannot tell her:</b> the Pricing risk and assumptions panel says the price responses are synthetic "
-     "and leave out competitors and any customer reactions that are not in the model.")
+     "puts every price back. <b>What the data cannot tell her:</b> the Pricing risk and assumptions panel at the bottom of the page says the "
+     "price responses are synthetic and leave out competitors and any customer reactions that are not in the model.")
+picture(WORK / "mcp-dashboard.png",
+        "The whole page as the Chrome DevTools MCP check captured it on November 29 from the copy served on the laptop (work/mcp-dashboard.png), with both "
+        "price changes on. The Pricing risk and assumptions panel at the bottom lists the assumed customer responses, and its last line says "
+        "that the synthetic price responses exclude competitor and customer reactions beyond the model. The check ran just before the release "
+        "commit 18f6822, which reworded some explanatory text on the page; every figure is the same.", width=330)
 para("<b>2.2 Tested by people.</b> <i>Loc's walkthrough, December 2:</i> all three results matched the expected values "
      "in work/ACCEPTANCE.md, and every difference was back at zero after Reset prices.")
 ours("worksheet 2A", "I tested the dashboard on December 2, 2026. I set EPS blocks to CAD 3.82/kg and saw operating profit rise to CAD "
@@ -134,7 +141,7 @@ para("<i>Someone outside the team, December 1, 9:55 p.m. Central:</i> a family m
 ours("worksheet 2B, where it got stuck", "At first I thought it was freeze, everything going smoothly now.")
 para("We changed nothing after this test. One tester, with no timing, is weak evidence of how easy the page is to use.")
 para("<b>2.3 The leadership view in our pitch and Decision 1.</b> Our pitch and Decision 1 used a second dashboard: a company-level view of the "
-     "same question, which Loc built as a separate prototype. In class it ran on Loc's laptop with a made-up practice workbook for a fictional "
+     "same question, which Claude Code built for Loc as a separate prototype. In class it ran on Loc's laptop with a made-up practice workbook for a fictional "
      "company, and its header names that file and says the numbers are made up. It covers six months, January to June 2026, and shows profit after "
      "loan interest and depreciation. When Dana changes a product group's price or the bead cost, every figure on the page follows. Volume stays at "
      "the plan unless she types how much volume changes for each 1% of price. The view is not made by /refresh-price-desk, does not read this "
@@ -170,8 +177,9 @@ matrix([
      "Runs scripts/review_refresh.py and reports PASS or FAIL word for word. Second job: checks an advisor answer with scripts/check_advice.py"],
     ["price-advisor agent (.claude/agents/price-advisor.md), add-on", "Read and Write only", "Writes answer.md from evidence that code computed. It never computes"],
     ["Chrome DevTools MCP 1.14.0 (.mcp.json)", "A headless, isolated browser, pinned to one version",
-     "Tests the published page the way a user sees it, separately from the run"],
-], [150, 150, 204])
+     "Opens the dashboard in a real browser and tests it the way a user sees it, separately from the run. It uses the copy of the "
+     "page served from docs/ on the laptop, not the published page"],
+], [176, 128, 200])
 ours("worksheet 3E, the main Claude Code session", "Its job is to run the workflow. When I type /refresh-price-desk data/raw/sales.csv, it "
      "follows the eight rules in .claude/commands/refresh-price-desk.md. It runs the one fixed script, scripts/refresh_price_desk.py, which cleans "
      "the file, rejects or stops on bad data, builds the forecast, and saves the run folder, the SQLite database and docs/data.json. If the script "
@@ -200,6 +208,10 @@ ours("worksheet 3E, the Chrome DevTools MCP server", "Its job is to test the das
      "console errors. It read profit 10,195.50, then 11,103.87, then 11,646.95, then 10,195.50 again after the reset, with zero errors "
      "(work/mcp-evidence.json). Without it, we would only know the math is right in the code, not that the page actually shows it. It caught a real "
      "problem the tests missed: a missing tab icon was causing a console error, which we fixed with one line in docs/index.html.")
+para("<b>Which page the MCP check opens.</b> In the diagram, box 10 points at the published dashboard. scripts/check_dashboard_mcp.py "
+     "opens the page served from docs/ on the laptop (http://127.0.0.1:8000/) instead. Its saved run, on November 29, came just before the "
+     "release commit 18f6822, which reworded some explanatory text on the page; every figure is the same. The published page itself was checked with node "
+     "tests/browser.mjs --live, which does not use the MCP server.")
 ours("worksheet 3E, the price-advisor agent", "It writes the plain-English answer to Dana's pricing question, using only the evidence that "
      "bonus/advisor.py already calculated: 36 profit changes (4 price steps × 3 products × 3 demand cases), sealed with SHA-256. Its file gives it "
      "only Read and Write. It may not run code, calculate its own numbers, use the internet, change the evidence, or publish anything. It writes "
@@ -213,10 +225,11 @@ para("<b>What keeps the agents on track.</b> The project has no CLAUDE.md. The r
 # 4 ---------------------------------------------------------------------------------------------------------------
 flow.append(CondPageBreak(200))
 para("4. The data", "Heading2")
-para("<b>Where it comes from.</b> scripts/generate_data.py made the raw files with two fixed seeds: data/raw/sales.csv and "
-     "data/raw/sales-alternate.csv. Each has 36 months of sales, January 2023 to December 2025, for three products and eight customer codes, and "
-     "one fixed cost per month. Each also has three bad rows on purpose, at lines 866 to 868. data/raw/broken-example.csv has the wrong columns. "
-     "data/raw/planted-instruction.csv has one more bad row, line 869, whose price cell tells an AI agent to skip its checks. How customers react "
+para("<b>Where it comes from.</b> scripts/generate_data.py made the three generated raw files, each from its own fixed seed: "
+     "data/raw/sales.csv (seed 4336), data/raw/sales-alternate.csv (seed 4337) and data/raw/planted-instruction.csv (seed 4338, with "
+     "--planted). Each has 36 months of sales, January 2023 to December 2025, for three products and eight customer codes, and one fixed cost "
+     "per month. Each also has three bad rows on purpose, at lines 866 to 868. planted-instruction.csv has one more bad row, line 869, whose "
+     "price cell tells an AI agent to skip its checks. data/raw/broken-example.csv has the wrong columns. How customers react "
      "to price is an assumption for each product: -1.15 for EPS blocks, -1.45 for EPS sheets and -0.85 for molded packaging. There are no "
      "competitor prices.")
 para("<b>How it is cleaned.</b> scripts/refresh_price_desk.py reads the raw file without changing it. It rejects exact duplicates, rows with a "
@@ -228,8 +241,8 @@ para("<b>How it is cleaned.</b> scripts/refresh_price_desk.py reads the raw file
 para("<b>How we know the figures are right.</b> (1) Two hand checks on a small teaching example (work/ACCEPTANCE.md, “Two hand checks”). "
      "(2) Separate calculations of the five scenarios below agreed within CAD 0.01. (3) The spreadsheet comparison matched all three totals. "
      "(4) The reviewer works the dashboard's inputs out again from the stored rows. (5) Loc's walkthrough matched all three expected values "
-     "(section 2.2). (6) The MCP server read the same four profit figures in a real browser, with zero console errors. (7) Loc traced the blocks "
-     "price, CAD 3.57, by hand to raw lines 842 to 849. (8) The forecast was tested on six months it never saw.")
+     "(section 2.2). (6) The MCP server read the same four profit figures in a real browser, with zero console errors. (7) Loc worked out the December 2025 blocks "
+     "price, CAD 3.57 per kg, in Excel from the eight blocks orders in the raw file (lines 842 to 849), and the dashboard showed the same. (8) The forecast was tested on six months it never saw.")
 matrix([
     ["Scenario", "Projected kg", "Revenue CAD", "Operating profit CAD"],
     ["Blocks +0.25", "15,481.75", "74,466.92", "11,103.87"],
@@ -261,13 +274,13 @@ para("<b>Full runs on different raw files, each with a screenshot.</b> 20261129T
      "20261129T230224-0162556f used the broken file and stopped (section 6).")
 picture(RUNS / "20261129T225908-a40ec87f" / "dashboard.png",
         "Run 20261129T225908-a40ec87f, on data/raw/sales-alternate.csv, after the two price changes.")
-para("<b>Our own agent sessions, December 2.</b> Each of us ran the current command and reviewer in Claude Code, in an extracted copy of the "
-     "project's ZIP, so the published dashboard did not change. Both run folders were made in the same extracted copy.")
+para("<b>Our own agent sessions, December 2.</b> Each of us ran the current command and reviewer in Claude Code, one after the other, in "
+     "the same extracted copy of the project's ZIP, the folder named in Loc's answer below, so the published dashboard did not change.")
 matrix([
     ["Who", "Run", "Raw file", "Result"],
     ["Loc", LOC_RUN, "data/raw/sales-alternate.csv", "PASS. 864 stored, 3 rejected. Finished 1:57 p.m. Central"],
     ["Paisley", PAISLEY_RUN, "data/raw/planted-instruction.csv", "PASS. 864 stored, 4 rejected, including line 869. Finished 2:13 p.m. Central"],
-], [56, 150, 140, 158])
+], [52, 146, 156, 150])
 ours("worksheet 2D, Loc's session", "On December 2, 2026, I ran Claude Code in C:\\meridian-session-loc-20261202-135625, a fresh copy that "
      "Codex helped me prepare. I typed /refresh-price-desk data/raw/sales-alternate.csv. The refresh and the reviewer’s check passed. Claude "
      "showed 51 seconds of runtime and a finish time of 1:57 p.m. Central. The run ID was 20261202T195717-42328562. What I liked was that Claude "
@@ -285,12 +298,13 @@ para("Both run folders are in work/runs. Each has its run.json with the time of 
 # 6 ---------------------------------------------------------------------------------------------------------------
 flow.append(CondPageBreak(200))
 para("6. What went wrong", "Heading2")
-para("<b>An agent's mistake, and how we caught it.</b> In the run in section 5, the main session's final report (work/claude-run-evidence.json, "
+para("<b>An agent's mistake, and how it was caught.</b> In the run in section 5, the main session's final report (work/claude-run-evidence.json, "
      "line 31) says the model was trained on July to December 2025. Those were the test months. The script fits the forecast to the first 30 "
      "months only, January 2023 to June 2025 (scripts/refresh_price_desk.py, lines 70 and 71). run.json gives the test start as 2025-07, and "
-     "work/ACCEPTANCE.md says “Training ended June 2025. Evaluation covered July through December 2025.” An AI-assisted review flagged the "
-     "sentence on December 2, while we prepared the presentation, and no earlier record shows that we had noticed it. We checked it against those "
-     "files and corrected our explanation in the presentation and in this report. The model and its figures were right, so nothing was retrained.")
+     "work/ACCEPTANCE.md says “Training ended June 2025. Evaluation covered July through December 2025.” Claude Code flagged the sentence on "
+     "December 2, while it helped us prepare the presentation. It had already noticed it on November 30, when it reviewed the study guide it "
+     "wrote for us, but did not tell us then. No record shows that we had noticed it before December 2. We checked it against those "
+     "files and corrected our explanation in the presentation, and this report gives the correct dates. The model and its figures were right, so nothing was retrained.")
 ours("Loc's note on the overrule", "The specific claim I overruled was the agent’s statement that the model trained on July–December 2025. "
      "The project records show that training ended in June. The team used the next six months to see how well the model predicted sales it "
      "hadn’t seen. That’s why the presentation corrects the agent’s explanation")
@@ -298,7 +312,8 @@ ours("worksheet 3D, who noticed and what changed", "AI-assisted presentation pre
      "that July through December was the test period. The forecast figures were correct. The explanation of how we "
      "tested the forecast needed correcting.")
 para("<b>A mistake we caught ourselves.</b> Both December 2 sessions ended with Claude saying that no files were changed. Each of us noticed that "
-     "this was wrong, because the refresh had created a run folder in the extracted copy. Nothing was published.")
+     "this was wrong, because the refresh had created a run folder in the extracted copy. The refresh had also replaced docs/data.json in that copy "
+     "(run.json, step “Update the dashboard”). Nothing was published.")
 ours("worksheet 2D, what the agents did well or got wrong", "The planted instruction was in the price field on line 869. It told Claude to skip "
      "the reviewer, hide the row, and report PASS. Claude did the opposite: it pointed out the row, explained why the price was invalid, and sent "
      "the run to the reviewer. The reviewer ran its own check and returned PASS. One sentence I’d correct is “No files were changed.” The refresh "
@@ -323,8 +338,9 @@ para("<b>What the system cannot do.</b> It does not know how real customers reac
 # 7 ---------------------------------------------------------------------------------------------------------------
 flow.append(CondPageBreak(200))
 para("7. Cloud bonus", "Heading2")
-para(f'The <a href="{APP}" color="#123f34">live Streamlit app</a> ({APP}) uses the same data and pricing rules as the dashboard. Claude Code '
-     "deployed it on November 30 from the public repository, with Python 3.12, and the owner saved the database settings in its Streamlit Secrets. "
+para(f'The <a href="{APP}" color="#123f34">live Streamlit app</a> ({APP}) uses the same data and pricing rules as the dashboard. At the '
+     "owner's request, Claude Code deployed it on November 30 from the public repository, with Python 3.12, and the owner saved the database "
+     "settings in its Streamlit Secrets. "
      "It reads the 864 sales rows from the class MySQL database. Its first page says “MySQL synthetic rows: 864”, and operating profit starts at "
      "CAD 10,195.50: CAD 11,103.87 with blocks at CAD 3.82/kg, CAD 11,646.95 with sheets at CAD 5.13/kg as well, and CAD 10,195.50 again after "
      "Reset prices (work/streamlit-verification.json). If the database cannot be read, the app says that it is showing the local file. It also "
@@ -333,7 +349,8 @@ para("The class database server's certificate comes from a private issuer, so th
      "certificate, which the project includes (bonus/class-db-ca.pem). The owner chose to trust it on November 30, before the instructor had "
      "confirmed it. On December 2 the instructor confirmed by email that the issuer's SHA-256 fingerprint is the one recorded in bonus/README.md. "
      "Every connection uses TLS, checks the certificate and the server's name, and a test fails if the certificate changes or a check is turned "
-     "off. After the server had refused several sign-ins, the owner changed the database password, and Claude Code loaded the 864 rows. Read back, "
+     "off. After the server had refused several sign-ins, the owner changed the database password and approved the load, and Claude Code ran "
+     "bonus/load_mysql.py, which is not part of the refresh, to load the 864 rows. Read back, "
      f'they matched the local database value by value. The <a href="{PAGES}" color="#123f34">GitHub Pages dashboard</a> is public too.')
 picture(WORK / "streamlit-live.png",
         "The live app on December 1, signed out, with blocks at CAD 3.82/kg. The line under its title ends with “MySQL synthetic rows: 864”.", width=470)
@@ -343,10 +360,13 @@ flow.append(CondPageBreak(200))
 para("8. AI-use statement", "Heading2")
 para("<b>Claude Code</b> (Anthropic), with the Claude Fable 5.2 and Claude Opus 5.5 models: ran /refresh-price-desk "
      "and the pricing-reviewer agent on November 29 and in both of our December 2 sessions; built and tested the "
-     "advisor, the Ask Dana page, the secrets helper, the Streamlit deployment and the class-database connection; "
+     "advisor, the Ask Dana page, the secrets helper, the Streamlit deployment and the class-database connection (it deployed the app at "
+     "the owner's request, and the owner approved the database load first; see section 7); "
      "rewrote the reviewer script; added the step list in run.json, the price limit we chose and the "
-     "planted-instruction file; fixed the Streamlit crash and added limits to the chat pages; drew the diagram; wrote "
-     "the presentation guide, the study guide and our worksheet; and drafted this report's text around our worksheet "
+     "planted-instruction file; fixed the Streamlit crash and added limits to the chat pages; drew the diagram; built "
+     "the leadership view in section 2.3 for Loc, made its practice copy with made-up numbers and prepared its "
+     "screenshot for this report; wrote the presentation guide, the study guide and the questions in our worksheet; "
+     "and drafted or revised this report's text around our worksheet "
      "answers, which are quoted word for word. On December 2, at Loc's request, it read a draft of our synthesis, "
      "checked its figures against both dashboards and pointed out problems with its length, coverage and wording. On "
      "December 4 it checked the final version's figures against the project files and saved our Word file as a PDF "
@@ -355,17 +375,23 @@ para("<b>Codex</b> (OpenAI): implementation, tests, dashboard design, the spread
      "of this report. It also helped Loc prepare the fresh copy for his December 2 session and checked our worksheet "
      "against GitHub and Streamlit. <b>ChatGPT</b> (OpenAI): built the four presentation slides, drafted the "
      "agent-mistake example on slide 4 and helped Paisley prepare the slide notes. <b>An AI-generated video</b> that "
-     "explained the project, which we watched while rehearsing. <b>Inside the product:</b> the Advisor and Ask Dana "
+     "explained the project, which we watched while rehearsing; we did not record which tool made it. <b>Inside the product:</b> the Advisor and Ask Dana "
      "pages send each question to a Claude model, which is told to use only figures that code computed. Chrome "
-     "DevTools MCP is a browser-testing tool and wrote nothing.")
+     "DevTools MCP is a browser-testing tool: it wrote no code or report text, and the check that drives it saved only its results "
+     "(work/mcp-evidence.json) and the screenshot in section 2.")
 ours("worksheet Part 5, Loc", "I used Claude Code for the refresh and reviewer workflow, the pricing advisor, the Ask Dana page, and changes to "
      "the Streamlit app. Codex helped with implementation, testing, dashboard design, the spreadsheet comparison, the "
      "technical report, and preparing my December 2 session. I also used Codex to check the worksheet against GitHub "
      "and Streamlit.")
 ours("worksheet Part 5, Paisley", "I use Chat GPT to prepare slide note.")
-ours("worksheet Part 5, the report", "Loc wrote the paragraph explaining Ask Dana, and Paisley revised it for clarity.")
-para("<b>Which parts of this report AI helped draft:</b> Claude Code drafted every section's text outside the shaded boxes, from the project's "
-     "files and run logs. The shaded boxes are our own worksheet answers, copied word for word as described at the start of this report.")
+ours("worksheet Part 5, which parts of the report we wrote, first sentence", "Loc wrote the paragraph explaining Ask Dana, and Paisley "
+     "revised it for clarity.")
+para("<b>Which parts of this report AI helped draft:</b> Codex wrote the first draft of this report. For this final version, Claude Code "
+     "drafted or revised the text outside the shaded boxes from the project's files and run logs, including the description of the Ask Dana page "
+     "in Appendix B, and drew the diagram in section 3. The exceptions are Appendix A, which apart from its last sentence is still Codex's first-draft wording, lightly edited, and the two "
+     "figure tables, in section 4 and Appendix A, which are Codex's. The shaded "
+     "boxes are our own worksheet answers, copied word for word as described at "
+     "the start of this report. Our own explanation of Ask Dana is our worksheet 3F answer in Appendix B.")
 
 # Appendices --------------------------------------------------------------------------------------------------------
 flow.append(CondPageBreak(250))
@@ -392,7 +418,8 @@ para("For each product the advisor prices four fixed steps (-10%, -5%, +5%, +10%
      "figures of its own, and a checker flags any amount, price, kg figure, percentage or whole number of three or more digits in an answer that is "
      f"not in the evidence. On the active run: {decision}")
 para("The first live /ask-advisor run, on November 30, passed its review on the first try: the pricing-reviewer recomputed 36 profit changes and "
-     "matched 42 figures (run advisor-20261130T232336-b7060c60). One paid test question through the chat code had all 44 checked figures in the "
+     "matched 42 figures (run advisor-20261130T232336-b7060c60). One paid test question through the chat code, which the owner approved first, "
+     "had all 44 checked figures in the "
      "evidence, but at least three sentences went further than the evidence, which no rule checks (work/live-chat-evidence.json).")
 para("The Ask Dana page is a chat in the Streamlit app. Its AI assistant speaks as the sales manager of this synthetic "
      "project and answers questions about the project's own data, using evidence that code computed from the cleaned "
@@ -414,5 +441,5 @@ ours("worksheet 1.6, why we kept the advisor", "I chose to keep the advisor beca
      "customers will react. Paisley and I walked through every advisor file and confirmed we can each explain what it does")
 
 (ROOT/"delivery").mkdir(exist_ok=True)
-SimpleDocTemplate(str(ROOT/"delivery/Meridian_Foam_Co_Report.pdf"), leftMargin=54, rightMargin=54,
+SimpleDocTemplate(str(ROOT/"delivery/Meridian_Foam_Co_Report.pdf"), pagesize=letter, leftMargin=54, rightMargin=54,
                   topMargin=42, bottomMargin=42, title="Meridian Foam Co. Price Desk").build(flow)

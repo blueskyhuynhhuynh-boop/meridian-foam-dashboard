@@ -4,7 +4,7 @@ The times below follow the brief: five minutes to present, then one for question
 
 Use this guide to prepare. While presenting, use a short cue card in your own words.
 
-After the presentation: the worksheet answers copied into this guide are the wording we presented on December 2. We revised some of them on December 3, and the report quotes the revised wording.
+After the presentation: Claude Code wrote this guide before the team presented on December 2. Afterwards, the team's December 2 worksheet answers were copied into its blanks, with one line marked as filled in by Claude from the project records, and the checklist's "Team decision" and rehearsal items were updated; the rest of the checklist is kept as it was. In class, the team's pitch (slide 1) and Decision 1 (slide 3) used the separate leadership view with made-up practice numbers instead of the class-dashboard figures below (report, section 2.3). The team revised some answers on December 3, and the report quotes the revised wording.
 
 ## Six-minute plan
 
@@ -74,7 +74,7 @@ Three things you may be asked about:
 
 - The project has no `CLAUDE.md`. Its rules for the agents are in `.claude/commands`, `.claude/agents` and, for the advisor, `bonus/advisor_persona.md`.
 - Some files changed after this run. `.claude/agents/pricing-reviewer.md` got its second job, checking advisor answers, on November 30. On December 1 that file and the command file got new rules, `scripts/review_refresh.py` was rewritten, and `scripts/refresh_price_desk.py` began listing its finished steps in `run.json`. The run used the earlier versions.
-- Report section 5 describes the run above. The picture in report section 2 is from the earlier run `20261129T225909-1d57cae2`, which used the same raw file. The agent log covers only the run above.
+- Report section 5 describes the run above. The first picture in report section 2 is from the earlier run `20261129T225909-1d57cae2`, which used the same raw file; the second is the Chrome DevTools MCP check's screenshot of the copy served on the laptop. The agent log covers only the run above.
 
 ## Your decisions
 
@@ -96,7 +96,7 @@ Choose two or three, about the business, the data and the agents. Each of you pr
 - Why: Both were tested on the same later months. Regression takes more explaining, so I’d go back to the simpler method if it performed better the next time we tested them. This comparison helps us choose a volume forecast. How strongly customers react to a price change is still a separate assumption.
 - The file or log that shows it: I’d open work/ACCEPTANCE.md at “Forecast and robustness.” It gives the training cutoff, the evaluation months and both error figures in one paragraph.
 
-### Decision 3: not used (our worksheet says “Leave blanks”)
+### Decision 3: not used (the team's worksheet says “Leave blanks”)
 
 - About the business, the data or the agents: not used
 - The options: not used
@@ -131,7 +131,7 @@ The advisor has no time of its own. If one of your decisions is about it, open `
 Make every change in the main project folder, not in an extracted copy. The next rebuild would leave out anything typed in the copy.
 
 - [ ] Fill in every "(write here)" above. Delete decision 3 if you don't use it.
-- [ ] If you keep the advisor, write your own decision under each proposal in `work/ADVISOR_DECISIONS.md`. On December 2 the team's worksheet answers were copied into all ten "Team decision" lines. On December 3, decisions 1, 6 and 8 were updated to our revised answers.
+- [ ] If you keep the advisor, write your own decision under each proposal in `work/ADVISOR_DECISIONS.md`. On December 2 the team's worksheet answers were copied into all ten "Team decision" lines. Decisions 1, 6 and 8 were later updated to the team's revised answers of December 3.
 - [ ] The brief says each member runs their own agent sessions. Check that both of you have, and never claim one that did not happen. A new session must not refresh the project's data.
 - [ ] Check every part of `work/diagram.png` against the project, and have it ready to open. Claude drafted it, and report section 3 shows it too. Keep any slides in a separate folder, because the ZIP takes only the files listed in `scripts/package_submission.py`.
 - [ ] Decide whether to use slides. The brief allows up to four, for the context and your design choices.
